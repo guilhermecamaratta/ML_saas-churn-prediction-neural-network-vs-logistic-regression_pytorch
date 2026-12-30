@@ -1,25 +1,21 @@
 """Crie um GIF didático da Rede Neural Artificial GRU usando ativações reais.
 
-O PyTorch calcula os estados da rede; Matplotlib desenha e Pillow grava o GIF.
+O PyTorch calcula os estados da rede. O Pillow desenha os neurônios e grava o GIF.
 A animação mostra uma previsão (forward), e não uma sessão de treinamento.
 """
 
 import argparse
 import csv
 import json
-import math
+from functools import lru_cache
+from pathlib import Path
 import time
 from datetime import date, timedelta
 from itertools import islice
 
 import torch
-from torch.nn import functional as F
-from matplotlib.animation import FuncAnimation, PillowWriter
-from matplotlib.backends.backend_agg import FigureCanvasAgg
-from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.figure import Figure
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-from PIL import Image
+from matplotlib import get_data_path
+from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageSequence
 
 from avaliacao import calibrar
 from configuracao import PASTA, DADOS, CACHE, MODELOS, RESULTADOS, JANELA, NOMES_MODELOS, DESCRICAO_GRU
@@ -53,18 +49,9 @@ def observar_rede():
 
     # 1. A GRU REAL PROCESSA UM DIA POR VEZ, REUTILIZANDO OS MESMOS PESOS
     memoria = torch.zeros(modelo.memoria.num_layers, 1, modelo.memoria.hidden_size)
-    estados, portas = [], []
+    estados = []
     for dia in range(JANELA):
         entrada = sequencia[:, dia:dia + 1]
-        # As portas abaixo são as da primeira camada, calculadas com seus pesos reais.
-        # A ordem dos três blocos no nn.GRU é: reset, atualização, candidato.
-        entrada_linear = F.linear(entrada[:, 0], modelo.memoria.weight_ih_l0, modelo.memoria.bias_ih_l0)
-        memoria_linear = F.linear(memoria[0], modelo.memoria.weight_hh_l0, modelo.memoria.bias_hh_l0)
-        r_entrada, z_entrada, _ = entrada_linear.chunk(3, dim=1)
-        r_memoria, z_memoria, _ = memoria_linear.chunk(3, dim=1)
-        reset = torch.sigmoid(r_entrada + r_memoria).mean()
-        atualizacao = torch.sigmoid(z_entrada + z_memoria).mean()
-        portas.append(torch.stack([reset, atualizacao]))
         _, memoria = modelo.memoria(entrada, memoria)
         estados.append(memoria[:, 0].clone())
 
@@ -81,187 +68,211 @@ def observar_rede():
     return {
         "cliente_id": escolhido["cliente_id"], "referencia": escolhido["data_referencia"],
         "inicio_janela": inicio.isoformat(), "risco": risco, "logit": float(logit[0]),
-        "estados": torch.stack(estados).clone(), "portas": torch.stack(portas).clone(),
+        "estados": torch.stack(estados).clone(),
         "uso": torch.expm1(bruto_log).round().long(), "densa": ativacao_densa.clone(),
         "arquitetura": descrever_modelo(modelo), "configuracao": salvo["configuracao"],
     }
 
 
-def desenhar(observacao, quadros=192, fps=12):
-    """Os deslocamentos e partículas são uma metáfora visual do fluxo de dados."""
+# A rede tem centenas de unidades. Desenhamos uma amostra fixa para que o leitor
+# consiga seguir uma conexão de uma ponta à outra, inclusive durante o movimento.
+CORES = ("#62CAFF", "#65E5CA", "#B6A1FF", "#FFC67A", "#FF93AA")
+FUNDO = "#0B1222"
+CLARO = "#F2F6FF"
+TEXTO = "#B5C5DB"
+X = (219, 471, 723, 975, 1245)
+LARGURA, ALTURA = 1440, 830
+ENTRADAS = ((0, "Usuários ativos"), (1, "Sessões"), (2, "Ações principais"),
+            (6, "Chamados abertos"), (9, "Dias sem uso"))
+
+
+def misturar(inicio, fim, fracao):
+    a, b = ImageColor.getrgb(inicio), ImageColor.getrgb(fim)
+    return tuple(round(x + (y - x) * fracao) for x, y in zip(a, b))
+
+
+@lru_cache(maxsize=None)
+def fonte(tamanho, estilo="normal"):
+    # As fontes do Matplotlib acompanham o projeto em Windows, macOS e Linux.
+    arquivos = {"normal": "DejaVuSans.ttf", "forte": "DejaVuSans-Bold.ttf",
+                "mono": "DejaVuSansMono.ttf"}
+    caminho = Path(get_data_path()) / "fonts" / "ttf" / arquivos[estilo]
+    return ImageFont.truetype(str(caminho), tamanho)
+
+
+def escrever(d, x, y, frase, tamanho=20, cor=CLARO, estilo="normal", ancora="lm"):
+    d.text((x, y), frase, fill=cor, font=fonte(tamanho, estilo), anchor=ancora)
+
+
+def circulo(d, x, y, raio, **opcoes):
+    d.ellipse((x - raio, y - raio, x + raio, y + raio), **opcoes)
+
+
+def posicoes(qtd, x, passo):
+    return [(x, int(374 + (i - (qtd - 1) / 2) * passo)) for i in range(qtd)]
+
+
+def fundo_da_rede(obs, colunas):
+    imagem = Image.new("RGB", (LARGURA, ALTURA), FUNDO)
+    d = ImageDraw.Draw(imagem)
+    for y in range(ALTURA):
+        d.line((0, y, LARGURA, y), fill=misturar("#101D32", "#080E1C", y / ALTURA))
+    escrever(d, 50, 32, "SAAS CHURN LAB   /   PYTORCH", 16, CORES[0], "mono")
+    escrever(d, 48, 87, NOMES_MODELOS["gru"], 43, estilo="forte")
+    escrever(d, 51, 132, "Gated Recurrent Unit  ·  Unidade Recorrente com Portas", 21, TEXTO)
+    total = obs["arquitetura"]["parametros_treinaveis"]
+    escrever(d, 1388, 73, f"{total:,}".replace(",", "."), 32, CLARO, "mono", "rm")
+    escrever(d, 1388, 116, "parâmetros treináveis", 18, TEXTO, ancora="rm")
+    d.line((50, 156, 1390, 156), fill="#304059")
+    # Uma única malha contínua deixa visível que cada unidade recebe várias entradas.
+    for x in range(65, 1390, 26):
+        for y in range(245, 545, 26):
+            d.point((x, y), fill="#33415B")
+    for i, (nome, detalhe) in enumerate(zip(
+        ("Entrada", "GRU 1", "GRU 2", "Camada densa", "Saída"),
+        ("11 sinais por dia", *[f"{p['unidades']} unidades" for p in obs["arquitetura"]["partes"][:2]],
+         f"{len(obs['densa'])} neurônios", "1 neurônio"))):
+        escrever(d, X[i], 187, nome, 26, CORES[i], "forte", "mm")
+        escrever(d, X[i], 216, detalhe, 18, TEXTO, ancora="mm")
+    # Desenhar os fios em resolução dupla suaviza as diagonais.
+    fios = Image.new("RGBA", (LARGURA * 2, ALTURA * 2))
+    f = ImageDraw.Draw(fios)
+    for i, (origem, destino) in enumerate(zip(colunas, colunas[1:])):
+        for j, (x, y) in enumerate(origem):
+            for k, (u, v) in enumerate(destino):
+                cor = misturar(CORES[i], CORES[i + 1], 0.6)
+                f.line((2*x, 2*y, 2*u, 2*v), fill=(*cor, 166 if (j + k) % 3 == 0 else 90), width=2)
+    # As setas voltam à própria camada: a memória de hoje segue para amanhã.
+    for i in (1, 2):
+        x, y = colunas[i][0]
+        f.arc((2*(x-36), 2*(y-27), 2*(x+1), 2*(y+4)), 50, 331,
+              fill=CORES[i], width=3)
+        f.polygon([(2*(x-1), 2*(y-10)), (2*(x-10), 2*(y-14)),
+                   (2*(x-4), 2*(y-19))], fill=CORES[i])
+    imagem = Image.alpha_composite(imagem.convert("RGBA"), fios.resize(imagem.size, Image.Resampling.LANCZOS)).convert("RGB")
+    d = ImageDraw.Draw(imagem)
+    # Entrada paralela da camada densa, independente dos neurônios recorrentes.
+    y_densa = colunas[3][-1][1]
+    d.line((808, 548, X[3], 548, X[3], y_densa + 18), fill=CORES[3], width=2)
+    d.polygon([(X[3], y_densa + 12), (X[3]-5, y_densa + 22), (X[3]+5, y_densa + 22)], fill=CORES[3])
+    escrever(d, 793, 548, "+ 58 indicadores da conta", 19, CORES[3], ancora="rm")
+    d.rounded_rectangle((42, 583, 1398, 783), radius=20, fill="#142235", outline="#364961", width=1)
+    escrever(d, 51, 807, "Uma amostra das unidades  ·  Brilho indica intensidade  ·  Pulsos ilustram o fluxo", 17, TEXTO)
+    escrever(d, 1390, 807, obs["cliente_id"] + "  /  CONTA SINTÉTICA", 16, TEXTO, "mono", "rm")
+    return imagem
+
+
+def desenhar(obs, quadros=300, fps=10):
+    """Conte uma previsão em cinco cenas. Cada cena tem tempo para leitura."""
+    if quadros < 5 or not 1 <= fps <= 100:
+        raise ValueError("Use pelo menos cinco quadros e um FPS de 1 a 100.")
     assets = PASTA / "assets"
     assets.mkdir(exist_ok=True)
-    fundo, painel, borda = "#0c1320", "#121e30", "#283b54"
-    branco, cinza = "#edf4ff", "#9aadc6"
-    verde, azul, roxo, laranja = "#62e5bb", "#78baff", "#a995ff", "#ffc582"
-    figura = Figure(figsize=(14.4, 8.1), dpi=100, facecolor=fundo)
-    FigureCanvasAgg(figura)
-    eixo = figura.add_axes([0, 0, 1, 1], xlim=(0, 1440), ylim=(810, 0))
-    eixo.axis("off")
+    estados, densa = obs["estados"], obs["densa"]
+    quantidades = [5, min(7, estados.size(-1)), min(7, estados.size(-1)), min(5, len(densa)), 1]
+    colunas = [posicoes(n, x, passo) for n, x, passo in zip(quantidades, X, (54, 39, 39, 54, 0))]
+    indices = [torch.linspace(0, total-1, steps=n).round().long()
+               for total, n in zip((estados.size(-1), estados.size(-1), len(densa)), quantidades[1:4])]
+    fundo = fundo_da_rede(obs, colunas)
+    risco = f"{obs['risco']:.1%}".replace(".", ",")
+    cenas = [
+        ("O que aconteceu hoje?",
+         "A conta gera 11 sinais por dia. À esquerda, veja cinco deles em valores originais.",
+         "A rede recebe esses sinais normalizados, desde o primeiro dia da janela."),
+        ("O que guardar de ontem?",
+         "A primeira GRU combina os sinais de hoje com a memória que veio de ontem.",
+         "A porta de atualização regula quanto da memória anterior continua no estado de hoje."),
+        ("Como o histórico vira um resumo?",
+         "A segunda GRU recebe o estado da primeira e atualiza sua própria memória, dia após dia.",
+         "Ao fim de 90 dias, seus 128 valores de memória resumem a sequência da conta."),
+        ("Como o perfil entra na previsão?",
+         "A rede junta os 128 valores finais de memória a 58 indicadores, como plano e tendência de uso.",
+         "Os 186 valores alimentam a camada densa. A função ReLU mantém suas respostas positivas."),
+        ("Qual é o risco de cancelamento?",
+         "Um neurônio combina as respostas da camada densa em um escore. A calibração o converte em risco.",
+         f"Para a conta {obs['cliente_id']}, a rede estima {risco} de chance de cancelamento nos próximos 30 dias."),
+    ]
+    inicio = date.fromisoformat(obs["inicio_janela"])
+    # Normalizamos só o brilho para o desenho. A previsão usa o modelo original.
+    uso = obs["uso"]
+    escala = uso.amax(dim=0).clamp_min(1)
+    intens_densa = densa / densa.max().clamp_min(0.001)
+    quadros_gif = []
+    for q in range(quadros):
+        pos = 5 * q / quadros
+        etapa = int(pos)
+        # As duas GRUs trabalham em cada dia. O foco muda de camada na metade
+        # do histórico, sem simular duas passagens independentes pela janela.
+        dia = round(min(1., max(0., (pos-1) / 2)) * (JANELA-1))
+        imagem = fundo.copy()
+        d = ImageDraw.Draw(imagem)
+        destaque = CORES[etapa]
+        for i, pontos in enumerate(colunas[:-1]):
+            if (i < 2 and etapa in (1, 2)) or (i == 2 and etapa == 3) or (i == 3 and etapa == 4):
+                destino = colunas[i+1]
+                for j, (x, y) in enumerate(pontos):
+                    u, v = destino[(2*j + q//16) % len(destino)]
+                    t = ((q % 16) / 16 + j / len(pontos)) % 1
+                    px, py = x + (u-x)*t, y + (v-y)*t
+                    cauda = max(0., t-0.09)
+                    d.line((x + (u-x)*cauda, y + (v-y)*cauda, px, py),
+                           fill=misturar(FUNDO, CORES[i+1], 0.75), width=2)
+                    circulo(d, px, py, 3, fill=CORES[i+1])
+        for i, pontos in enumerate(colunas):
+            for j, (x, y) in enumerate(pontos):
+                if i == 0:
+                    k, rotulo = ENTRADAS[j]
+                    valor = int(uso[dia, k])
+                    intensidade = float(uso[dia, k] / escala[k])
+                    escrever(d, x-22, y, f"{rotulo}  {valor}", 17, TEXTO, ancora="rm")
+                elif i < 3:
+                    intensidade = float(estados[dia, i-1, indices[i-1][j]].abs()) if etapa >= 1 else 0.
+                elif i == 3:
+                    intensidade = float(intens_densa[indices[2][j]]) if etapa >= 3 else 0.
+                else:
+                    intensidade = float(etapa == 4)
+                raio = 33 if i == 4 else 12
+                cor = CORES[i]
+                circulo(d, x, y, raio+6, fill=misturar(FUNDO, cor, 0.17 if i == etapa else 0.08))
+                circulo(d, x, y, raio, fill=misturar(FUNDO, cor, 0.19 + 0.77 * intensidade), outline=cor, width=2)
+                if i == 4:
+                    escrever(d, x, y, "p", 30, FUNDO if etapa == 4 else cor, "forte", "mm")
+        escrever(d, X[-1], 444, risco if etapa == 4 else "Risco em 30 dias",
+                 39 if etapa == 4 else 19, CORES[-1], "forte", "mm")
+        if etapa == 4:
+            escrever(d, X[-1], 486, "nos próximos 30 dias", 18, TEXTO, ancora="mm")
+        titulo, linha1, linha2 = cenas[etapa]
+        escrever(d, 72, 612, f"ETAPA 0{etapa+1} / 05", 17, destaque, "mono")
+        data = (inicio + timedelta(days=dia)).strftime("%d/%m/%Y")
+        escrever(d, 1362, 612, f"DIA {dia+1:02d} / {JANELA}   ·   {data}", 18, TEXTO, "mono", "rm")
+        escrever(d, 71, 658, titulo, 33, CLARO, "forte")
+        escrever(d, 72, 708, linha1, 21, CLARO)
+        escrever(d, 72, 743, linha2, 21, TEXTO)
+        for i in range(5):
+            x = 73 + 260*i
+            d.line((x, 767, x+245, 767), fill=CORES[i] if i <= etapa else "#304158", width=3)
+        if q == quadros-1:
+            imagem.save(assets / "rede-neural-gru.png")
+        # Uma paleta comum evita que fundo e cores oscilem entre quadros.
+        if q == 0:
+            paleta = imagem.quantize(colors=240)
+        quadros_gif.append(imagem.quantize(palette=paleta, dither=Image.Dither.NONE))
 
-    def texto(x, y, conteudo, tamanho=11, cor=branco, **opcoes):
-        return eixo.text(x, y, conteudo, fontsize=tamanho, color=cor,
-                         fontfamily="DejaVu Sans", va="center", **opcoes)
-
-    def caixa(x, y, largura, altura, cor=painel, contorno=borda, raio=18, alpha=1):
-        patch = FancyBboxPatch((x, y), largura, altura, boxstyle=f"round,pad=0,rounding_size={raio}",
-                               facecolor=cor, edgecolor=contorno, linewidth=1, alpha=alpha)
-        eixo.add_patch(patch)
-        return patch
-
-    # 2. UM MAPA DA ARQUITETURA: ENTRADAS, DUAS GRUs, CAMADA DENSA E SAÍDA
-    for x in range(40, 1440, 40):
-        eixo.plot([x, x], [160, 780], color=borda, lw=0.35, alpha=0.14)
-    texto(40, 32, "SAAS CHURN LAB  /  COMO A REDE FAZ UMA PREVISÃO", 9, verde, fontweight="bold")
-    texto(40, 79, NOMES_MODELOS["gru"], 29, fontweight="bold")
-    texto(40, 121, "Gated Recurrent Unit · Unidade Recorrente com Portas · Rede Neural Artificial recorrente", 11, cinza)
-    caixa(1125, 38, 275, 96, contorno="#31594f")
-    total = observacao["arquitetura"]["parametros_treinaveis"]
-    texto(1262, 72, f"{total:,}".replace(",", "."), 25, verde, ha="center", fontweight="bold")
-    texto(1262, 108, "parâmetros treináveis", 10, cinza, ha="center")
-    status = texto(40, 179, "", 12, branco, fontweight="bold")
-    data_atual = texto(1400, 179, "", 10, cinza, ha="right")
-
-    posicoes = [40, 305, 580, 855, 1130]
-    larguras = [224, 230, 230, 230, 270]
-    for x, largura in zip(posicoes, larguras):
-        caixa(x, 220, largura, 310)
-    texto(60, 252, "Dados conhecidos", 14, fontweight="bold")
-    texto(60, 285, observacao["cliente_id"] + " · conta sintética", 9, cinza)
-    texto(60, 306, "11 variáveis por dia", 8, cinza)
-    valores_uso = [texto(60, 328 + i * 36, "", 11) for i in range(4)]
-    texto(60, 478, "Uso · adoção · suporte", 9, cinza)
-    texto(60, 500, "Cobrança · recência", 9, cinza)
-
-    mapa_memoria = LinearSegmentedColormap.from_list("memoria", [roxo, "#22334a", verde])
-    mapa_densa = LinearSegmentedColormap.from_list("densa", ["#22334a", laranja])
-    neuronios = observacao["configuracao"]["neuronios"]
-    grades = []
-    for indice, x in enumerate((305, 580, 855)):
-        qtd = neuronios if indice < 2 else len(observacao["densa"])
-        cols = 16
-        linhas = math.ceil(qtd / cols)
-        xs = [x + 32 + 11 * (i % cols) for i in range(qtd)]
-        ys = [340 + 105 * (i // cols) / max(linhas - 1, 1) for i in range(qtd)]
-        grade = eixo.scatter(xs, ys, c=[0.] * qtd, s=27 if qtd <= 128 else 12,
-                             cmap=mapa_memoria if indice < 2 else mapa_densa,
-                             vmin=-1 if indice < 2 else 0,
-                             vmax=1 if indice < 2 else max(float(observacao["densa"].max()), 0.01),
-                             linewidths=0)
-        grades.append(grade)
-        texto(x + 20, 252, f"GRU · camada {indice + 1}" if indice < 2 else "Camada densa", 14, fontweight="bold")
-        texto(x + 20, 284, "Estado de memória h" if indice < 2 else "Memória + 58 indicadores", 9, cinza)
-        texto(x + 20, 308, "Cores: valores reais" if indice < 2 else "Ativação ReLU", 9, verde if indice < 2 else laranja)
-        parte = observacao["arquitetura"]["partes"][indice]
-        texto(x + 20, 480, f"{parte['unidades']} " + ("unidades recorrentes" if indice < 2 else "neurônios"), 10, branco)
-        texto(x + 20, 505, f"{parte['parametros']:,} parâmetros".replace(",", "."), 9, cinza)
-    texto(1150, 252, "Risco de churn", 15, fontweight="bold")
-    texto(1150, 284, "nos próximos 30 dias", 10, cinza)
-    risco_texto = texto(1265, 363, "—", 39, verde, ha="center", fontweight="bold")
-    texto(1265, 420, "Escore → calibração → risco", 9, cinza, ha="center")
-    texto(1150, 480, "1 neurônio de saída", 10)
-    texto(1150, 505, "129 parâmetros", 9, cinza)
-
-    # As curvas representam a memória voltando ao próximo passo, não camadas extras.
-    for x in (305, 580):
-        seta = FancyArrowPatch((x + 190, 218), (x + 40, 218),
-                               connectionstyle="arc3,rad=0.24", arrowstyle="-|>",
-                               mutation_scale=12, color=roxo, linewidth=1.6, alpha=0.8)
-        eixo.add_patch(seta)
-    particulas = []
-    for inicio, fim in ((264, 305), (535, 580), (810, 855), (1085, 1130)):
-        eixo.add_patch(FancyArrowPatch((inicio + 3, 370), (fim - 3, 370), arrowstyle="-|>",
-                                      mutation_scale=13, color=borda, linewidth=2))
-        brilho = eixo.scatter([inicio + 5], [370], s=180, color=verde, alpha=0.1, linewidths=0)
-        ponto = eixo.scatter([inicio + 5], [370], s=24, color=verde, linewidths=0)
-        particulas.append((inicio, fim, brilho, ponto))
-
-    eixo.plot([150, 150, 970, 970], [530, 560, 560, 530], color=azul, lw=1.3, ls=(0, (4, 4)))
-    texto(560, 582, "58 indicadores: perfil da conta + médias e tendências do uso", 10, azul, ha="center")
-    texto(1265, 568, "Uma previsão, sem certeza de cancelamento", 8, cinza, ha="center")
-
-    # 3. LINHA DO TEMPO: CADA PASSO É UM DIA, E OS PESOS SÃO COMPARTILHADOS
-    texto(40, 627, "90 DIAS OBSERVADOS", 9, verde, fontweight="bold")
-    texto(1400, 627, "Os mesmos pesos são reutilizados em cada dia", 9, cinza, ha="right")
-    eixo.plot([40, 1400], [659, 659], color=borda, lw=3)
-    linha_tempo, = eixo.plot([40, 40], [659, 659], color=verde, lw=3)
-    cursor = eixo.scatter([40], [659], s=60, color=branco, zorder=5)
-    for dia in (0, 29, 59, 89):
-        x = 40 + 1360 * dia / 89
-        texto(x, 684, f"Dia {dia + 1}", 9, cinza, ha="center" if dia not in (0, 89) else ("left" if dia == 0 else "right"))
-
-    caixa(40, 715, 1360, 59, contorno=borda, raio=12)
-    texto(57, 736, "PORTAS DA GRU", 8, roxo, fontweight="bold")
-    texto(57, 758, "Média da 1ª camada", 8, cinza)
-    barras = []
-    for x, titulo, cor in ((310, "Reset r · contexto anterior", roxo), (810, "Atualização z · memória preservada", verde)):
-        texto(x, 735, titulo, 9, cor)
-        caixa(x, 752, 230, 7, cor="#24354b", contorno="#24354b", raio=3)
-        barra = caixa(x, 752, 1, 7, cor=cor, contorno=cor, raio=3)
-        valor = texto(x + 244, 754, "", 9, cinza)
-        barras.append((barra, valor))
-    texto(40, 796, "Ativações reais de uma conta sintética. Partículas ilustram o fluxo. Exibimos o forward, sem backpropagation.", 8, cinza)
-    texto(1400, 796, "Regressão Logística: referência comparada à parte", 8, cinza, ha="right")
-    data_inicio = date.fromisoformat(observacao["inicio_janela"])
-
-    def atualizar(quadro):
-        fracao = quadro / (quadros - 1)
-        dia = int(max(0., min(1., (fracao - 0.12) / 0.62)) * (JANELA - 1))
-        final = max(0., min(1., (fracao - 0.76) / 0.12))
-        estado = observacao["estados"][dia] if fracao >= 0.12 else torch.zeros_like(observacao["estados"][0])
-        for camada in range(2):
-            grades[camada].set_array(estado[camada].numpy())
-        grades[2].set_array(observacao["densa"].numpy())
-        grades[2].set_alpha(0.12 + 0.88 * final)
-        uso = observacao["uso"][dia]
-        for legenda, indice, artista in zip(("Usuários ativos", "Sessões", "Ações principais", "Dias sem uso"), (0, 1, 2, 9), valores_uso):
-            artista.set_text(f"{legenda}: {int(uso[indice])}")
-        status.set_text("1 / Observar o uso e o contexto" if fracao < 0.12 else
-                        "2 / Atualizar a memória, um dia por vez" if fracao < 0.76 else
-                        "3 / Combinar memória e indicadores para calcular o risco")
-        data_atual.set_text(f"{data_inicio + timedelta(days=dia)}  ·  dia {dia + 1:02d}/90")
-        for indice, (inicio, fim, brilho, ponto) in enumerate(particulas):
-            progresso = (quadro / 11 + indice * 0.23) % 1
-            x = inicio + 5 + (fim - inicio - 10) * progresso
-            brilho.set_offsets([[x, 370]])
-            ponto.set_offsets([[x, 370]])
-            ativo = fracao >= 0.12 and (indice < 2 or final > 0)
-            brilho.set_alpha(0.13 if ativo else 0)
-            ponto.set_alpha(0.95 if ativo else 0)
-        risco_texto.set_text(f"{observacao['risco'] * 100:.1f}%" if final > 0 else "—")
-        risco_texto.set_alpha(0.25 + 0.75 * final if final > 0 else 0.4)
-        posicao = 40 + 1360 * dia / 89
-        linha_tempo.set_data([40, posicao], [659, 659])
-        cursor.set_offsets([[posicao, 659]])
-        for (barra, valor), abertura in zip(barras, observacao["portas"][dia]):
-            barra.set_width(230 * float(abertura))
-            valor.set_text(f"{float(abertura):.0%}")
-        return []
-
-    animacao = FuncAnimation(figura, atualizar, frames=quadros, interval=1000 / fps, blit=False)
     destino = assets / "rede-neural-gru.gif"
     temporario = assets / "rede-neural-gru.gerando.gif"
-    print(f"Renderizando {quadros} quadros da Rede Neural Artificial (GRU)...", flush=True)
-    animacao.save(temporario, writer=PillowWriter(fps=fps), dpi=100,
-                  progress_callback=lambda quadro, total: print(f"GIF: {quadro + 1}/{total} quadros", flush=True)
-                  if (quadro + 1) % 48 == 0 else None)
+    quadros_gif[0].save(temporario, save_all=True, append_images=quadros_gif[1:], loop=0,
+                      duration=round(100 / fps) * 10, optimize=True, disposal=1)
+    with Image.open(temporario) as gif:
+        gravados = gif.n_frames
+        duracao = sum(frame.info["duration"] for frame in ImageSequence.Iterator(gif))
     temporario.replace(destino)
-    atualizar(quadros - 1)
-    figura.savefig(assets / "rede-neural-gru.png", dpi=100, facecolor=fundo)
-    # GIF usa intervalos de 10 ms e pode juntar quadros idênticos. Registramos
-    # a duração e a quantidade realmente gravadas, além dos valores solicitados.
-    with Image.open(destino) as gif:
-        quadros_gif = gif.n_frames
-        duracao_ms = 0
-        for quadro in range(quadros_gif):
-            gif.seek(quadro)
-            duracao_ms += gif.info.get("duration", 0)
-    metadata = {k: observacao[k] for k in ("cliente_id", "referencia", "inicio_janela", "risco", "logit", "arquitetura")}
+    metadata = {k: obs[k] for k in ("cliente_id", "referencia", "inicio_janela", "risco", "logit", "arquitetura")}
     metadata.update(nome_modelo=NOMES_MODELOS["gru"], descricao=DESCRICAO_GRU,
-                    quadros_renderizados=quadros, quadros_gif=quadros_gif, fps_solicitado=fps,
-                    duracao_segundos=duracao_ms / 1000, dimensoes=[1440, 810],
-                    ativacoes="Estados reais calculados pelo nn.GRU treinado em modo eval; sem dropout.",
-                    escopo="Forward de uma conta. Partículas e deslocamentos são recursos didáticos, não valores de pesos.",
+                    quadros_renderizados=quadros, quadros_gif=gravados, fps_solicitado=fps,
+                    duracao_segundos=duracao/1000, dimensoes=[LARGURA, ALTURA],
+                    etapas=[cena[0] for cena in cenas], unidades_visiveis=quantidades,
+                    ativacoes="Brilho proporcional ao módulo do estado nas GRUs e à saída ReLU na camada densa.",
+                    escopo="Previsão com unidades amostradas. Conexões esquemáticas e pulsos ilustram o fluxo.",
                     previsao_conferida_com_csv=True)
     (assets / "rede-neural-gru.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"GIF pronto: {destino.stat().st_size / 1024**2:.2f} MiB", flush=True)
@@ -269,8 +280,8 @@ def desenhar(observacao, quadros=192, fps=12):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--quadros", type=int, default=192)
-    parser.add_argument("--fps", type=int, default=12)
+    parser.add_argument("--quadros", type=int, default=300)
+    parser.add_argument("--fps", type=int, default=10)
     args = parser.parse_args()
     torch.set_num_threads(4)
     inicio = time.perf_counter()

@@ -31,15 +31,29 @@
   },
   "nome_modelo": "Rede Neural Artificial (GRU)",
   "descricao": "GRU significa Gated Recurrent Unit (Unidade Recorrente com Portas). É uma arquitetura de Rede Neural Artificial recorrente, usada para analisar sequências mantendo um estado de memória.",
-  "quadros_renderizados": 192,
-  "quadros_gif": 170,
-  "fps_solicitado": 12,
-  "duracao_segundos": 15.42,
+  "quadros_renderizados": 300,
+  "quadros_gif": 241,
+  "fps_solicitado": 10,
+  "duracao_segundos": 30.0,
   "dimensoes": [
     1440,
-    810
+    830
   ],
-  "ativacoes": "Estados reais calculados pelo nn.GRU treinado em modo eval; sem dropout.",
-  "escopo": "Forward de uma conta. Partículas e deslocamentos são recursos didáticos, não valores de pesos.",
+  "etapas": [
+    "O que aconteceu hoje?",
+    "O que guardar de ontem?",
+    "Como o histórico vira um resumo?",
+    "Como o perfil entra na previsão?",
+    "Qual é o risco de cancelamento?"
+  ],
+  "unidades_visiveis": [
+    5,
+    7,
+    7,
+    5,
+    1
+  ],
+  "ativacoes": "Brilho proporcional ao módulo do estado nas GRUs e à saída ReLU na camada densa.",
+  "escopo": "Previsão com unidades amostradas. Conexões esquemáticas e pulsos ilustram o fluxo.",
   "previsao_conferida_com_csv": true
 }

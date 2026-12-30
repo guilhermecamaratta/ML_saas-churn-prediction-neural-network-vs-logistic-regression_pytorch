@@ -10,7 +10,9 @@ Para aprender o código e interpretar os resultados, comece por **[ENTENDA_O_PRO
 
 ![Animação da Rede Neural Artificial GRU](assets/rede-neural-gru.gif)
 
-O GIF mostra uma previsão da **Rede Neural Artificial (GRU — Gated Recurrent Unit)**. As cores da memória e as médias das portas vêm do modelo treinado em uma conta sintética da base. As partículas são uma representação didática do fluxo. A rede reutiliza seus 177.281 parâmetros ao observar os 90 dias. Os 58 indicadores entram junto com a memória na etapa final. A **Regressão Logística** é um modelo separado, comparado à parte.
+Acompanhe a previsão da **Rede Neural Artificial (GRU — Gated Recurrent Unit, ou Unidade Recorrente com Portas)** da esquerda para a direita. Cada círculo nas duas colunas GRU representa uma unidade de memória selecionada. O brilho mostra a intensidade do estado calculado para aquele dia. As setas curvas indicam que cada camada leva a própria memória para o dia seguinte.
+
+No dia 90, a camada densa recebe os 128 valores da memória final e 58 indicadores da conta. O neurônio de saída produz um escore que, após a calibração, vira uma probabilidade de cancelamento em 30 dias. As conexões e os pulsos ilustram o caminho dos dados. A **Regressão Logística** é o modelo de referência usado na comparação.
 
 O GIF está em `assets/rede-neural-gru.gif`; `6_animar_rede.py` permite gerar novamente. A animação mostra o forward, não o ajuste dos pesos por backpropagation.
 

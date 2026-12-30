@@ -8,9 +8,9 @@ This project uses **120,000 distinct synthetic accounts**. The authoritative dat
 
 ![Rede Neural Artificial GRU: 90 daily steps, recurrent memory, 58 account indicators and churn risk](assets/rede-neural-gru.gif)
 
-**Rede Neural Artificial (GRU)** means an artificial neural network using **Gated Recurrent Units**. The animation uses real hidden states and gate averages from the trained PyTorch model on one synthetic account. Two recurrent layers of 128 units reuse the same weights across 90 days. Their final memory joins 58 account indicators before the dense layer and calibrated churn probability. This network has **177,281 trainable parameters**.
+**Rede Neural Artificial (GRU)** means an artificial neural network using **Gated Recurrent Units**. Follow the five columns from daily usage to the calibrated 30-day cancellation risk. Each circle in the two GRU columns stands for one sampled memory unit. Its brightness shows the magnitude of its actual hidden state for the day on screen. The curved arrows carry memory into the next day. After day 90, the dense layer combines the final 128 memory values with 58 account indicators. The two GRU layers and the prediction head share a total of **177,281 trainable parameters**.
 
-The moving particles illustrate data flow; this is a **forward prediction**, not backpropagation. **Regressão Logística (Logistic Regression)** is a separate reference model and is not part of the animated network. [Static poster](assets/rede-neural-gru.png) · [Animation metadata](assets/rede-neural-gru.json). Regenerate with `python 6_animar_rede.py` from the project environment.
+The animation follows a forward prediction for one synthetic account. The lines and pulses illustrate connections and signal flow. **Regressão Logística (Logistic Regression)** is the separate baseline used for comparison. [Static poster](assets/rede-neural-gru.png) · [Animation metadata](assets/rede-neural-gru.json). Regenerate with `python 6_animar_rede.py` from the project environment.
 
 ## Why two models?
 

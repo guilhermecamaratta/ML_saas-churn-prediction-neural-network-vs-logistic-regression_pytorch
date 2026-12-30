@@ -168,7 +168,7 @@ A GRU nativa do PyTorch é usada neste Windows/Python 3.15 por uma incompatibili
 
 ## Uma ordem de estudo que evita se perder
 
-Antes da leitura, veja `assets/rede-neural-gru.gif`. Ele mostra o forward da **Rede Neural Artificial (GRU)** em uma conta sintética: entrada diária, atualização da memória, união com 58 indicadores e risco final. As cores dos estados são valores reais do modelo; partículas são uma metáfora visual. A **Regressão Logística** não é uma camada dessa rede: é o outro candidato do experimento.
+Antes da leitura, veja `assets/rede-neural-gru.gif`. Ele mostra o forward da **Rede Neural Artificial (GRU)** em uma conta sintética: entrada diária, atualização da memória, união com 58 indicadores e risco final. Nas colunas GRU, cada círculo representa uma unidade selecionada. Quanto mais intenso o brilho, maior o valor absoluto do estado real dessa unidade. As setas curvas indicam a memória que passa ao próximo dia. Os pulsos ilustram o fluxo pelas conexões. A **Regressão Logística** não é uma camada dessa rede: é o outro candidato do experimento.
 
 1. Abra os três CSVs pequenos em `exemplos/` e localize uma mesma conta nos três.
 2. Leia `configuracao.py` e `modelos.py`.
