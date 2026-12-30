@@ -8,9 +8,9 @@ This project uses **120,000 distinct synthetic accounts**. The authoritative dat
 
 ## Watch the Artificial Neural Network process an account
 
-![Artificial Neural Network (GRU): 90 daily steps, recurrent memory, 58 account indicators and churn risk](assets/gru-network.gif)
+![Artificial Neural Network (GRU): 90 daily steps, recurrent memory, reset and update gates, 58 account indicators and churn risk](assets/gru-network.gif)
 
-The **Artificial Neural Network (GRU)** in [models.py](models.py) uses **Gated Recurrent Units** to read an account's daily activity. Follow the five columns from daily usage to the calibrated 30-day cancellation risk. Each circle in the two GRU columns stands for one sampled memory unit. Its brightness shows the magnitude of its actual hidden state for the day on screen. The curved arrows carry memory into the next day. After day 90, the dense layer combines the final 128 memory values with 58 account indicators. The two GRU layers and the prediction head share a total of **177,281 trainable parameters**.
+The **Artificial Neural Network (GRU)** in [models.py](models.py) uses **Gated Recurrent Units** to read an account's daily activity. Follow the columns from daily usage to the calibrated 30-day cancellation risk. Each circle in the two GRU columns stands for one sampled memory unit. Its brightness shows the magnitude of its actual hidden state for the day on screen. The loop around each GRU layer carries its memory into the next day, where every unit reads the previous state of the whole layer. The lower panels show the same network unrolled over 90 days and the reset and update gates inside a GRU layer. After day 90, the final 128 memory values are concatenated with 58 account indicators, and the dense layer reads all 186. The two GRU layers and the prediction head share a total of **177,281 trainable parameters**.
 
 The animation follows a forward prediction for one synthetic account. The lines and pulses illustrate connections and signal flow. **Logistic Regression** is the separate baseline used for comparison. [Static poster](assets/gru-network.png) · [Animation metadata](assets/gru-network.json). Regenerate with `python 6_animate_network.py` from the project environment.
 

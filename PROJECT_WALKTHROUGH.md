@@ -104,7 +104,7 @@ On the tested laptop, Task Manager lists the NVIDIA card as GPU 1. PyTorch lists
 
 ## A reading order
 
-1. Watch the animation. Each recurrent circle shows one sampled unit. Brightness follows the magnitude of its actual state, curved arrows show recurrence, and pulses illustrate flow.
+1. Watch the animation. Each recurrent circle shows one sampled unit. Brightness follows the magnitude of its actual state, the loop around each GRU layer shows recurrence, and pulses illustrate flow. The lower panels unroll the 90 days and open up the gates.
 2. Trace one account through the three [sample CSVs](examples/).
 3. Read [configuration.py](configuration.py), [models.py](models.py) and the [training loop](3_train_models.py).
 4. Compare the candidates in [EXPERIMENT.md](EXPERIMENT.md). Return to [data.py](data.py) to see precisely which observations were available on each date.

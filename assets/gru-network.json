@@ -31,20 +31,20 @@
   },
   "model_name": "Artificial Neural Network (GRU)",
   "description": "GRU stands for Gated Recurrent Unit. This recurrent artificial neural network processes sequences by carrying a hidden state from one day to the next.",
-  "rendered_frames": 300,
-  "gif_frames": 241,
-  "requested_fps": 10,
-  "duration_seconds": 30.0,
+  "rendered_frames": 286,
+  "gif_frames": 286,
+  "requested_fps": 9,
+  "duration_seconds": 31.46,
   "dimensions": [
-    1440,
-    830
+    1200,
+    900
   ],
   "stages": [
-    "What happened today?",
+    "Read the first day",
     "What should the network remember?",
-    "How does the network summarize 90 days?",
-    "Where does the account profile come in?",
-    "How likely is cancellation?"
+    "Repeat for every day",
+    "Join the memory with the account profile",
+    "Estimate the risk"
   ],
   "visible_units": [
     5,
@@ -53,6 +53,10 @@
     5,
     1
   ],
+  "day_2_gate_averages": {
+    "reset": 0.47137537598609924,
+    "update": 0.4926111102104187
+  },
   "activations": "Brightness reflects hidden-state magnitude in the GRUs and ReLU output in the dense layer.",
   "scope": "A prediction shown with sampled units. Schematic connections and pulses illustrate data flow.",
   "prediction_checked_against_csv": true
