@@ -4,6 +4,8 @@ Predict whether a paying B2B SaaS account will end its subscription without rene
 
 This project uses **120,000 distinct synthetic accounts**. The authoritative datasets are **UTF-8 CSV files**. The models, training loop and numerical evaluation use PyTorch.
 
+**[Open the interactive churn dashboard](https://guilhermecamaratta.github.io/saas-churn-pytorch/examples/dashboard.html)** to compare model performance and filter the 300 highest-risk synthetic accounts.
+
 ## Watch the Artificial Neural Network process an account
 
 ![Artificial Neural Network (GRU): 90 daily steps, recurrent memory, 58 account indicators and churn risk](assets/gru-network.gif)
@@ -21,9 +23,11 @@ They are separate candidates, not an ensemble. The highest validation average pr
 
 ## Artificial Neural Network (GRU) compared with Logistic Regression
 
-![Detection lines with actual cancellations on X and flagged cancellations on Y. The recurrent artificial neural network has slope 0.4475 and logistic regression has slope 0.3261.](assets/model-comparison.png)
+![Validation average precision by training epoch. The Artificial Neural Network (GRU) peaks at 0.0847 in epoch 6. Logistic Regression peaks at 0.0815 in epoch 1.](examples/validation_curve.svg)
 
-The slope is **recall**. At the alert thresholds chosen on validation data, the **Artificial Neural Network (GRU)** flagged **2,918 of 6,520** cancellations in the test period. **Logistic Regression** flagged **2,126**. The dots show those measured counts. The lines show how many cancellations each model would flag at other volumes if its recall stayed the same. They describe aggregate detection, while the models themselves predict risk for individual accounts. [Test metrics](examples/metrics.json) · [Results explained](RESULTS_EXPLAINED.md)
+Each dot shows **average precision (AP)** after one training epoch. Higher AP means the model tends to rank accounts that later cancel closer to the top of the risk list. The **Artificial Neural Network (GRU)** reached **0.0847** at epoch 6. **Logistic Regression** peaked at **0.0815** at epoch 1 and stopped after three epochs without improvement. The vertical axis is zoomed in to show this small difference. [Training history](examples/training_history.csv)
+
+For a concrete alert-level measure, about **9 out of every 100 alerts** from either model were followed by cancellation in the later test period. At their validation-selected thresholds, the GRU flagged **2,918 of 6,520** actual cancellations and Logistic Regression flagged **2,126**. [Recall comparison and line equations](assets/model-comparison.png) · [Test metrics](examples/metrics.json)
 
 ## Features
 
