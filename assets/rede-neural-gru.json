@@ -1,0 +1,45 @@
+{
+  "cliente_id": "C000018",
+  "referencia": "2025-12-31",
+  "inicio_janela": "2025-10-03",
+  "risco": 0.11304755508899689,
+  "logit": 1.0255975723266602,
+  "arquitetura": {
+    "parametros_treinaveis": 177281,
+    "partes": [
+      {
+        "parte": "gru_camada_1",
+        "unidades": 128,
+        "parametros": 54144
+      },
+      {
+        "parte": "gru_camada_2",
+        "unidades": 128,
+        "parametros": 99072
+      },
+      {
+        "parte": "densa_0",
+        "unidades": 128,
+        "parametros": 23936
+      },
+      {
+        "parte": "densa_3",
+        "unidades": 1,
+        "parametros": 129
+      }
+    ]
+  },
+  "nome_modelo": "Rede Neural Artificial (GRU)",
+  "descricao": "GRU significa Gated Recurrent Unit (Unidade Recorrente com Portas). É uma arquitetura de Rede Neural Artificial recorrente, usada para analisar sequências mantendo um estado de memória.",
+  "quadros_renderizados": 192,
+  "quadros_gif": 170,
+  "fps_solicitado": 12,
+  "duracao_segundos": 15.42,
+  "dimensoes": [
+    1440,
+    810
+  ],
+  "ativacoes": "Estados reais calculados pelo nn.GRU treinado em modo eval; sem dropout.",
+  "escopo": "Forward de uma conta. Partículas e deslocamentos são recursos didáticos, não valores de pesos.",
+  "previsao_conferida_com_csv": true
+}

@@ -1,0 +1,241 @@
+{
+  "dados_sinteticos": true,
+  "clientes": 120000,
+  "dias": 365,
+  "criterio_escolha": "Maior average precision na validação; o teste não escolhe o modelo.",
+  "modelo_escolhido": "gru",
+  "modelos": {
+    "logistica": {
+      "validacao": {
+        "amostras": 88731,
+        "taxa_churn": 0.04230764880776405,
+        "pr_auc_ap": 0.08149101585149765,
+        "roc_auc": 0.7017550468444824,
+        "brier": 0.039939939975738525,
+        "log_loss": 0.1683739572763443,
+        "precisao": 0.09278492330971869,
+        "recall": 0.35935002663825255,
+        "f1": 0.14748811020608976,
+        "acuracia": 0.8242440635178235,
+        "limiar": 0.0897979810833931,
+        "matriz_confusao": {
+          "verdadeiro_positivo": 1349,
+          "falso_positivo": 13190,
+          "falso_negativo": 2405,
+          "verdadeiro_negativo": 71787
+        }
+      },
+      "teste": {
+        "amostras": 159612,
+        "taxa_churn": 0.04084905982017517,
+        "pr_auc_ap": 0.07812239229679108,
+        "roc_auc": 0.6972521543502808,
+        "brier": 0.03869546949863434,
+        "log_loss": 0.16454046964645386,
+        "precisao": 0.08783672120310693,
+        "recall": 0.32607361963190185,
+        "f1": 0.13839343835438095,
+        "acuracia": 0.834147808435456,
+        "limiar": 0.0897979810833931,
+        "matriz_confusao": {
+          "verdadeiro_positivo": 2126,
+          "falso_positivo": 22078,
+          "falso_negativo": 4394,
+          "verdadeiro_negativo": 131014
+        }
+      },
+      "teste_sem_calibracao": {
+        "amostras": 159612,
+        "taxa_churn": 0.04084905982017517,
+        "pr_auc_ap": 0.07812236994504929,
+        "roc_auc": 0.6972521543502808,
+        "brier": 0.24650543928146362,
+        "log_loss": 0.6837422251701355,
+        "precisao": 0.06627303537386146,
+        "recall": 0.7677914110429448,
+        "f1": 0.12201423418153456,
+        "acuracia": 0.5486304287898153,
+        "limiar": 0.5,
+        "matriz_confusao": {
+          "verdadeiro_positivo": 5006,
+          "falso_positivo": 70530,
+          "falso_negativo": 1514,
+          "verdadeiro_negativo": 82562
+        }
+      },
+      "priorizacao_por_data": [
+        {
+          "dia_referencia": 299,
+          "contatos": 100,
+          "cancelamentos_encontrados": 10,
+          "precisao_top100": 0.1,
+          "lift_top100": 2.4394011207040545
+        },
+        {
+          "dia_referencia": 329,
+          "contatos": 100,
+          "cancelamentos_encontrados": 14,
+          "precisao_top100": 0.14,
+          "lift_top100": 3.4399495535823394
+        }
+      ],
+      "segundos_totais": 2.523837499989895,
+      "parametros": 59,
+      "arquitetura": {
+        "parametros_treinaveis": 59,
+        "partes": [
+          {
+            "parte": "saida_linear",
+            "unidades": 1,
+            "parametros": 59
+          }
+        ]
+      },
+      "memoria_pico_mib": 2253.09033203125,
+      "gpu": {
+        "amostras": 2,
+        "erro_monitoramento": null,
+        "utilizacao_max_pct": 15.0,
+        "utilizacao_media_pct": 7.5,
+        "temperatura_max_c": 58.0
+      },
+      "epocas_executadas": 4,
+      "calibracao": {
+        "escala": 0.7867616415023804,
+        "vies": -2.8438913822174072
+      },
+      "nome_completo": "Regressão Logística",
+      "descricao": "Regressão Logística: classificador linear binário com transformação sigmoid."
+    },
+    "gru": {
+      "validacao": {
+        "amostras": 88731,
+        "taxa_churn": 0.04230764880776405,
+        "pr_auc_ap": 0.08468690514564514,
+        "roc_auc": 0.7087885737419128,
+        "brier": 0.03980613499879837,
+        "log_loss": 0.1666155606508255,
+        "precisao": 0.09122077922077922,
+        "recall": 0.46776771443793286,
+        "f1": 0.15266910102590855,
+        "acuracia": 0.7803248019294271,
+        "limiar": 0.0897979810833931,
+        "matriz_confusao": {
+          "verdadeiro_positivo": 1756,
+          "falso_positivo": 17494,
+          "falso_negativo": 1998,
+          "verdadeiro_negativo": 67483
+        }
+      },
+      "teste": {
+        "amostras": 159612,
+        "taxa_churn": 0.04084905982017517,
+        "pr_auc_ap": 0.0799044668674469,
+        "roc_auc": 0.7019369602203369,
+        "brier": 0.0386105440557003,
+        "log_loss": 0.16316311061382294,
+        "precisao": 0.08717213359622393,
+        "recall": 0.4475460122699387,
+        "f1": 0.14592188828324246,
+        "acuracia": 0.7859935343207277,
+        "limiar": 0.0897979810833931,
+        "matriz_confusao": {
+          "verdadeiro_positivo": 2918,
+          "falso_positivo": 30556,
+          "falso_negativo": 3602,
+          "verdadeiro_negativo": 122536
+        }
+      },
+      "teste_sem_calibracao": {
+        "amostras": 159612,
+        "taxa_churn": 0.04084905982017517,
+        "pr_auc_ap": 0.07990479469299316,
+        "roc_auc": 0.7019369602203369,
+        "brier": 0.23684754967689514,
+        "log_loss": 0.6629260778427124,
+        "precisao": 0.0697089366681293,
+        "recall": 0.7309815950920245,
+        "f1": 0.1272800106823341,
+        "acuracia": 0.5905195098112924,
+        "limiar": 0.5,
+        "matriz_confusao": {
+          "verdadeiro_positivo": 4766,
+          "falso_positivo": 63604,
+          "falso_negativo": 1754,
+          "verdadeiro_negativo": 89488
+        }
+      },
+      "priorizacao_por_data": [
+        {
+          "dia_referencia": 299,
+          "contatos": 100,
+          "cancelamentos_encontrados": 10,
+          "precisao_top100": 0.1,
+          "lift_top100": 2.4394011207040545
+        },
+        {
+          "dia_referencia": 329,
+          "contatos": 100,
+          "cancelamentos_encontrados": 15,
+          "precisao_top100": 0.15,
+          "lift_top100": 3.6856602359810777
+        }
+      ],
+      "segundos_totais": 214.41143810001086,
+      "parametros": 177281,
+      "arquitetura": {
+        "parametros_treinaveis": 177281,
+        "partes": [
+          {
+            "parte": "gru_camada_1",
+            "unidades": 128,
+            "parametros": 54144
+          },
+          {
+            "parte": "gru_camada_2",
+            "unidades": 128,
+            "parametros": 99072
+          },
+          {
+            "parte": "densa_0",
+            "unidades": 128,
+            "parametros": 23936
+          },
+          {
+            "parte": "densa_3",
+            "unidades": 1,
+            "parametros": 129
+          }
+        ]
+      },
+      "memoria_pico_mib": 6935.197265625,
+      "gpu": {
+        "amostras": 184,
+        "erro_monitoramento": null,
+        "utilizacao_max_pct": 100.0,
+        "utilizacao_media_pct": 95.1086956521739,
+        "temperatura_max_c": 70.0
+      },
+      "epocas_executadas": 6,
+      "calibracao": {
+        "escala": 0.7639256715774536,
+        "vies": -2.843463182449341
+      },
+      "nome_completo": "Rede Neural Artificial (GRU)",
+      "descricao": "GRU significa Gated Recurrent Unit (Unidade Recorrente com Portas). É uma arquitetura de Rede Neural Artificial recorrente, usada para analisar sequências mantendo um estado de memória."
+    }
+  },
+  "ambiente": {
+    "python": "3.15.3",
+    "pytorch": "2.16.0+cu132",
+    "cuda": "13.2",
+    "dispositivo": "cuda",
+    "gpu": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "historico_em": "VRAM",
+    "lote": 4096,
+    "precisao_mista": false,
+    "cudnn_habilitado": false
+  },
+  "nome_modelo_escolhido": "Rede Neural Artificial (GRU)",
+  "definicao_gru": "GRU significa Gated Recurrent Unit (Unidade Recorrente com Portas). É uma arquitetura de Rede Neural Artificial recorrente, usada para analisar sequências mantendo um estado de memória."
+}

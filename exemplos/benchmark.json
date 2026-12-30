@@ -1,0 +1,37 @@
+{
+  "cpu": {
+    "dispositivo": "cpu",
+    "lote": 4096,
+    "passos": 30,
+    "segundos": 143.15307279999251,
+    "exemplos_por_segundo": 858.381853749537,
+    "pico_memoria_mib": null,
+    "monitoramento": {
+      "amostras": 125,
+      "erro_monitoramento": null,
+      "utilizacao_max_pct": 0.0,
+      "utilizacao_media_pct": 0.0,
+      "temperatura_max_c": 63.0
+    }
+  },
+  "cuda": {
+    "dispositivo": "cuda",
+    "lote": 4096,
+    "passos": 30,
+    "segundos": 3.5073056999972323,
+    "exemplos_por_segundo": 35035.44045222433,
+    "pico_memoria_mib": 4764.4990234375,
+    "monitoramento": {
+      "amostras": 4,
+      "erro_monitoramento": null,
+      "utilizacao_max_pct": 100.0,
+      "utilizacao_media_pct": 93.75,
+      "temperatura_max_c": 63.0
+    }
+  },
+  "aceleracao_gpu": 40.81568162139544,
+  "escopo": "Somente treinamento do lote residente; exclui leitura dos CSVs, geração e avaliação.",
+  "precisao": "Tensores float32; precisão high em matmul, permitindo TF32 na NVIDIA.",
+  "nome_modelo": "Rede Neural Artificial (GRU)",
+  "descricao_modelo": "GRU significa Gated Recurrent Unit (Unidade Recorrente com Portas). É uma arquitetura de Rede Neural Artificial recorrente, usada para analisar sequências mantendo um estado de memória."
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env*
+!.env.example
+dados/*.csv
+dados/manifesto.json
+cache/
+modelos/
+resultados/
+testes/temporarios/
+assets/*.gerando.gif
