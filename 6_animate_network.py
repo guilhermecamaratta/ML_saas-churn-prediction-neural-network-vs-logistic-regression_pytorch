@@ -363,8 +363,8 @@ def draw_network(obs, fps=9):
         gif_frames = pool.map(render_indexed, [(view, i) for i in range(frames)], chunksize=8)
     render(view, frames - 1).save(assets / "gru-network.png", optimize=True)
 
-    destination = assets / "gru-network.gif"
-    temporary = assets / "gru-network.rendering.gif"
+    destination = assets / "gru-network-unrolled.gif"
+    temporary = assets / "gru-network-unrolled.rendering.gif"
     gif_frames[0].save(temporary, save_all=True, append_images=gif_frames[1:], loop=0,
                        duration=round(100 / fps) * 10, optimize=True, disposal=1)
     with Image.open(temporary) as gif:

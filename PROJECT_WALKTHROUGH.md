@@ -1,6 +1,6 @@
 # Follow one account through the network
 
-Start with [models.py](models.py). The `TemporalNetwork` class defines the **Artificial Neural Network (GRU)**. GRU stands for **Gated Recurrent Unit**. In PyTorch, `__init__` defines the layers and `forward` describes how a batch moves through them. The trained weights are saved locally in `models/gru.pt`. To see an account go through those layers, watch the [animated forward pass](assets/gru-network.gif).
+Start with [models.py](models.py). The `TemporalNetwork` class defines the **Artificial Neural Network (GRU)**. GRU stands for **Gated Recurrent Unit**. In PyTorch, `__init__` defines the layers and `forward` describes how a batch moves through them. The trained weights are saved locally in `models/gru.pt`. To see an account go through those layers, watch the [animated forward pass](assets/gru-network-unrolled.gif).
 
 ## 1. What question does the model answer?
 
