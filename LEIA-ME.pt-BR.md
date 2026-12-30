@@ -16,11 +16,11 @@ No dia 90, a camada densa recebe os 128 valores da memória final e 58 indicador
 
 O GIF está em `assets/rede-neural-gru.gif`; `6_animar_rede.py` permite gerar novamente. A animação mostra o forward, não o ajuste dos pesos por backpropagation.
 
-## Comparação dos modelos no período de teste
+## Rede Neural Artificial (GRU) em comparação com a Regressão Logística
 
-![Resultados da Regressão Logística e da Rede Neural Artificial (GRU). Precisão média de 0,0781 e 0,0799. Recall de 32,61% e 44,75%.](assets/comparacao-modelos.png)
+![Retas de detecção com cancelamentos reais no eixo X e cancelamentos sinalizados no eixo Y. A inclinação da Rede Neural Artificial (GRU) é 0,4475 e a da Regressão Logística é 0,3261.](assets/comparacao-modelos.png)
 
-Os modelos ficaram próximos na ordenação das contas por risco. Usando os limiares escolhidos na validação, a **Rede Neural Artificial (GRU)** sinalizou **2.918 dos 6.520** cancelamentos observados, e a **Regressão Logística** sinalizou **2.126**. Em ambos, cerca de **9 em cada 100 alertas** corresponderam a um cancelamento. [Métricas do teste](exemplos/metricas.json)
+A inclinação é o **recall**, a fração dos cancelamentos reais que gerou alerta. Com os limiares escolhidos na validação, a **Rede Neural Artificial (GRU)** sinalizou **2.918 dos 6.520** cancelamentos do teste. A **Regressão Logística** sinalizou **2.126**. Os pontos mostram essas contagens observadas. As retas estimam quantos cancelamentos seriam sinalizados em outros volumes se o recall permanecesse igual. As equações descrevem a detecção no conjunto de contas. Cada modelo calcula separadamente o risco de cada cliente. [Métricas do teste](exemplos/metricas.json)
 
 ## Por onde começar
 

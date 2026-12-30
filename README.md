@@ -19,11 +19,11 @@ The animation follows a forward prediction for one synthetic account. The lines 
 
 They are separate candidates, not an ensemble. The highest validation average precision selects the model used for final local scoring. A more complex model is allowed to lose. The GRU also has a nonlinear prediction head, so a performance difference cannot be attributed solely to temporal memory.
 
-## Model comparison on the held-out test period
+## Rede Neural Artificial (GRU) compared with Regressão Logística
 
-![Test results for Regressão Logística and Rede Neural Artificial (GRU). Average precision: 0.0781 and 0.0799. Recall: 32.61% and 44.75%.](assets/comparacao-modelos.png)
+![Detection lines with actual cancellations on X and flagged cancellations on Y. The recurrent artificial neural network has slope 0.4475 and logistic regression has slope 0.3261.](assets/comparacao-modelos.png)
 
-Both models ranked accounts similarly. At their validation-selected alert thresholds, the **Rede Neural Artificial (GRU)** flagged **2,918 of 6,520** subsequent cancellations, compared with **2,126** for **Regressão Logística**. Both had roughly **9 cancellations per 100 alerts**. [Test metrics](exemplos/metricas.json)
+The slope is **recall**. At the alert thresholds chosen on validation data, the **Rede Neural Artificial (GRU)** flagged **2,918 of 6,520** cancellations in the test period. **Regressão Logística** flagged **2,126**. The dots show those measured counts. The lines show how many cancellations each model would flag at other volumes if its recall stayed the same. They describe aggregate detection, while the models themselves predict risk for individual accounts. [Test metrics](exemplos/metricas.json)
 
 ## Features
 

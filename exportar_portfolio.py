@@ -10,60 +10,69 @@ from configuracao import DADOS, RESULTADOS, PASTA, NOMES_MODELOS, DESCRICAO_GRU
 
 
 def grafico_comparacao(medidas, destino):
-    """Compare ranking e alertas no mesmo teste, usando as métricas já calculadas."""
+    """Mostre quantos cancelamentos cada modelo sinalizaria mantendo o recall do teste."""
     from matplotlib.figure import Figure
-    from matplotlib.lines import Line2D
-    from matplotlib.ticker import MaxNLocator
+    from matplotlib.ticker import FuncFormatter, MaxNLocator
 
-    testes = [medidas["modelos"][nome]["teste"] for nome in ("logistica", "gru")]
-    cores = ["#80BCFF", "#61E5C3"]
-    fundo, claro, secundario = "#101D30", "#F3F6FC", "#BDCCDE"
-    figura = Figure(figsize=(12, 6.5), facecolor=fundo)
-    figura.text(.055, .918, "Quem identifica melhor o churn?", color=claro, size=29, weight="bold")
-    amostras = f"{testes[0]['amostras']:,}".replace(",", ".")
-    figura.text(.055, .85, f"{amostras} previsões no teste   /   Cancelamento em até 30 dias   /   Contas sintéticas",
-                color=secundario, size=14)
-    for nome, cor, x in zip(("logistica", "gru"), cores, (.066, .36)):
-        figura.add_artist(Line2D([x], [.762], marker="s", markersize=10, color=cor,
-                                 transform=figura.transFigure))
-        figura.text(x+.017, .762, NOMES_MODELOS[nome], color=claro, size=14, va="center")
+    def inteiro(numero, _=None):
+        return f"{numero:,.0f}".replace(",", ".")
 
-    # Cada painel parte de zero. AP considera o ranking inteiro. Já o recall
-    # depende do limiar de alerta que foi escolhido na validação de cada modelo.
-    for x, chave, titulo, subtitulo in (
-        (.055, "pr_auc_ap", "Qualidade do ranking", "Precisão média (AP)  ·  maior é melhor"),
-        (.54, "recall", "Cancelamentos detectados", "Recall  ·  fração dos cancelamentos que geraram alerta"),
-    ):
-        figura.text(x, .646, titulo, color=claro, size=18, weight="bold")
-        figura.text(x, .594, subtitulo, color=secundario, size=11)
-        eixo = figura.add_axes([x, .29, .396, .25], facecolor=fundo)
-        valores = [teste[chave] for teste in testes]
-        limite = max(valores) * 1.29 or 1
-        eixo.set_xlim(0, limite)
-        eixo.set_ylim(-.55, 1.55)
-        eixo.set_yticks([])
-        eixo.xaxis.set_major_locator(MaxNLocator(4))
-        percentual = chave == "recall"
-        ticks = [v for v in eixo.get_xticks() if 0 <= v <= limite]
-        textos = [f"{v:.0%}" if percentual else f"{v:.2f}".replace(".", ",") for v in ticks]
-        eixo.set_xticks(ticks, textos)
-        eixo.tick_params(axis="x", colors=secundario, labelsize=10, length=0, pad=8)
-        eixo.set_axisbelow(True)
-        eixo.grid(axis="x", color="#344459", linewidth=.7)
-        for lado in eixo.spines.values():
-            lado.set_visible(False)
-        for y, valor, cor in zip((1, 0), valores, cores):
-            eixo.barh(y, valor, height=.38, color=cor)
-            texto = f"{valor:.2%}" if percentual else f"{valor:.4f}"
-            eixo.text(valor + limite*.018, y, texto.replace(".", ","), va="center",
-                      color=cor, fontsize=13, weight="bold")
+    def decimal(numero, casas):
+        return f"{numero:.{casas}f}".replace(".", ",")
 
-    figura.add_artist(Line2D([.055, .946], [.181, .181], color="#344459",
-                             transform=figura.transFigure))
-    figura.text(.055, .115, "Quantos alertas viraram cancelamentos?", color=claro, size=15, weight="bold")
-    precisoes = [f"{teste['precisao']:.2%}".replace(".", ",") for teste in testes]
-    figura.text(.055, .058, f"Precisão dos alertas   /   {precisoes[0]} na Regressão Logística"
-                f"   ·   {precisoes[1]} na Rede Neural Artificial (GRU)", color=secundario, size=14)
+    # X conta apenas cancelamentos reais. Y conta quantos deles geraram alerta.
+    # A inclinação vem da matriz de confusão: recall = VP / (VP + FN).
+    modelos = medidas["modelos"]
+    nomes = ("gru", "logistica")
+    contagens = []
+    for nome in nomes:
+        matriz = modelos[nome]["teste"]["matriz_confusao"]
+        detectados = matriz["verdadeiro_positivo"]
+        contagens.append((detectados + matriz["falso_negativo"], detectados))
+    total = contagens[0][0]
+    if total == 0 or total != contagens[1][0]:
+        raise ValueError("A comparação requer o mesmo total positivo de cancelamentos nos dois testes.")
+
+    fundo, claro, legenda = "#101D30", "#F3F6FC", "#B9C9DF"
+    figura = Figure(figsize=(12, 7), facecolor=fundo)
+    figura.text(.055, .91, NOMES_MODELOS["gru"], fontsize=31, weight="bold", color=claro)
+    figura.text(.056, .84, "Quantos cancelamentos ela sinaliza em comparação com a Regressão Logística?",
+                fontsize=16, color=legenda)
+
+    eixo = figura.add_axes([.12, .22, .51, .49], facecolor=fundo)
+    eixo.set(xlim=(0, total * 1.025), ylim=(0, max(1, max(v for _, v in contagens)) * 1.10))
+    eixo.set_xlabel("X  ·  Cancelamentos reais", color=claro, labelpad=10, fontsize=13)
+    eixo.set_ylabel("Y  ·  Cancelamentos sinalizados", color=claro, labelpad=10, fontsize=13)
+    for axis in (eixo.xaxis, eixo.yaxis):
+        axis.set_major_locator(MaxNLocator(nbins=5, integer=True))
+        axis.set_major_formatter(FuncFormatter(inteiro))
+    eixo.tick_params(colors=legenda, labelsize=11)
+    eixo.spines[["top", "right"]].set_visible(False)
+    for lado in ("left", "bottom"):
+        eixo.spines[lado].set_color(legenda)
+    eixo.set_axisbelow(True)
+    eixo.grid(color="#304259", linewidth=.7)
+    eixo.axvline(total, color="#718298", linewidth=1, linestyle=":")
+
+    for i, (nome, (_, vp), cor, estilo) in enumerate(zip(
+        nomes, contagens, ("#67E9C0", "#88BDFF"), ("-", "--")
+    )):
+        recall = vp / total
+        # A reta interpola a taxa média observada. Só o marcador final representa
+        # a contagem medida no conjunto completo de teste de cada modelo.
+        eixo.plot([0, total], [0, vp], color=cor, linestyle=estilo, linewidth=3)
+        eixo.scatter(total, vp, s=65, color=cor, edgecolor=fundo, zorder=3)
+        y = .686 - i * .252
+        figura.text(.663, y, NOMES_MODELOS[nome], color=cor, fontsize=15, weight="bold")
+        figura.text(.663, y-.071, f"y ≈ {decimal(recall, 4)} x", fontsize=22, color=claro)
+        figura.text(.663, y-.123, f"Recall de {decimal(recall*100, 2)}%", color=legenda, fontsize=13)
+        figura.text(.663, y-.169, f"{inteiro(vp)} de {inteiro(total)} no teste", color=legenda, fontsize=13)
+
+    figura.text(.055, .078, "Como ler", color=claro, fontsize=14, weight="bold")
+    figura.text(.157, .078, "Cada reta aplica o recall médio. Os pontos finais são as contagens observadas no teste.",
+                color=legenda, fontsize=12)
+    figura.text(.055, .032, "Contas sintéticas   /   Churn em 30 dias   /   Limiares de alerta definidos na validação",
+                color=legenda, fontsize=11)
     destino.parent.mkdir(exist_ok=True)
     figura.savefig(destino, dpi=150, facecolor=fundo)
 
