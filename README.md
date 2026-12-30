@@ -4,7 +4,7 @@ Predict whether a paying B2B SaaS account will end its subscription without rene
 
 This project uses **120,000 distinct synthetic accounts**. The authoritative datasets are **UTF-8 CSV files**. The models, training loop and numerical evaluation use PyTorch.
 
-**[Open the interactive churn dashboard](https://guilhermecamaratta.github.io/saas-churn-pytorch/examples/dashboard.html)** to compare model performance and filter the 300 highest-risk synthetic accounts.
+**[Open the interactive churn dashboard](https://guilhermecamaratta.github.io/saas-churn-prediction-neural-network-vs-logistic-regression_pytorch/examples/dashboard.html)** to compare model performance and filter the 300 highest-risk synthetic accounts.
 
 ## Watch the Artificial Neural Network process an account
 
