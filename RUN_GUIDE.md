@@ -25,7 +25,7 @@ Open `results/dashboard.html` in a browser. Filter the highest-risk 300 accounts
 
 - **Average precision** evaluates ranking. A constant risk for all accounts gives AP equal to the fraction of positive labels.
 - **Brier score** measures squared probability error. Lower is better.
-- **Recall** measures the fraction of actual cancellations that received an alert.
+- **Recall** measures the fraction of actual cancellations that received an alert. Compare models at the same number of alerts, because each one has its own threshold.
 - **Precision at 100** measures how many of the top 100 accounts per date canceled. **Lift** divides this fraction by the churn rate for that date.
 
 The last usage date is one signal alongside sessions, adoption, active users, integrations, tickets, billing and subscription details. The CSVs preserve raw activity. The models use transformed features based only on information available at prediction time. See the [data dictionary](DATA_DICTIONARY.md) for the never-used case.

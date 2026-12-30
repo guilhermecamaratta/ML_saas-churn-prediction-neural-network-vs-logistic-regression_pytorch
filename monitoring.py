@@ -6,9 +6,11 @@ import threading
 
 
 class GPUMonitor:
-    def __init__(self, path, model_name=""):
+    def __init__(self, path, model_name="", enabled=True):
         self.path = path
         self.model_name = model_name
+        # Skip sampling when the work runs on the CPU, so idle GPU readings stay out of the report.
+        self.enabled = enabled
         self.stop = threading.Event()
         self.error = None
         self.rows = []
@@ -20,11 +22,13 @@ class GPUMonitor:
 
     def _collect(self):
         fields = "timestamp,utilization.gpu,memory.used,temperature.gpu,power.draw"
-        while not self.stop.is_set():
+        while self.enabled and not self.stop.is_set():
             try:
                 process = subprocess.run(
                     ["nvidia-smi", f"--query-gpu={fields}", "--format=csv,noheader,nounits", "--id=0"],
-                    capture_output=True, text=True, timeout=8, creationflags=0x08000000,
+                    capture_output=True, text=True, timeout=8,
+                    # Hide the console window on Windows. Other systems lack this flag.
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                 )
                 if process.returncode != 0:
                     self.error = process.stderr.strip()

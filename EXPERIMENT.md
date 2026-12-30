@@ -13,10 +13,19 @@ Models: **Logistic Regression** and **Artificial Neural Network (GRU)**. GRU sta
 
 | Model | Validation AP | Test AP | Test ROC AUC | Test Brier | Total seconds |
 |---|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.0815 | 0.0781 | 0.6973 | 0.0387 | 2.5 |
-| Artificial Neural Network (GRU) | 0.0847 | 0.0799 | 0.7019 | 0.0386 | 214.4 |
+| Logistic Regression | 0.0815 | 0.0781 | 0.6973 | 0.0384 | 2.1 |
+| Artificial Neural Network (GRU) | 0.0851 | 0.0806 | 0.7030 | 0.0384 | 530.4 |
 
-Artificial Neural Network (GRU) — GPU telemetry: peak 100.0%; sampled mean 95.1%.
+## Is the difference larger than the noise?
+
+- GRU minus Logistic Regression, test AP: **+0.0025 (95% CI +0.0007 to +0.0042)**.
+- GRU minus Logistic Regression solved to convergence: **+0.0010 (95% CI -0.0006 to +0.0026)**.
+
+Intervals resample whole accounts. They exclude variation between training seeds and calendar periods.
+
+## Runtime
+
+Artificial Neural Network (GRU) — GPU telemetry: peak 100.0%; sampled mean 97.1%.
 
 The peak is not a claim of sustained utilization or theoretical peak performance. Metrics reflect the simulator and do not establish real-world SaaS performance or retention uplift.
 

@@ -40,9 +40,11 @@ def build_dashboard(metrics_report, predictions):
         test = result["test"]
         seconds = result["total_seconds"]
         duration = f"{seconds:.1f} s" if seconds < 60 else f"{seconds / 60:.1f} min"
+        matrix = test["confusion_matrix"]
+        alerts = matrix["true_positive"] + matrix["false_positive"]
         table.append(f"<tr><td>{MODEL_NAMES[name]}</td><td>{test['pr_auc_ap']:.4f}</td>"
                       f"<td>{test['roc_auc']:.4f}</td><td>{test['brier']:.4f}</td>"
-                      f"<td>{test['recall']:.1%}</td><td>{duration}</td></tr>")
+                      f"<td>{alerts:,}</td><td>{test['recall']:.1%}</td><td>{duration}</td></tr>")
     content = '''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SaaS Churn Lab · Experiment results</title>
@@ -64,8 +66,9 @@ svg{width:100%;background:#151f2e;border-radius:10px}svg text{fill:#a4b3c7;font-
 <p class="muted">__GRU_DESCRIPTION__</p>
 <div class="cards">__CARDS__</div>
 <p class="note"><strong>Synthetic accounts and events.</strong> These results measure performance inside the simulation. Measuring retention impact requires a controlled experiment with real accounts.</p>
-<h2>Performance on the test period</h2><p class="muted">Model selection, calibration and alert thresholds use validation data. Testing uses later dates. AP measures ranking quality. Lower Brier scores indicate more accurate probabilities.</p>
-<div class="scroll"><table><thead><tr><th>Model</th><th>AP / PR</th><th>ROC AUC</th><th>Brier</th><th>Recall</th><th>Training + evaluation</th></tr></thead><tbody>__TABLE__</tbody></table></div>
+<h2>Performance on the test period</h2><p class="muted">Model selection, calibration and alert thresholds use validation data. Testing uses later dates. AP measures ranking quality. Lower Brier scores indicate more accurate probabilities. Each model uses its own alert threshold, and raising more alerts increases recall.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>AP / PR</th><th>ROC AUC</th><th>Brier</th><th>Alerts</th><th>Recall</th><th>Training + evaluation</th></tr></thead><tbody>__TABLE__</tbody></table></div>
+<p class="muted">__COMPARISON__</p>
 <h2>Validation performance by epoch</h2><p><span style="color:#6de0bd">● Artificial Neural Network (GRU)</span> &nbsp; <span style="color:#78b8ff">● Logistic Regression</span></p>__CURVE__
 <h2>Accounts to review</h2><p class="muted">Latest reference date: __DATE__. The table shows the 300 highest risk scores. The CSV contains every active account. Observed signals describe recent activity and do not establish causes of churn.</p>
 <label>Search accounts <input id="search" placeholder="e.g. C000123"></label>
@@ -88,7 +91,11 @@ document.getElementById('search').addEventListener('input',render);document.getE
     gpu_text = (f"{metrics_report['environment']['gpu']} · Measured peak: {gpu['peak_utilization_pct']}% · "
                  f"Sample mean: {gpu['mean_utilization_pct']:.1f}% · "
                  f"Peak temperature: {gpu['max_temperature_c']} °C") if gpu["samples"] and gpu["mean_utilization_pct"] is not None else "GPU telemetry is unavailable in this environment."
+    difference = metrics_report["comparison"]["gru_minus_logistic"]
+    comparison_text = (f"Test AP difference, GRU minus Logistic Regression: {difference['ap_difference']:+.4f} "
+                       f"(95% CI {difference['ci95_low']:+.4f} to {difference['ci95_high']:+.4f}, resampling accounts).")
     replacements = {
+        "__COMPARISON__": html.escape(comparison_text),
         "__CARDS__": "".join(f'<div class="card"><small>{a}</small><strong>{b}</strong></div>' for a, b in cards),
         "__TABLE__": "".join(table), "__CURVE__": validation_chart(curves),
         "__DATE__": predictions[0]["reference_date"], "__GPU__": html.escape(gpu_text),

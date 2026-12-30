@@ -66,15 +66,35 @@ def comparison_chart(metrics_report, destination):
         figure.text(.663, y, MODEL_NAMES[name], color=color, fontsize=15, weight="bold")
         figure.text(.663, y-.071, f"y ≈ {decimal(recall, 4)} x", fontsize=22, color=light)
         figure.text(.663, y-.123, f"Recall: {decimal(recall*100, 2)}%", color=muted, fontsize=13)
-        figure.text(.663, y-.169, f"{integer_label(tp)} of {integer_label(total)} in the test", color=muted, fontsize=13)
+        figure.text(.663, y-.160, f"{integer_label(tp)} of {integer_label(total)} in the test", color=muted, fontsize=13)
+        matrix = models[name]["test"]["confusion_matrix"]
+        alerts = matrix["true_positive"] + matrix["false_positive"]
+        figure.text(.663, y-.197, f"{integer_label(alerts)} alerts raised", color=muted, fontsize=13)
 
-    figure.text(.055, .078, "Reading the chart", color=light, fontsize=14, weight="bold")
-    figure.text(.245, .078, "Slopes show recall. Dots mark the observed totals in the test set.",
+    figure.text(.055, .092, "Reading the chart", color=light, fontsize=14, weight="bold")
+    figure.text(.245, .092, "Slopes show recall at each model's own alert threshold. More alerts raise recall.",
                 color=muted, fontsize=12)
-    figure.text(.055, .032, "Synthetic accounts   /   30-day churn   /   Alert thresholds selected on validation data",
+    # The same number of alerts for both models gives a like-for-like comparison.
+    same = [next(r for r in models[name]["recall_at_volume"] if r["share_of_samples"] == 0.20) for name in names]
+    figure.text(.245, .060, f"With the same {integer_label(same[0]['alerts'])} alerts each, recall is "
+                f"{decimal(same[0]['recall']*100, 2)}% (GRU) and {decimal(same[1]['recall']*100, 2)}% (Logistic Regression).",
+                color=light, fontsize=12)
+    figure.text(.055, .022, "Synthetic accounts   /   30-day churn   /   Alert thresholds selected on validation data",
                 color=muted, fontsize=11)
     destination.parent.mkdir(exist_ok=True)
     figure.savefig(destination, dpi=150, facecolor=background)
+
+
+def interval(result):
+    return f"{result['ap_difference']:+.4f} (95% CI {result['ci95_low']:+.4f} to {result['ci95_high']:+.4f})"
+
+
+def comparison_verdict(result):
+    if result["ci95_low"] > 0:
+        return "The interval stays above zero, so the GRU's advantage exceeds account-sampling noise."
+    if result["ci95_high"] < 0:
+        return "The interval stays below zero, so Logistic Regression ranked better beyond account-sampling noise."
+    return "The interval includes zero, so this test does not separate the two models."
 
 
 def export():
@@ -93,18 +113,19 @@ def export():
                     elif name == "daily_usage.csv":
                         # Usage is sorted by account. Stop as soon as the first 20 accounts have been copied.
                         break
+    manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
     (destination / "README.md").write_text(
         "# Small synthetic sample\n\n"
         "These CSVs contain the first 20 synthetic accounts from the full experiment. "
         "They demonstrate the input schemas and are not the training dataset. "
-        "Run the generator to reproduce all 120,000 accounts.\n",
+        f"Run the generator to reproduce all {manifest['customers']:,} accounts.\n",
         encoding="utf-8",
     )
     if not (RESULTS / "metrics.json").exists():
         return
     metrics_report = json.loads((RESULTS / "metrics.json").read_text(encoding="utf-8"))
     comparison_chart(metrics_report, ROOT / "assets" / "model-comparison.png")
-    manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
+    comparison = metrics_report["comparison"]
     rows = [
         "# Measured experiment\n", "All observations below come from the local execution, not target scores.\n",
         "Models: **Logistic Regression** and **Artificial Neural Network (GRU)**. "
@@ -112,8 +133,8 @@ def export():
         f"- Distinct synthetic accounts: **{manifest['customers']:,}**.",
         f"- Observed account-days in CSV: **{manifest['usage_rows']:,}**.",
         f"- Selected using validation AP: **{MODEL_NAMES[metrics_report['selected_model']]}**.",
-        f"- GPU: {metrics_report['environment']['gpu']}.",
-        f"- PyTorch: {metrics_report['environment']['pytorch']}; CUDA: {metrics_report['environment']['cuda']}.",
+        f"- GPU: {metrics_report['environment']['gpu'] or 'not used'}.",
+        f"- PyTorch: {metrics_report['environment']['pytorch']}; CUDA: {metrics_report['environment']['cuda'] or 'not available'}.",
         f"- cuDNN enabled: {metrics_report['environment']['cudnn_enabled']}.\n",
         "| Model | Validation AP | Test AP | Test ROC AUC | Test Brier | Total seconds |",
         "|---|---:|---:|---:|---:|---:|",
@@ -123,7 +144,13 @@ def export():
         rows.append(f"| {MODEL_NAMES[name]} | {v['pr_auc_ap']:.4f} | {t['pr_auc_ap']:.4f} | {t['roc_auc']:.4f} | "
                       f"{t['brier']:.4f} | {result['total_seconds']:.1f} |")
     gpu = metrics_report["models"]["gru"]["gpu"]
-    rows += ["", f"Artificial Neural Network (GRU) — GPU telemetry: peak {gpu['peak_utilization_pct']}%; sampled mean {gpu['mean_utilization_pct']:.1f}%.",
+    telemetry = ("GPU telemetry is unavailable for this run." if gpu["mean_utilization_pct"] is None else
+                 f"GPU telemetry: peak {gpu['peak_utilization_pct']}%; sampled mean {gpu['mean_utilization_pct']:.1f}%.")
+    rows += ["", "## Is the difference larger than the noise?", "",
+               f"- GRU minus Logistic Regression, test AP: **{interval(comparison['gru_minus_logistic'])}**.",
+               f"- GRU minus Logistic Regression solved to convergence: **{interval(comparison['gru_minus_converged_logistic'])}**.",
+               "", "Intervals resample whole accounts. They exclude variation between training seeds and calendar periods.",
+               "", "## Runtime", "", f"Artificial Neural Network (GRU) — {telemetry}",
                "", "The peak is not a claim of sustained utilization or theoretical peak performance. "
                "Metrics reflect the simulator and do not establish real-world SaaS performance or retention uplift."]
     if (RESULTS / "benchmark.json").exists():
@@ -159,8 +186,12 @@ def export():
         f"{test['precision']:.2%} were followed by cancellation (precision).",
         "", f"Accuracy was {test['accuracy']:.2%}. Always predicting renewal would achieve "
         f"{1 - test['churn_rate']:.2%} because churn is rare.",
+        "", f"After calibration the mean predicted risk was {test['mean_predicted_risk']:.2%}, compared with "
+        f"{test['churn_rate']:.2%} observed churn.",
         "", f"The Brier score fell from {model['uncalibrated_test']['brier']:.5f} "
-        f"to {test['brier']:.5f} after calibration. Lower values mean lower mean squared probability error.",
+        f"to {test['brier']:.5f} after calibration. Most of that drop undoes the class weighting used in training. "
+        f"Giving every account the average risk would score {test['constant_risk_brier']:.5f}, so the model reduces "
+        f"squared probability error by {1 - test['brier'] / test['constant_risk_brier']:.1%} relative to that reference.",
         "", "## If the team could review 100 accounts per date", "",
         "| Reference date | Cancellations in the top 100 | Precision | Lift |", "|---|---:|---:|---:|",
     ]
@@ -168,16 +199,34 @@ def export():
         reference = date.fromisoformat(manifest["start"]) + timedelta(days=row["reference_day"])
         explanation.append(f"| {reference} | {row['cancellations_found']} | "
                            f"{row['precision_top100']:.1%} | {row['lift_top100']:.2f}× |")
+    with (RESULTS / "training_history.csv").open(encoding="utf-8", newline="") as file:
+        epoch_seconds = [float(r["training_seconds"]) for r in csv.DictReader(file) if r["model"] == "gru"]
     neural, baseline = (metrics_report["models"][name] for name in ("gru", "logistic"))
-    difference = neural["test"]["pr_auc_ap"] - baseline["test"]["pr_auc_ap"]
     cost_ratio = neural["total_seconds"] / baseline["total_seconds"]
+    baseline_volume = metrics_report["models"]["logistic"]["recall_at_volume"]
+    neural_volume = metrics_report["models"]["gru"]["recall_at_volume"]
     explanation += [
         "", "Lift compares the cancellation rate among the flagged accounts with the rate for that date. "
+        "With so few cancellations in each top 100, differences between dates can be chance. "
         "Estimating the effect of a retention offer would require a controlled intervention.",
+        "", "## Comparing models at the same number of alerts", "",
+        "Each model has its own threshold, so one can raise more alerts and gain recall that way. "
+        "Fixing the number of alerts removes that effect.", "",
+        "| Alerts | GRU recall | Logistic Regression recall |", "|---:|---:|---:|",
+        *[f"| {g['alerts']:,} ({g['share_of_samples']:.0%}) | {g['recall']:.2%} | {b['recall']:.2%} |"
+          for g, b in zip(neural_volume, baseline_volume)],
         "", "## What did the extra complexity buy?", "",
-        f"The Artificial Neural Network (GRU) changed test AP by {difference:+.5f} relative to "
-        f"Logistic Regression and took {cost_ratio:.1f} times as long to train and evaluate. "
-        "These are measurements from one simulated experiment. No confidence interval was estimated.",
+        f"The Artificial Neural Network (GRU) changed test AP by {interval(comparison['gru_minus_logistic'])} relative to "
+        f"Logistic Regression and took {cost_ratio:.0f} times as long to train and evaluate. "
+        + comparison_verdict(comparison["gru_minus_logistic"]),
+        "", f"GRU epochs took from {min(epoch_seconds):.0f} to {max(epoch_seconds):.0f} seconds in this run. "
+        "Laptop power limits change the GPU clock, so treat the time ratio as specific to this machine.",
+        "", "The baseline stops when validation AP stalls. As a check, the same regression solved to convergence "
+        f"without class weights reached a test AP of {comparison['converged_logistic']['test_ap']:.4f}. "
+        f"Against it, the GRU's difference is {interval(comparison['gru_minus_converged_logistic'])}. "
+        + comparison_verdict(comparison["gru_minus_converged_logistic"]),
+        "", "The intervals resample whole accounts because the same account appears on several dates. "
+        "They cover one training seed, one validation date and two test dates from one simulated experiment.",
         "", f"The neural network has **{neural['parameters']:,} trainable parameters**. "
         "The default configuration has two recurrent layers of 128 units, a 128-neuron dense layer "
         "and a single output. See [the walkthrough](PROJECT_WALKTHROUGH.md) for the arithmetic.",
@@ -198,6 +247,8 @@ def export():
     dashboard = (RESULTS / "dashboard.html").read_text(encoding="utf-8")
     dashboard = dashboard.replace("The CSV contains every active account.",
                            "The public CSV contains the 300 accounts shown here.")
+    # The driver samples stay in the local results folder.
+    dashboard = dashboard.replace(" The gpu_logistic.csv and gpu_gru.csv files contain the samples.", "")
     (destination / "dashboard.html").write_text(dashboard, encoding="utf-8")
 
 

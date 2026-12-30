@@ -2,8 +2,8 @@
   "customer_id": "C000018",
   "reference": "2025-12-31",
   "window_start": "2025-10-03",
-  "risk": 0.11304755508899689,
-  "logit": 1.0255975723266602,
+  "risk": 0.0991869792342186,
+  "logit": 1.0099906921386719,
   "architecture": {
     "trainable_parameters": 177281,
     "parts": [
@@ -54,8 +54,8 @@
     1
   ],
   "day_2_gate_averages": {
-    "reset": 0.47137537598609924,
-    "update": 0.4926111102104187
+    "reset": 0.46942639350891113,
+    "update": 0.5046268701553345
   },
   "activations": "Brightness reflects hidden-state magnitude in the GRUs and ReLU output in the dense layer.",
   "scope": "A prediction shown with sampled units. Schematic connections and pulses illustrate data flow.",

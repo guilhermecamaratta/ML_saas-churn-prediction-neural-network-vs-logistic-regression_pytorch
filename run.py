@@ -12,7 +12,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--customers", type=int, default=CUSTOMERS)
     parser.add_argument("--batch", type=int, default=4096)
-    parser.add_argument("--gru-epochs", type=int, default=6)
+    parser.add_argument("--gru-epochs", type=int, default=12)
     parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     args = parser.parse_args()
     environment = dict(os.environ, PYTHONIOENCODING="utf-8")

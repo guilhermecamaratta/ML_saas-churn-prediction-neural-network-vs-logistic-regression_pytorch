@@ -6,50 +6,58 @@
   "selected_model": "gru",
   "models": {
     "logistic": {
+      "full_name": "Logistic Regression",
+      "description": "Logistic Regression is a linear binary classifier with a sigmoid link.",
       "validation": {
         "samples": 88731,
         "churn_rate": 0.04230764880776405,
+        "mean_predicted_risk": 0.04231423884630203,
         "pr_auc_ap": 0.08149101585149765,
         "roc_auc": 0.7017550468444824,
-        "brier": 0.039939939975738525,
-        "log_loss": 0.1683739572763443,
-        "precision": 0.09278492330971869,
-        "recall": 0.35935002663825255,
-        "f1": 0.14748811020608976,
-        "accuracy": 0.8242440635178235,
-        "threshold": 0.0897979810833931,
+        "brier": 0.039681266993284225,
+        "constant_risk_brier": 0.04051771014928818,
+        "log_loss": 0.1648799031972885,
+        "precision": 0.09211114659853083,
+        "recall": 0.38412360149174213,
+        "f1": 0.14859085991035087,
+        "accuracy": 0.8137629464336027,
+        "threshold": 0.07246232777833939,
         "confusion_matrix": {
-          "true_positive": 1349,
-          "false_positive": 13190,
-          "false_negative": 2405,
-          "true_negative": 71787
+          "true_positive": 1442,
+          "false_positive": 14213,
+          "false_negative": 2312,
+          "true_negative": 70764
         }
       },
       "test": {
         "samples": 159612,
         "churn_rate": 0.04084905982017517,
-        "pr_auc_ap": 0.07812239229679108,
-        "roc_auc": 0.6972521543502808,
-        "brier": 0.03869546949863434,
-        "log_loss": 0.16454046964645386,
-        "precision": 0.08783672120310693,
-        "recall": 0.32607361963190185,
-        "f1": 0.13839343835438095,
-        "accuracy": 0.834147808435456,
-        "threshold": 0.0897979810833931,
+        "mean_predicted_risk": 0.041148263961076736,
+        "pr_auc_ap": 0.07812235504388809,
+        "roc_auc": 0.697252094745636,
+        "brier": 0.03842957317829132,
+        "constant_risk_brier": 0.039180412888526917,
+        "log_loss": 0.16108445823192596,
+        "precision": 0.08707660439602594,
+        "recall": 0.348159509202454,
+        "f1": 0.13931081039614593,
+        "accuracy": 0.824267598927399,
+        "threshold": 0.07246232777833939,
         "confusion_matrix": {
-          "true_positive": 2126,
-          "false_positive": 22078,
-          "false_negative": 4394,
-          "true_negative": 131014
+          "true_positive": 2270,
+          "false_positive": 23799,
+          "false_negative": 4250,
+          "true_negative": 129293
         }
       },
       "uncalibrated_test": {
         "samples": 159612,
         "churn_rate": 0.04084905982017517,
+        "mean_predicted_risk": 0.4757007956504822,
         "pr_auc_ap": 0.07812236994504929,
         "roc_auc": 0.6972521543502808,
         "brier": 0.24650543928146362,
+        "constant_risk_brier": 0.039180412888526917,
         "log_loss": 0.6837422251701355,
         "precision": 0.06627303537386146,
         "recall": 0.7677914110429448,
@@ -63,6 +71,36 @@
           "true_negative": 82562
         }
       },
+      "recall_at_volume": [
+        {
+          "share_of_samples": 0.01,
+          "alerts": 1596,
+          "cancellations_found": 155,
+          "recall": 0.023773006134969327,
+          "precision": 0.09711779448621553
+        },
+        {
+          "share_of_samples": 0.05,
+          "alerts": 7981,
+          "cancellations_found": 757,
+          "recall": 0.1161042944785276,
+          "precision": 0.09485026938980078
+        },
+        {
+          "share_of_samples": 0.1,
+          "alerts": 15961,
+          "cancellations_found": 1436,
+          "recall": 0.22024539877300614,
+          "precision": 0.08996930016916234
+        },
+        {
+          "share_of_samples": 0.2,
+          "alerts": 31922,
+          "cancellations_found": 2686,
+          "recall": 0.4119631901840491,
+          "precision": 0.08414259758160517
+        }
+      ],
       "prioritization_by_date": [
         {
           "reference_day": 299,
@@ -79,7 +117,7 @@
           "lift_top100": 3.4399495535823394
         }
       ],
-      "total_seconds": 2.523837499989895,
+      "total_seconds": 2.1100872000097297,
       "parameters": 59,
       "architecture": {
         "trainable_parameters": 59,
@@ -95,93 +133,129 @@
       "gpu": {
         "samples": 2,
         "monitoring_error": null,
-        "peak_utilization_pct": 15.0,
-        "mean_utilization_pct": 7.5,
-        "max_temperature_c": 58.0
+        "peak_utilization_pct": 16.0,
+        "mean_utilization_pct": 8.0,
+        "max_temperature_c": 55.0
       },
       "epochs_run": 4,
       "calibration": {
-        "scale": 0.7867616415023804,
-        "bias": -2.8438913822174072
-      },
-      "full_name": "Logistic Regression",
-      "description": "Logistic Regression is a linear binary classifier with a sigmoid link."
+        "scale": 1.1534702127945993,
+        "bias": -3.2944000095972896
+      }
     },
     "gru": {
+      "full_name": "Artificial Neural Network (GRU)",
+      "description": "GRU stands for Gated Recurrent Unit. This recurrent artificial neural network processes sequences by carrying a hidden state from one day to the next.",
       "validation": {
         "samples": 88731,
         "churn_rate": 0.04230764880776405,
-        "pr_auc_ap": 0.08468690514564514,
-        "roc_auc": 0.7087885737419128,
-        "brier": 0.03980613499879837,
-        "log_loss": 0.1666155606508255,
-        "precision": 0.09122077922077922,
-        "recall": 0.46776771443793286,
-        "f1": 0.15266910102590855,
-        "accuracy": 0.7803248019294271,
-        "threshold": 0.0897979810833931,
+        "mean_predicted_risk": 0.04231402277946472,
+        "pr_auc_ap": 0.08505667746067047,
+        "roc_auc": 0.7094004154205322,
+        "brier": 0.03958466649055481,
+        "constant_risk_brier": 0.04051771014928818,
+        "log_loss": 0.16391201317310333,
+        "precision": 0.09258966661399905,
+        "recall": 0.46830047948854553,
+        "f1": 0.15461061518842617,
+        "accuracy": 0.7833338968342518,
+        "threshold": 0.0726979672908783,
         "confusion_matrix": {
-          "true_positive": 1756,
-          "false_positive": 17494,
-          "false_negative": 1998,
-          "true_negative": 67483
+          "true_positive": 1758,
+          "false_positive": 17229,
+          "false_negative": 1996,
+          "true_negative": 67748
         }
       },
       "test": {
         "samples": 159612,
         "churn_rate": 0.04084905982017517,
-        "pr_auc_ap": 0.0799044668674469,
-        "roc_auc": 0.7019369602203369,
-        "brier": 0.0386105440557003,
-        "log_loss": 0.16316311061382294,
-        "precision": 0.08717213359622393,
-        "recall": 0.4475460122699387,
-        "f1": 0.14592188828324246,
-        "accuracy": 0.7859935343207277,
-        "threshold": 0.0897979810833931,
+        "mean_predicted_risk": 0.04119076207280159,
+        "pr_auc_ap": 0.08063975721597672,
+        "roc_auc": 0.7030179500579834,
+        "brier": 0.038360096514225006,
+        "constant_risk_brier": 0.039180412888526917,
+        "log_loss": 0.1603921502828598,
+        "precision": 0.0878158928516193,
+        "recall": 0.4354294478527607,
+        "f1": 0.1461556282014981,
+        "accuracy": 0.7921772799037666,
+        "threshold": 0.0726979672908783,
         "confusion_matrix": {
-          "true_positive": 2918,
-          "false_positive": 30556,
-          "false_negative": 3602,
-          "true_negative": 122536
+          "true_positive": 2839,
+          "false_positive": 29490,
+          "false_negative": 3681,
+          "true_negative": 123602
         }
       },
       "uncalibrated_test": {
         "samples": 159612,
         "churn_rate": 0.04084905982017517,
-        "pr_auc_ap": 0.07990479469299316,
-        "roc_auc": 0.7019369602203369,
-        "brier": 0.23684754967689514,
-        "log_loss": 0.6629260778427124,
-        "precision": 0.0697089366681293,
-        "recall": 0.7309815950920245,
-        "f1": 0.1272800106823341,
-        "accuracy": 0.5905195098112924,
+        "mean_predicted_risk": 0.44405093789100647,
+        "pr_auc_ap": 0.08063975721597672,
+        "roc_auc": 0.7030179500579834,
+        "brier": 0.22834552824497223,
+        "constant_risk_brier": 0.039180412888526917,
+        "log_loss": 0.6426264643669128,
+        "precision": 0.07062049537737687,
+        "recall": 0.7228527607361963,
+        "f1": 0.1286702977189893,
+        "accuracy": 0.6000864596646869,
         "threshold": 0.5,
         "confusion_matrix": {
-          "true_positive": 4766,
-          "false_positive": 63604,
-          "false_negative": 1754,
-          "true_negative": 89488
+          "true_positive": 4713,
+          "false_positive": 62024,
+          "false_negative": 1807,
+          "true_negative": 91068
         }
       },
+      "recall_at_volume": [
+        {
+          "share_of_samples": 0.01,
+          "alerts": 1596,
+          "cancellations_found": 171,
+          "recall": 0.026226993865030676,
+          "precision": 0.10714285714285714
+        },
+        {
+          "share_of_samples": 0.05,
+          "alerts": 7981,
+          "cancellations_found": 770,
+          "recall": 0.11809815950920245,
+          "precision": 0.09647913795263752
+        },
+        {
+          "share_of_samples": 0.1,
+          "alerts": 15961,
+          "cancellations_found": 1484,
+          "recall": 0.22760736196319017,
+          "precision": 0.09297663053693378
+        },
+        {
+          "share_of_samples": 0.2,
+          "alerts": 31922,
+          "cancellations_found": 2808,
+          "recall": 0.4306748466257669,
+          "precision": 0.0879644132573147
+        }
+      ],
       "prioritization_by_date": [
         {
           "reference_day": 299,
           "contacts": 100,
-          "cancellations_found": 10,
-          "precision_top100": 0.1,
-          "lift_top100": 2.4394011207040545
+          "cancellations_found": 11,
+          "precision_top100": 0.11,
+          "lift_top100": 2.6833412327744597
         },
         {
           "reference_day": 329,
           "contacts": 100,
-          "cancellations_found": 15,
-          "precision_top100": 0.15,
-          "lift_top100": 3.6856602359810777
+          "cancellations_found": 17,
+          "precision_top100": 0.17,
+          "lift_top100": 4.177081600778555
         }
       ],
-      "total_seconds": 214.41143810001086,
+      "total_seconds": 530.3587996999995,
       "parameters": 177281,
       "architecture": {
         "trainable_parameters": 177281,
@@ -210,21 +284,42 @@
       },
       "peak_memory_mib": 6935.197265625,
       "gpu": {
-        "samples": 184,
+        "samples": 474,
         "monitoring_error": null,
         "peak_utilization_pct": 100.0,
-        "mean_utilization_pct": 95.1086956521739,
-        "max_temperature_c": 70.0
+        "mean_utilization_pct": 97.14345991561181,
+        "max_temperature_c": 69.0
       },
-      "epochs_run": 6,
+      "epochs_run": 12,
       "calibration": {
-        "scale": 0.7639256715774536,
-        "bias": -2.843463182449341
-      },
-      "full_name": "Artificial Neural Network (GRU)",
-      "description": "GRU stands for Gated Recurrent Unit. This recurrent artificial neural network processes sequences by carrying a hidden state from one day to the next."
+        "scale": 0.9716699602491061,
+        "bias": -3.1876684688798886
+      }
     }
   },
+  "comparison": {
+    "gru_minus_logistic": {
+      "ap_difference": 0.0025174024387523697,
+      "ci95_low": 0.0007320680797046148,
+      "ci95_high": 0.004224847878570333,
+      "repetitions": 500,
+      "resampled_unit": "account"
+    },
+    "converged_logistic": {
+      "validation_ap": 0.08201844245195389,
+      "test_ap": 0.07963769882917404
+    },
+    "gru_minus_converged_logistic": {
+      "ap_difference": 0.0010020636919597092,
+      "ci95_low": -0.0005853983860122945,
+      "ci95_high": 0.002594964272443858,
+      "repetitions": 500,
+      "resampled_unit": "account"
+    },
+    "scope": "Intervals cover account sampling. They exclude variation between training seeds and calendar periods."
+  },
+  "selected_model_name": "Artificial Neural Network (GRU)",
+  "gru_definition": "GRU stands for Gated Recurrent Unit. This recurrent artificial neural network processes sequences by carrying a hidden state from one day to the next.",
   "environment": {
     "python": "3.15.3",
     "pytorch": "2.16.0+cu132",
@@ -235,7 +330,5 @@
     "batch": 4096,
     "mixed_precision": false,
     "cudnn_enabled": false
-  },
-  "selected_model_name": "Artificial Neural Network (GRU)",
-  "gru_definition": "GRU stands for Gated Recurrent Unit. This recurrent artificial neural network processes sequences by carrying a hidden state from one day to the next."
+  }
 }

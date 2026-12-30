@@ -1,5 +1,7 @@
 """PyTorch ranking and classification metrics for rare cancellation events."""
 
+import math
+
 import torch
 from torch.nn import functional as F
 
@@ -30,9 +32,11 @@ def metrics(y, probabilities, threshold=0.5):
     precision = tp / max(tp + fp, 1)
     recall_num = tp / max(tp + fn, 1)
     return {
-        "samples": len(y), "churn_rate": float(y.mean()),
+        "samples": len(y), "churn_rate": float(y.mean()), "mean_predicted_risk": float(p.mean()),
         "pr_auc_ap": float(ap), "roc_auc": float(auc) if auc is not None else None,
-        "brier": float((p - y).square().mean()), "log_loss": float(F.binary_cross_entropy(p, y)),
+        "brier": float((p - y).square().mean()),
+        # Brier score of giving every account the observed churn rate.
+        "constant_risk_brier": float(y.mean() * (1 - y.mean())), "log_loss": float(F.binary_cross_entropy(p, y)),
         "precision": precision, "recall": recall_num,
         "f1": 2 * precision * recall_num / max(precision + recall_num, 1e-12),
         "accuracy": (tp + tn) / len(y), "threshold": float(threshold),
@@ -42,32 +46,41 @@ def metrics(y, probabilities, threshold=0.5):
 
 
 def select_threshold(y, p):
-    candidates = torch.linspace(0.01, 0.8, 100)
-    pred = p[:, None] >= candidates[None, :]
-    positives = y[:, None] == 1
-    tp = (pred & positives).sum(0)
-    fp = (pred & ~positives).sum(0)
-    fn = (~pred & positives).sum(0)
-    f1 = 2 * tp / (2 * tp + fp + fn).clamp_min(1)
-    return float(candidates[f1.argmax()])
+    """Return the score with the highest F1, trying every distinct score as the cutoff."""
+    y, p = y.float().cpu(), p.float().cpu()
+    order = torch.argsort(p, descending=True)
+    ys, ps = y[order], p[order]
+    group_end = torch.cat([ps[:-1] != ps[1:], torch.tensor([True])])
+    alerts = torch.arange(1, len(ps) + 1)[group_end]
+    tp = ys.cumsum(0)[group_end]
+    # 2*TP + FP + FN equals the number of alerts plus the number of actual positives.
+    f1 = 2 * tp / (alerts + ys.sum()).clamp_min(1)
+    return float(ps[group_end][f1.argmax()])
 
 
 def fit_calibration(logits, y):
     # Fit the probability scale on validation observations, keeping the test set separate.
     # Inference tensors do not track gradients. Clone them before fitting
     # the two calibration parameters with autograd.
-    logits, y = logits.float().cpu().detach().clone(), y.float().cpu().clone()
-    scale = torch.nn.Parameter(torch.tensor(0.))
-    bias = torch.nn.Parameter(torch.tensor(0.))
-    optimizer = torch.optim.Adam([scale, bias], lr=0.04)
-    for _ in range(160):
-        loss = F.binary_cross_entropy_with_logits(logits * scale.exp() + bias, y)
+    logits, y = logits.double().cpu().detach().clone(), y.double().cpu().clone()
+    parameters = torch.zeros(2, dtype=torch.double, requires_grad=True)
+    # This is a small two-parameter fit, so L-BFGS can run until it converges.
+    # At the optimum the mean predicted risk matches the observed validation churn rate.
+    optimizer = torch.optim.LBFGS([parameters], max_iter=200, tolerance_grad=1e-10,
+                                  tolerance_change=1e-14, line_search_fn="strong_wolfe")
+
+    def closure():
         optimizer.zero_grad()
+        log_scale, bias = parameters.unbind()
+        loss = F.binary_cross_entropy_with_logits(logits * log_scale.exp() + bias, y)
+        # A tiny penalty keeps the fit finite when the classes are perfectly separable.
+        loss = loss + 1e-6 * parameters.square().sum()
         loss.backward()
-        optimizer.step()
-        with torch.no_grad():
-            scale.clamp_(-3, 3)
-    return {"scale": float(scale.detach().exp()), "bias": float(bias.detach())}
+        return loss
+
+    optimizer.step(closure)
+    log_scale, bias = parameters.detach().tolist()
+    return {"scale": math.exp(log_scale), "bias": bias}
 
 
 def calibrate(logits, calibration_fit):
@@ -86,3 +99,49 @@ def top_by_date(y, p, cutoffs, capacity=100):
                           "cancellations_found": int(found), "precision_top100": found / k,
                           "lift_top100": found / k / rate if rate else None})
     return result
+
+
+def recall_at_volume(y, p, shares=(0.01, 0.05, 0.10, 0.20)):
+    """Measure recall when every model raises the same number of alerts."""
+    ranked = y[p.argsort(descending=True)]
+    result = []
+    for share in shares:
+        alerts = max(1, round(share * len(y)))
+        found = int(ranked[:alerts].sum())
+        result.append({"share_of_samples": share, "alerts": alerts, "cancellations_found": found,
+                       "recall": found / max(int(y.sum()), 1), "precision": found / alerts})
+    return result
+
+
+def bootstrap_ap_difference(y, first, second, accounts, repetitions=500, seed=42):
+    """Estimate a 95% interval for AP(first) - AP(second), resampling whole accounts.
+
+    An account can appear on several dates. Drawing accounts instead of rows keeps
+    those correlated observations together. Both models see the same draws.
+    """
+    y = y.double().cpu()
+    _, group = accounts.cpu().unique(return_inverse=True)
+    n = int(group.max()) + 1
+    rankings = []
+    for p in (first.cpu(), second.cpu()):
+        order = p.argsort(descending=True)
+        rankings.append((order, torch.cat([p[order][:-1] != p[order][1:], torch.tensor([True])])))
+
+    def weighted_ap(ranking, weights):
+        order, group_end = ranking
+        tp = (weights * y)[order].cumsum(0)[group_end]
+        alerts = weights[order].cumsum(0)[group_end]
+        gained = torch.diff(tp, prepend=torch.zeros(1, dtype=torch.double))
+        return float((gained * tp / alerts.clamp_min(1)).sum() / tp[-1].clamp_min(1))
+
+    def difference(weights):
+        return weighted_ap(rankings[0], weights) - weighted_ap(rankings[1], weights)
+
+    generator = torch.Generator().manual_seed(seed)
+    draws = torch.tensor([
+        difference(torch.randint(n, (n,), generator=generator).bincount(minlength=n).double()[group])
+        for _ in range(repetitions)
+    ], dtype=torch.double)
+    low, high = torch.quantile(draws, torch.tensor([0.025, 0.975], dtype=torch.double)).tolist()
+    return {"ap_difference": difference(torch.ones_like(y)), "ci95_low": low, "ci95_high": high,
+            "repetitions": repetitions, "resampled_unit": "account"}

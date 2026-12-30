@@ -16,11 +16,21 @@ from configuration import (
 )
 
 
+# The longest mean covers the full observation window.
+SUMMARY_DAYS = (7, 30, WINDOW)
+
+
+def cache_signature(manifest):
+    """Identify the CSVs and every setting that shapes windows, labels and splits."""
+    settings = [WINDOW, HORIZON, STRIDE, TRAIN_END, VALIDATION_START, VALIDATION_END, TEST_START, USAGE_COLUMNS]
+    return hashlib.sha256(json.dumps([manifest, settings], sort_keys=True).encode()).hexdigest()
+
+
 def summarize_window(history, profile, tenures, accounts, cutoff):
     """Compute the baseline indicators from the same 90 days that the GRU sees."""
     window = history[accounts, cutoff - WINDOW + 1:cutoff + 1].float()
     latest = window[:, -1]
-    means = [window[:, -days:, :9].mean(dim=1) for days in (7, 30, 90)]
+    means = [window[:, -days:, :9].mean(dim=1) for days in SUMMARY_DAYS]
     trend = means[0] - window[:, -14:-7, :9].mean(dim=1)
     active_days = (window[:, -30:, 0] > 0).float().mean(dim=1, keepdim=True)
     customer_tenure = torch.log1p(tenures[accounts].float() + cutoff).unsqueeze(1)
@@ -29,7 +39,7 @@ def summarize_window(history, profile, tenures, accounts, cutoff):
 
 def summary_names():
     names = [f"latest_{column}" for column in USAGE_COLUMNS]
-    for days in (7, 30, 90):
+    for days in SUMMARY_DAYS:
         names += [f"mean_{days}d_{column}" for column in USAGE_COLUMNS[:9]]
     names += [f"trend_7d_{column}" for column in USAGE_COLUMNS[:9]]
     return names + ["active_day_fraction_30d", *[f"plan_{p}" for p in PLANS],
@@ -39,7 +49,7 @@ def summary_names():
 def prepare():
     create_directories()
     manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-    signature = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
+    signature = cache_signature(manifest)
     cache_path = CACHE / "tensors.pt"
     if cache_path.exists():
         cache = torch.load(cache_path, weights_only=True, map_location="cpu")
@@ -118,6 +128,8 @@ def prepare():
                                   for batch in accounts.split(4096)]))
         groups += [group] * len(accounts)
         split_dates[group].append((start + timedelta(days=cutoff)).isoformat())
+    if not all(split_dates.values()):
+        raise ValueError("A split has no reference dates. Review WINDOW, HORIZON and the split boundaries.")
     examples, summaries = torch.cat(examples), torch.cat(summaries)
     split = {g: torch.tensor([i for i, name in enumerate(groups) if name == g])
                for g in split_dates}

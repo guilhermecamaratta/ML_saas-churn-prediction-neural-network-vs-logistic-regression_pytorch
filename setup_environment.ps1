@@ -9,7 +9,8 @@ if (-not (Test-Path -LiteralPath '.venv\Scripts\python.exe')) {
 $projectPython = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 $projectDependencies = if (Test-Path -LiteralPath 'requirements.lock.txt') { 'requirements.lock.txt' } else { 'requirements.txt' }
 if (Get-Command uv -ErrorAction SilentlyContinue) {
-    uv pip install --python $projectPython -r $projectDependencies
+    # The PyTorch index also hosts older NumPy builds. Let uv look for the pinned version on PyPI too.
+    uv pip install --python $projectPython --index-strategy unsafe-best-match -r $projectDependencies
 } else {
     & $projectPython -m ensurepip --upgrade
     & $projectPython -m pip install -r $projectDependencies

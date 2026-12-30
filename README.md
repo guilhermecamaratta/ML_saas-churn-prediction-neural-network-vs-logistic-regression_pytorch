@@ -23,11 +23,13 @@ They are separate candidates, not an ensemble. The highest validation average pr
 
 ## Artificial Neural Network (GRU) compared with Logistic Regression
 
-![Validation average precision by training epoch. The Artificial Neural Network (GRU) peaks at 0.0847 in epoch 6. Logistic Regression peaks at 0.0815 in epoch 1.](examples/validation_curve.svg)
+![Validation average precision by training epoch. The Artificial Neural Network (GRU) peaks at 0.0851 in epoch 9. Logistic Regression peaks at 0.0815 in epoch 1.](examples/validation_curve.svg)
 
-Each dot shows **average precision (AP)** after one training epoch. Higher AP means the model tends to rank accounts that later cancel closer to the top of the risk list. The **Artificial Neural Network (GRU)** reached **0.0847** at epoch 6. **Logistic Regression** peaked at **0.0815** at epoch 1 and stopped after three epochs without improvement. The vertical axis is zoomed in to show this small difference. [Training history](examples/training_history.csv)
+Each dot shows **average precision (AP)** after one training epoch. Higher AP means the model tends to rank accounts that later cancel closer to the top of the risk list. The **Artificial Neural Network (GRU)** reached **0.0851** at epoch 9. **Logistic Regression** peaked at **0.0815** at epoch 1 and stopped after three epochs without improvement. The vertical axis is zoomed in to show this small difference. [Training history](examples/training_history.csv)
 
-For a concrete alert-level measure, about **9 out of every 100 alerts** from either model were followed by cancellation in the later test period. At their validation-selected thresholds, the GRU flagged **2,918 of 6,520** actual cancellations and Logistic Regression flagged **2,126**. [Recall comparison and line equations](assets/model-comparison.png) · [Test metrics](examples/metrics.json)
+For a concrete alert-level measure, about **9 out of every 100 alerts** from either model were followed by cancellation in the later test period. At their validation-selected thresholds, the GRU flagged **2,839 of 6,520** actual cancellations with 32,329 alerts, and Logistic Regression flagged **2,270** with 26,069 alerts. Much of that gap comes from the extra alerts: with the same 31,922 alerts each, recall is **43.1%** for the GRU and **41.2%** for Logistic Regression. [Recall comparison and line equations](assets/model-comparison.png) · [Test metrics](examples/metrics.json)
+
+On the test period the GRU's AP is **0.0025 higher** (95% CI 0.0007 to 0.0042, resampling accounts). Against the same regression solved to convergence, the difference shrinks to 0.0010 and its interval includes zero (-0.0006 to 0.0026). The neural network ranks slightly better at best, for a much higher training cost. [Results explained](RESULTS_EXPLAINED.md)
 
 ## Features
 
@@ -51,7 +53,7 @@ If PowerShell script execution is restricted, install without changing that poli
 
 ```powershell
 uv venv .venv
-uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+uv pip install --python .venv\Scripts\python.exe --index-strategy unsafe-best-match -r requirements.txt
 .\.venv\Scripts\python.exe run.py
 ```
 
@@ -80,7 +82,7 @@ On the tested Windows / Python 3.15 environment, the cuDNN GRU path completed fo
 | `data/manifest.json` | Exact account/row counts, sizes, generation seed and SHA-256 hashes |
 | `results/current_predictions.csv` | Risk scores for all accounts active on the final dataset date |
 | `results/dashboard.html` | Local interactive summary and top 300 accounts |
-| `results/metrics.json` | Validation/test metrics, confusion matrices, per-date top-100 precision and lift |
+| `results/metrics.json` | Validation/test metrics, confusion matrices, model comparison with confidence intervals, recall at equal alert volume, per-date top-100 precision and lift |
 | `results/training_history.csv` | Epoch loss, validation AP, training duration and throughput |
 | `results/gpu_*.csv` | Real driver samples during training |
 | `models/*.pt` | Model state, calibration, threshold and training preprocessing metadata |
@@ -92,9 +94,9 @@ See [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for the schema, [RUN_GUIDE.md](RUN_
 
 Only accounts still active at each reference date are scored. Labels are positive exactly when termination occurs in `(reference_date, reference_date + 30 days]`. A complete future horizon is required. The daily CSV contains the full simulated year, but each feature window ends at its own reference date.
 
-Training label windows finish before validation feature cutoff dates begin. Validation label windows similarly finish before the test cutoff dates begin. Preprocessing statistics use training-period observations only. Account identifiers and termination dates are never model inputs. Accounts may appear at multiple dates: this evaluates future risk for an existing customer base, not generalization to entirely unseen companies. Repeated observations are correlated; metrics do not imply independent observations or a confidence interval.
+Training label windows finish before validation feature cutoff dates begin. Validation label windows similarly finish before the test cutoff dates begin. Preprocessing statistics use training-period observations only. Account identifiers and termination dates are never model inputs. Accounts may appear at multiple dates: this evaluates future risk for an existing customer base, not generalization to entirely unseen companies. Repeated observations are correlated, so the reported confidence intervals resample whole accounts. The calendar provides four training dates, one validation date and two test dates; the intervals do not cover variation between periods or training seeds.
 
-Reported PR metric is **average precision (AP)**, with ties grouped. We also report ROC AUC, Brier score, log loss, precision, recall, F1 and per-date top-100 prioritization. Weighted training loss addresses class imbalance; a positive affine logit calibration is fitted on validation data. Threshold selection maximizes validation F1, not a claimed business profit objective. Calibration is assessed on untouched future test observations.
+Reported PR metric is **average precision (AP)**, with ties grouped. We also report ROC AUC, Brier score, log loss, precision, recall, F1 and per-date top-100 prioritization. Weighted training loss addresses class imbalance; a positive affine logit calibration is fitted on validation data. Threshold selection tries every distinct validation score and maximizes F1, not a claimed business profit objective. Calibration is assessed on untouched future test observations by comparing the mean predicted risk with observed churn and the Brier score with a constant-risk reference. Because each model has its own threshold, recall is also reported at equal alert volumes.
 
 The dashboard's descriptive usage flags are **not causal explanations or feature attributions**. Monthly revenue is context, not a claim of revenue saved. High risk does not establish that a retention intervention will work; measuring its causal effect requires a controlled experiment.
 
@@ -105,11 +107,11 @@ The dashboard's descriptive usage flags are **not causal explanations or feature
 .\.venv\Scripts\python.exe tests\audit_dataset.py
 ```
 
-Tests cover tied and perfect prediction metrics, temporal window boundaries, invariance to future activity, gradient flow, and monotonic calibration. The full-data audit verifies horizon labels, partition boundaries, account eligibility and recency consistency.
+Tests cover tied and perfect prediction metrics, temporal window boundaries, invariance to future activity, gradient flow, monotonic and converged calibration, F1 threshold search, paired account resampling, and cache invalidation when the window settings change. The full-data audit verifies horizon labels, partition boundaries, account eligibility and recency consistency.
 
 ## Limitations and publication
 
-**All accounts and behaviours are synthetic.** Results demonstrate learning in the documented simulation, not validated performance on a real SaaS. The generator includes seasonality, weekly usage, disengagement shocks, support/payment effects and stochastic cancellations. It is not an empirically fitted customer simulator.
+**All accounts and behaviours are synthetic.** Results demonstrate learning in the documented simulation, not validated performance on a real SaaS. The generator includes lower weekend activity, weekly-use accounts, dissatisfaction shocks, support/payment effects and stochastic cancellations. It is not an empirically fitted customer simulator.
 
 Large CSVs, local caches, model binaries, the virtual environment and generated outputs are excluded from Git. Regenerate them from the scripts. A small public CSV sample and a measured experiment summary are provided under `examples/` and `EXPERIMENT.md`. No real names, brands, customer data or credentials are needed. Publishing to GitHub is a separate step; this project does not publish automatically.
 

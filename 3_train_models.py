@@ -10,7 +10,8 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
-from evaluation import metrics, fit_calibration, calibrate, select_threshold, top_by_date
+from evaluation import (metrics, fit_calibration, calibrate, select_threshold, top_by_date,
+                        recall_at_volume, bootstrap_ap_difference)
 from configuration import CACHE, MODELS, RESULTS, USAGE_COLUMNS, MODEL_NAMES, GRU_DESCRIPTION, create_directories
 from data import ChurnWindows, keep_batch
 from models import create_model, describe_model
@@ -32,6 +33,35 @@ def predict(model, batches, device):
         predictions.append(logits.float().cpu())
         labels.append(y.cpu())
     return torch.cat(predictions), torch.cat(labels)
+
+
+def converged_baseline(base):
+    """Solve Logistic Regression on all training rows, without class weights or early stopping.
+
+    The epoch-based baseline stops when validation AP stalls. This reference shows
+    whether the comparison depends on where that training happened to stop.
+    """
+    def rows(group):
+        index = base["split"][group]
+        return base["summaries"][index].double(), base["examples"][index, 2].double()
+
+    x, y = rows("train")
+    weights = torch.zeros(x.shape[1] + 1, dtype=torch.double, device=x.device, requires_grad=True)
+    optimizer = torch.optim.LBFGS([weights], max_iter=150, tolerance_grad=1e-8, line_search_fn="strong_wolfe")
+
+    def closure():
+        optimizer.zero_grad()
+        loss = nn.functional.binary_cross_entropy_with_logits(x @ weights[1:] + weights[0], y)
+        loss = loss + 1e-4 * weights[1:].square().sum()
+        loss.backward()
+        return loss
+
+    optimizer.step(closure)
+    scores = {}
+    for group in ("validation", "test"):
+        x, y = rows(group)
+        scores[group] = torch.sigmoid(x @ weights.detach()[1:] + weights.detach()[0]).float().cpu(), y.float().cpu()
+    return scores
 
 
 def train(args):
@@ -77,7 +107,7 @@ def train(args):
     # Weight positive examples so missing a cancellation contributes more to the loss.
     # Weighting changes the score scale. We calibrate probabilities on validation data later.
     loss_fn = nn.BCEWithLogitsLoss(pos_weight=weight)
-    curves, results = [], {}
+    curves, results, test_scores = [], {}, {}
 
     for name in ("logistic", "gru"):
         # 2. Give each candidate a fresh model and optimizer.
@@ -102,7 +132,7 @@ def train(args):
         gpu_path = RESULTS / f"gpu_{name}.csv"
         if device.type == "cuda":
             torch.cuda.reset_peak_memory_stats()
-        with GPUMonitor(gpu_path, MODEL_NAMES[name]) as monitor:
+        with GPUMonitor(gpu_path, MODEL_NAMES[name], enabled=device.type == "cuda") as monitor:
             for epoch in range(1, epochs + 1):
                 model.train()
                 if device.type == "cuda":
@@ -165,6 +195,7 @@ def train(args):
             "validation": metrics(y_val, validation_probabilities, threshold),
             "test": metrics(test_y, test_probabilities, threshold),
             "uncalibrated_test": metrics(test_y, torch.sigmoid(test_logits), threshold=0.5),
+            "recall_at_volume": recall_at_volume(test_y, test_probabilities),
             "prioritization_by_date": top_by_date(test_y, test_probabilities, test_indices[:, 1]),
             "total_seconds": time.perf_counter() - start,
             "parameters": sum(p.numel() for p in model.parameters()),
@@ -173,6 +204,7 @@ def train(args):
             "gpu": monitor.summary(), "epochs_run": epoch, "calibration": calibration_fit,
         }
         results[name] = result
+        test_scores[name] = test_probabilities
         torch.save({"model": name, "full_name": MODEL_NAMES[name], "state": best_state, "configuration": model_config,
                     "calibration": calibration_fit, "threshold": threshold, "preprocessing": metadata}, MODELS / f"{name}.pt")
         with (RESULTS / f"test_predictions_{name}.csv").open("w", encoding="utf-8", newline="") as file:
@@ -184,12 +216,24 @@ def train(args):
         if device.type == "cuda":
             torch.cuda.empty_cache()
 
-    # 5. Record the measured results regardless of which candidate wins.
+    # 5. Check how much of the difference survives sampling noise and a fully solved baseline.
+    # These test-set checks describe the comparison. They never influence model selection.
+    accounts = test_indices[:, 0]
+    reference = converged_baseline(base)
+    comparison = {
+        "gru_minus_logistic": bootstrap_ap_difference(test_y, test_scores["gru"], test_scores["logistic"], accounts),
+        "converged_logistic": {group + "_ap": metrics(y, p)["pr_auc_ap"] for group, (p, y) in reference.items()},
+        "gru_minus_converged_logistic": bootstrap_ap_difference(
+            test_y, test_scores["gru"], reference["test"][0], accounts),
+        "scope": "Intervals cover account sampling. They exclude variation between training seeds and calendar periods.",
+    }
+
+    # 6. Record the measured results regardless of which candidate wins.
     selected = max(results, key=lambda n: results[n]["validation"]["pr_auc_ap"])
     report = {
         "synthetic_data": True, "customers": base["customers"], "days": base["days"],
         "selection_criterion": "Highest validation average precision. The test set is reserved for evaluation.",
-        "selected_model": selected, "models": results,
+        "selected_model": selected, "models": results, "comparison": comparison,
         "selected_model_name": MODEL_NAMES[selected], "gru_definition": GRU_DESCRIPTION,
         "environment": {"python": platform.python_version(), "pytorch": torch.__version__,
                      "cuda": torch.version.cuda, "device": str(device),
@@ -212,7 +256,7 @@ if __name__ == "__main__":
     parser.add_argument("--hidden-size", type=int, default=128)
     parser.add_argument("--layers", type=int, default=2)
     parser.add_argument("--logistic-epochs", type=int, default=12)
-    parser.add_argument("--gru-epochs", type=int, default=6)
+    parser.add_argument("--gru-epochs", type=int, default=12)
     parser.add_argument("--data-on-cpu", action="store_true")
     parser.add_argument("--amp", action="store_true")
     train(parser.parse_args())

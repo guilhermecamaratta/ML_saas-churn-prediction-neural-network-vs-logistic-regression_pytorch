@@ -1,301 +1,301 @@
 customer_id,reference_date,last_usage_date,days_since_last_use,never_used,active_days_30d,monthly_fee,logistic_regression_risk,neural_network_gru_risk,selected_model_id,selected_model,churn_risk_30d,above_validation_threshold,observed_signals
-C047984,2025-12-31,2025-12-16,15,0,2,2346.0,0.124975,0.16691,gru,Artificial Neural Network (GRU),0.16691,1,at least 14 days without usage
-C079278,2025-12-31,2025-12-11,20,0,1,3312.0,0.115614,0.160089,gru,Artificial Neural Network (GRU),0.160089,1,at least 14 days without usage
-C025339,2025-12-31,2025-12-25,6,0,6,3174.0,0.132252,0.158468,gru,Artificial Neural Network (GRU),0.158468,1,no descriptive flag
-C063669,2025-12-31,2025-10-20,72,0,0,4485.0,0.107085,0.15459,gru,Artificial Neural Network (GRU),0.15459,1,at least 14 days without usage
-C064404,2025-12-31,2025-11-03,58,0,0,4899.0,0.112815,0.154034,gru,Artificial Neural Network (GRU),0.154034,1,at least 14 days without usage
-C049372,2025-12-31,2025-12-29,2,0,7,3726.0,0.134906,0.153795,gru,Artificial Neural Network (GRU),0.153795,1,no descriptive flag
-C050591,2025-12-31,2025-12-14,17,0,5,2769.0,0.108886,0.153434,gru,Artificial Neural Network (GRU),0.153434,1,at least 14 days without usage
-C116096,2025-12-31,2025-12-13,18,0,2,4761.0,0.11331,0.152318,gru,Artificial Neural Network (GRU),0.152318,1,at least 14 days without usage
-C079999,2025-12-31,2025-11-11,50,0,0,2613.0,0.110781,0.151748,gru,Artificial Neural Network (GRU),0.151748,1,at least 14 days without usage
-C015928,2025-12-31,2025-12-14,17,0,1,2067.0,0.09829,0.151427,gru,Artificial Neural Network (GRU),0.151427,1,at least 14 days without usage
-C094530,2025-12-31,2025-12-24,7,0,4,4485.0,0.124767,0.150392,gru,Artificial Neural Network (GRU),0.150392,1,core actions fell by more than 50% in the last week
-C042831,2025-12-31,2025-11-28,33,0,0,4416.0,0.12335,0.148436,gru,Artificial Neural Network (GRU),0.148436,1,at least 14 days without usage
-C112257,2025-12-31,2025-11-24,37,0,0,2208.0,0.110135,0.147607,gru,Artificial Neural Network (GRU),0.147607,1,at least 14 days without usage
-C087554,2025-12-31,2025-12-29,2,0,6,276.0,0.122846,0.14753,gru,Artificial Neural Network (GRU),0.14753,1,no descriptive flag
-C015639,2025-12-31,2025-12-06,25,0,1,2346.0,0.110877,0.146166,gru,Artificial Neural Network (GRU),0.146166,1,at least 14 days without usage
-C087395,2025-12-31,2025-12-12,19,0,4,1311.0,0.105481,0.146025,gru,Artificial Neural Network (GRU),0.146025,1,at least 14 days without usage
-C080418,2025-12-31,2025-12-18,13,0,1,1380.0,0.104173,0.145577,gru,Artificial Neural Network (GRU),0.145577,1,no descriptive flag
-C067612,2025-12-31,2025-11-20,41,0,0,3105.0,0.118325,0.1455,gru,Artificial Neural Network (GRU),0.1455,1,at least 14 days without usage
-C100831,2025-12-31,2025-12-29,2,0,8,2553.0,0.119195,0.145042,gru,Artificial Neural Network (GRU),0.145042,1,no descriptive flag
-C066443,2025-12-31,2025-11-11,50,0,0,798.0,0.089296,0.144806,gru,Artificial Neural Network (GRU),0.144806,1,at least 14 days without usage
-C076452,2025-12-31,2025-12-26,5,0,8,3519.0,0.126417,0.143828,gru,Artificial Neural Network (GRU),0.143828,1,core actions fell by more than 50% in the last week
-C109022,2025-12-31,2025-12-24,7,0,8,2898.0,0.112837,0.143819,gru,Artificial Neural Network (GRU),0.143819,1,core actions fell by more than 50% in the last week
-C048646,2025-12-31,2025-12-15,16,0,1,4830.0,0.135247,0.143362,gru,Artificial Neural Network (GRU),0.143362,1,at least 14 days without usage
-C023898,2025-12-31,2025-12-19,12,0,7,2535.0,0.117459,0.142519,gru,Artificial Neural Network (GRU),0.142519,1,core actions fell by more than 50% in the last week
-C024878,2025-12-31,2025-12-31,0,0,10,3519.0,0.124739,0.140972,gru,Artificial Neural Network (GRU),0.140972,1,no descriptive flag
-C009202,2025-12-31,2025-12-27,4,0,12,2139.0,0.129155,0.140894,gru,Artificial Neural Network (GRU),0.140894,1,core actions fell by more than 50% in the last week
-C082462,2025-12-31,2025-12-18,13,0,5,2301.0,0.107441,0.140783,gru,Artificial Neural Network (GRU),0.140783,1,core actions fell by more than 50% in the last week
-C094956,2025-12-31,2025-12-30,1,0,4,2067.0,0.126143,0.140236,gru,Artificial Neural Network (GRU),0.140236,1,no descriptive flag
-C080224,2025-12-31,2025-12-31,0,0,9,3105.0,0.146511,0.139885,gru,Artificial Neural Network (GRU),0.139885,1,core actions fell by more than 50% in the last week
-C001520,2025-12-31,2025-12-17,14,0,1,2574.0,0.099237,0.139448,gru,Artificial Neural Network (GRU),0.139448,1,at least 14 days without usage
-C050647,2025-12-31,2025-12-18,13,0,1,2208.0,0.122996,0.139444,gru,Artificial Neural Network (GRU),0.139444,1,core actions fell by more than 50% in the last week
-C034121,2025-12-31,2025-12-19,12,0,2,5382.0,0.118204,0.139435,gru,Artificial Neural Network (GRU),0.139435,1,no descriptive flag
-C031971,2025-12-31,2025-12-19,12,0,3,234.0,0.106583,0.139361,gru,Artificial Neural Network (GRU),0.139361,1,core actions fell by more than 50% in the last week
-C026310,2025-12-31,2025-12-17,14,0,1,4554.0,0.115192,0.139241,gru,Artificial Neural Network (GRU),0.139241,1,at least 14 days without usage
-C009600,2025-12-31,2025-12-24,7,0,8,4968.0,0.11709,0.139097,gru,Artificial Neural Network (GRU),0.139097,1,no descriptive flag
-C057839,2025-12-31,2025-12-24,7,0,5,897.0,0.107958,0.139086,gru,Artificial Neural Network (GRU),0.139086,1,core actions fell by more than 50% in the last week
-C094376,2025-12-31,2025-10-12,80,0,0,5106.0,0.103542,0.139008,gru,Artificial Neural Network (GRU),0.139008,1,at least 14 days without usage
-C109479,2025-12-31,2025-11-08,53,0,0,1725.0,0.101396,0.138855,gru,Artificial Neural Network (GRU),0.138855,1,at least 14 days without usage
-C054601,2025-12-31,2025-12-18,13,0,5,3519.0,0.124912,0.138789,gru,Artificial Neural Network (GRU),0.138789,1,no descriptive flag
-C004452,2025-12-31,2025-12-23,8,0,8,3450.0,0.130619,0.138735,gru,Artificial Neural Network (GRU),0.138735,1,core actions fell by more than 50% in the last week
-C074521,2025-12-31,2025-12-29,2,0,7,3519.0,0.110975,0.138701,gru,Artificial Neural Network (GRU),0.138701,1,no descriptive flag
-C097307,2025-12-31,2025-10-22,70,0,0,988.0,0.088074,0.138602,gru,Artificial Neural Network (GRU),0.138602,1,at least 14 days without usage
-C040075,2025-12-31,2025-12-25,6,0,7,4278.0,0.125292,0.138601,gru,Artificial Neural Network (GRU),0.138601,1,core actions fell by more than 50% in the last week
-C074189,2025-12-31,2025-12-03,28,0,1,4485.0,0.111633,0.138588,gru,Artificial Neural Network (GRU),0.138588,1,at least 14 days without usage
-C100514,2025-12-31,2025-12-30,1,0,9,4278.0,0.117758,0.138579,gru,Artificial Neural Network (GRU),0.138579,1,no descriptive flag
-C062297,2025-12-31,2025-12-09,22,0,2,3036.0,0.125385,0.138536,gru,Artificial Neural Network (GRU),0.138536,1,at least 14 days without usage
-C040311,2025-12-31,2025-11-06,55,0,0,1677.0,0.095302,0.138522,gru,Artificial Neural Network (GRU),0.138522,1,at least 14 days without usage
-C030367,2025-12-31,2025-12-31,0,0,11,4347.0,0.146464,0.138502,gru,Artificial Neural Network (GRU),0.138502,1,no descriptive flag
-C099942,2025-12-31,2025-12-27,4,0,5,4554.0,0.135294,0.137993,gru,Artificial Neural Network (GRU),0.137993,1,no descriptive flag
-C053389,2025-12-31,2025-12-12,19,0,2,3174.0,0.12047,0.137991,gru,Artificial Neural Network (GRU),0.137991,1,at least 14 days without usage
-C109947,2025-12-31,2025-12-04,27,0,2,3864.0,0.111198,0.13796,gru,Artificial Neural Network (GRU),0.13796,1,at least 14 days without usage
-C091778,2025-12-31,2025-10-24,68,0,0,4209.0,0.104216,0.137866,gru,Artificial Neural Network (GRU),0.137866,1,at least 14 days without usage
-C089842,2025-12-31,2025-12-01,30,0,0,3657.0,0.10462,0.137784,gru,Artificial Neural Network (GRU),0.137784,1,at least 14 days without usage
-C049794,2025-12-31,2025-12-23,8,0,5,1242.0,0.104985,0.137762,gru,Artificial Neural Network (GRU),0.137762,1,core actions fell by more than 50% in the last week
-C004415,2025-12-31,2025-12-20,11,0,8,4830.0,0.114149,0.137756,gru,Artificial Neural Network (GRU),0.137756,1,core actions fell by more than 50% in the last week
-C063484,2025-12-31,2025-12-25,6,0,2,3450.0,0.124113,0.137446,gru,Artificial Neural Network (GRU),0.137446,1,no descriptive flag
-C045872,2025-12-31,2025-12-24,7,0,4,2415.0,0.127538,0.137442,gru,Artificial Neural Network (GRU),0.137442,1,core actions fell by more than 50% in the last week
-C019246,2025-12-31,2025-12-31,0,0,12,3036.0,0.153759,0.137278,gru,Artificial Neural Network (GRU),0.137278,1,no descriptive flag
-C025165,2025-12-31,2025-11-27,34,0,0,2898.0,0.106142,0.13695,gru,Artificial Neural Network (GRU),0.13695,1,at least 14 days without usage
-C029013,2025-12-31,2025-12-30,1,0,5,4209.0,0.123442,0.136854,gru,Artificial Neural Network (GRU),0.136854,1,core actions fell by more than 50% in the last week
-C114276,2025-12-31,2025-12-21,10,0,2,4278.0,0.113272,0.136818,gru,Artificial Neural Network (GRU),0.136818,1,no descriptive flag
-C076678,2025-12-31,2025-12-26,5,0,1,5106.0,0.098504,0.136806,gru,Artificial Neural Network (GRU),0.136806,1,no descriptive flag
-C116502,2025-12-31,2025-12-08,23,0,2,3312.0,0.105818,0.136728,gru,Artificial Neural Network (GRU),0.136728,1,at least 14 days without usage
-C068484,2025-12-31,2025-12-30,1,0,7,4002.0,0.125056,0.136685,gru,Artificial Neural Network (GRU),0.136685,1,no descriptive flag
-C094572,2025-12-31,2025-12-09,22,0,1,2898.0,0.102106,0.136422,gru,Artificial Neural Network (GRU),0.136422,1,at least 14 days without usage
-C037287,2025-12-31,2025-12-25,6,0,8,3657.0,0.131315,0.136174,gru,Artificial Neural Network (GRU),0.136174,1,no descriptive flag
-C039896,2025-12-31,2025-12-10,21,0,2,4140.0,0.109494,0.136098,gru,Artificial Neural Network (GRU),0.136098,1,at least 14 days without usage
-C030402,2025-12-31,2025-11-14,47,0,0,1178.0,0.094054,0.136056,gru,Artificial Neural Network (GRU),0.136056,1,at least 14 days without usage
-C106561,2025-12-31,2025-12-31,0,0,6,2067.0,0.118847,0.135949,gru,Artificial Neural Network (GRU),0.135949,1,no descriptive flag
-C072980,2025-12-31,2025-12-26,5,0,11,3864.0,0.124639,0.135906,gru,Artificial Neural Network (GRU),0.135906,1,no descriptive flag
-C112397,2025-12-31,2025-12-17,14,0,1,4140.0,0.116031,0.135875,gru,Artificial Neural Network (GRU),0.135875,1,at least 14 days without usage
-C064699,2025-12-31,2025-12-20,11,0,2,4140.0,0.121685,0.135858,gru,Artificial Neural Network (GRU),0.135858,1,core actions fell by more than 50% in the last week
-C068462,2025-12-31,2025-11-27,34,0,0,2886.0,0.094394,0.135547,gru,Artificial Neural Network (GRU),0.135547,1,at least 14 days without usage
-C056593,2025-12-31,2025-11-16,45,0,0,2964.0,0.099077,0.135539,gru,Artificial Neural Network (GRU),0.135539,1,at least 14 days without usage
-C107862,2025-12-31,2025-11-28,33,0,0,858.0,0.105036,0.135533,gru,Artificial Neural Network (GRU),0.135533,1,at least 14 days without usage
-C078706,2025-12-31,2025-11-22,39,0,0,1092.0,0.094111,0.135458,gru,Artificial Neural Network (GRU),0.135458,1,at least 14 days without usage
-C029912,2025-12-31,2025-12-18,13,0,4,2886.0,0.107692,0.13539,gru,Artificial Neural Network (GRU),0.13539,1,no descriptive flag
-C073959,2025-12-31,2025-12-23,8,0,4,5244.0,0.127992,0.135213,gru,Artificial Neural Network (GRU),0.135213,1,core actions fell by more than 50% in the last week
-C113086,2025-12-31,2025-12-22,9,0,4,1716.0,0.109328,0.135145,gru,Artificial Neural Network (GRU),0.135145,1,core actions fell by more than 50% in the last week
-C036955,2025-12-31,2025-12-25,6,0,4,1833.0,0.102462,0.135037,gru,Artificial Neural Network (GRU),0.135037,1,no descriptive flag
-C007590,2025-12-31,2025-12-25,6,0,7,3588.0,0.114628,0.135034,gru,Artificial Neural Network (GRU),0.135034,1,no descriptive flag
-C031816,2025-12-31,2025-12-19,12,0,4,2346.0,0.10537,0.134997,gru,Artificial Neural Network (GRU),0.134997,1,core actions fell by more than 50% in the last week
-C082129,2025-12-31,2025-12-13,18,0,6,1443.0,0.095035,0.134909,gru,Artificial Neural Network (GRU),0.134909,1,at least 14 days without usage
-C039363,2025-12-31,2025-12-31,0,0,4,5520.0,0.111357,0.134901,gru,Artificial Neural Network (GRU),0.134901,1,no descriptive flag
-C102083,2025-12-31,2025-12-20,11,0,6,5382.0,0.120678,0.134873,gru,Artificial Neural Network (GRU),0.134873,1,core actions fell by more than 50% in the last week
-C075474,2025-12-31,2025-12-24,7,0,4,5313.0,0.129202,0.134845,gru,Artificial Neural Network (GRU),0.134845,1,no descriptive flag
-C029407,2025-12-31,2025-12-26,5,0,8,759.0,0.139757,0.134793,gru,Artificial Neural Network (GRU),0.134793,1,no descriptive flag
-C075289,2025-12-31,2025-12-24,7,0,9,3657.0,0.133272,0.134745,gru,Artificial Neural Network (GRU),0.134745,1,core actions fell by more than 50% in the last week
-C105092,2025-12-31,2025-11-27,34,0,0,1911.0,0.093725,0.134651,gru,Artificial Neural Network (GRU),0.134651,1,at least 14 days without usage
-C006027,2025-12-31,2025-12-09,22,0,1,4899.0,0.117275,0.134611,gru,Artificial Neural Network (GRU),0.134611,1,at least 14 days without usage
-C022236,2025-12-31,2025-12-22,9,0,2,2262.0,0.107939,0.134591,gru,Artificial Neural Network (GRU),0.134591,1,core actions fell by more than 50% in the last week
-C097542,2025-12-31,2025-12-18,13,0,2,3450.0,0.11425,0.134567,gru,Artificial Neural Network (GRU),0.134567,1,no descriptive flag
-C113813,2025-12-31,2025-12-18,13,0,4,4761.0,0.124663,0.134269,gru,Artificial Neural Network (GRU),0.134269,1,core actions fell by more than 50% in the last week
-C097981,2025-12-31,2025-12-19,12,0,9,1368.0,0.100271,0.134174,gru,Artificial Neural Network (GRU),0.134174,1,core actions fell by more than 50% in the last week
-C029286,2025-12-31,2025-12-23,8,0,5,702.0,0.087061,0.134139,gru,Artificial Neural Network (GRU),0.134139,1,core actions fell by more than 50% in the last week
-C048399,2025-12-31,2025-12-30,1,0,8,2070.0,0.122847,0.134019,gru,Artificial Neural Network (GRU),0.134019,1,core actions fell by more than 50% in the last week
-C101345,2025-12-31,2025-11-20,41,0,0,3003.0,0.100793,0.133985,gru,Artificial Neural Network (GRU),0.133985,1,at least 14 days without usage
-C063913,2025-12-31,2025-12-05,26,0,1,2418.0,0.107737,0.133959,gru,Artificial Neural Network (GRU),0.133959,1,at least 14 days without usage
-C061809,2025-12-31,2025-12-13,18,0,1,5520.0,0.114596,0.133904,gru,Artificial Neural Network (GRU),0.133904,1,at least 14 days without usage
-C034457,2025-12-31,2025-11-25,36,0,0,5175.0,0.111197,0.133894,gru,Artificial Neural Network (GRU),0.133894,1,at least 14 days without usage
-C099554,2025-12-31,2025-12-09,22,0,2,3864.0,0.106891,0.133852,gru,Artificial Neural Network (GRU),0.133852,1,at least 14 days without usage
-C069569,2025-12-31,2025-12-31,0,0,5,1950.0,0.127334,0.133589,gru,Artificial Neural Network (GRU),0.133589,1,no descriptive flag
-C024862,2025-12-31,2025-12-12,19,0,3,3726.0,0.114844,0.133542,gru,Artificial Neural Network (GRU),0.133542,1,at least 14 days without usage
-C036664,2025-12-31,2025-11-21,40,0,0,546.0,0.094225,0.133542,gru,Artificial Neural Network (GRU),0.133542,1,at least 14 days without usage
-C092127,2025-12-31,2025-12-17,14,0,7,1311.0,0.116196,0.133525,gru,Artificial Neural Network (GRU),0.133525,1,at least 14 days without usage
-C106340,2025-12-31,2025-11-30,31,0,0,4278.0,0.105145,0.133516,gru,Artificial Neural Network (GRU),0.133516,1,at least 14 days without usage
-C078092,2025-12-31,2025-12-21,10,0,4,1725.0,0.12818,0.133509,gru,Artificial Neural Network (GRU),0.133509,1,core actions fell by more than 50% in the last week
-C038698,2025-12-31,2025-12-23,8,0,8,4830.0,0.1269,0.133399,gru,Artificial Neural Network (GRU),0.133399,1,core actions fell by more than 50% in the last week
-C118508,2025-12-31,2025-12-24,7,0,9,4554.0,0.112989,0.133392,gru,Artificial Neural Network (GRU),0.133392,1,core actions fell by more than 50% in the last week
-C048016,2025-12-31,2025-12-23,8,0,8,1863.0,0.12265,0.133374,gru,Artificial Neural Network (GRU),0.133374,1,no descriptive flag
-C106685,2025-12-31,2025-11-02,59,0,0,3519.0,0.101191,0.133372,gru,Artificial Neural Network (GRU),0.133372,1,at least 14 days without usage
-C049512,2025-12-31,2025-12-20,11,0,6,3036.0,0.113354,0.133327,gru,Artificial Neural Network (GRU),0.133327,1,core actions fell by more than 50% in the last week
-C022305,2025-12-31,2025-12-27,4,0,1,5313.0,0.118958,0.133319,gru,Artificial Neural Network (GRU),0.133319,1,no descriptive flag
-C086119,2025-12-31,2025-12-24,7,0,6,1311.0,0.120675,0.133263,gru,Artificial Neural Network (GRU),0.133263,1,no descriptive flag
-C095641,2025-12-31,2025-12-31,0,0,6,3726.0,0.143275,0.133259,gru,Artificial Neural Network (GRU),0.133259,1,no descriptive flag
-C070885,2025-12-31,2025-12-29,2,0,2,2553.0,0.116758,0.133197,gru,Artificial Neural Network (GRU),0.133197,1,no descriptive flag
-C019485,2025-12-31,2025-12-16,15,0,3,2829.0,0.109841,0.133168,gru,Artificial Neural Network (GRU),0.133168,1,at least 14 days without usage
-C049834,2025-12-31,2025-10-25,67,0,0,1053.0,0.090017,0.133155,gru,Artificial Neural Network (GRU),0.133155,1,at least 14 days without usage
-C018458,2025-12-31,2025-12-08,23,0,1,3105.0,0.113469,0.133147,gru,Artificial Neural Network (GRU),0.133147,1,at least 14 days without usage
-C088619,2025-12-31,2025-12-31,0,0,6,4071.0,0.12542,0.133079,gru,Artificial Neural Network (GRU),0.133079,1,no descriptive flag
-C006006,2025-12-31,2025-10-18,74,0,0,4554.0,0.101419,0.133077,gru,Artificial Neural Network (GRU),0.133077,1,at least 14 days without usage
-C078243,2025-12-31,2025-12-19,12,0,5,3450.0,0.10638,0.133004,gru,Artificial Neural Network (GRU),0.133004,1,no descriptive flag
-C003282,2025-12-31,2025-11-17,44,0,0,2769.0,0.09426,0.132965,gru,Artificial Neural Network (GRU),0.132965,1,at least 14 days without usage
-C037959,2025-12-31,2025-12-19,12,0,4,1794.0,0.102883,0.132904,gru,Artificial Neural Network (GRU),0.132904,1,core actions fell by more than 50% in the last week
-C063306,2025-12-31,2025-12-15,16,0,3,3588.0,0.113252,0.132835,gru,Artificial Neural Network (GRU),0.132835,1,at least 14 days without usage
-C023178,2025-12-31,2025-12-01,30,0,0,4830.0,0.112322,0.132741,gru,Artificial Neural Network (GRU),0.132741,1,at least 14 days without usage
-C089733,2025-12-31,2025-12-05,26,0,1,4761.0,0.111548,0.132708,gru,Artificial Neural Network (GRU),0.132708,1,at least 14 days without usage
-C109057,2025-12-31,2025-11-13,48,0,0,3864.0,0.112578,0.132654,gru,Artificial Neural Network (GRU),0.132654,1,at least 14 days without usage
-C019326,2025-12-31,2025-12-17,14,0,1,2553.0,0.120049,0.132626,gru,Artificial Neural Network (GRU),0.132626,1,at least 14 days without usage
-C096749,2025-12-31,2025-12-30,1,0,9,1035.0,0.121509,0.132554,gru,Artificial Neural Network (GRU),0.132554,1,no descriptive flag
-C051441,2025-12-31,2025-12-26,5,0,5,3243.0,0.118845,0.132513,gru,Artificial Neural Network (GRU),0.132513,1,no descriptive flag
-C093958,2025-12-31,2025-12-29,2,0,8,3174.0,0.111472,0.13251,gru,Artificial Neural Network (GRU),0.13251,1,core actions fell by more than 50% in the last week
-C009700,2025-12-31,2025-12-26,5,0,9,3864.0,0.1188,0.132433,gru,Artificial Neural Network (GRU),0.132433,1,no descriptive flag
-C117074,2025-12-31,2025-12-24,7,0,1,3933.0,0.106657,0.132354,gru,Artificial Neural Network (GRU),0.132354,1,core actions fell by more than 50% in the last week
-C041541,2025-12-31,2025-12-22,9,0,6,3933.0,0.110257,0.132331,gru,Artificial Neural Network (GRU),0.132331,1,no descriptive flag
-C034714,2025-12-31,2025-11-07,54,0,0,5520.0,0.107826,0.132318,gru,Artificial Neural Network (GRU),0.132318,1,at least 14 days without usage
-C068683,2025-12-31,2025-12-24,7,0,7,2484.0,0.123256,0.132285,gru,Artificial Neural Network (GRU),0.132285,1,no descriptive flag
-C018381,2025-12-31,2025-12-21,10,0,5,1989.0,0.096559,0.132255,gru,Artificial Neural Network (GRU),0.132255,1,core actions fell by more than 50% in the last week
-C036146,2025-12-31,2025-12-29,2,0,9,4485.0,0.140954,0.13224,gru,Artificial Neural Network (GRU),0.13224,1,no descriptive flag
-C080120,2025-12-31,2025-11-24,37,0,0,2070.0,0.111045,0.132229,gru,Artificial Neural Network (GRU),0.132229,1,at least 14 days without usage
-C056184,2025-12-31,2025-11-18,43,0,0,3864.0,0.107702,0.132213,gru,Artificial Neural Network (GRU),0.132213,1,at least 14 days without usage
-C097078,2025-12-31,2025-12-29,2,0,8,4071.0,0.124552,0.132165,gru,Artificial Neural Network (GRU),0.132165,1,no descriptive flag
-C092062,2025-12-31,2025-12-22,9,0,4,3726.0,0.126776,0.132107,gru,Artificial Neural Network (GRU),0.132107,1,core actions fell by more than 50% in the last week
-C096535,2025-12-31,2025-12-08,23,0,1,2847.0,0.109158,0.132065,gru,Artificial Neural Network (GRU),0.132065,1,at least 14 days without usage
-C089528,2025-12-31,2025-12-09,22,0,1,2652.0,0.096275,0.13206,gru,Artificial Neural Network (GRU),0.13206,1,at least 14 days without usage
-C000564,2025-12-31,2025-12-29,2,0,3,663.0,0.10832,0.132043,gru,Artificial Neural Network (GRU),0.132043,1,no descriptive flag
-C079345,2025-12-31,2025-12-26,5,0,11,4899.0,0.117452,0.131966,gru,Artificial Neural Network (GRU),0.131966,1,core actions fell by more than 50% in the last week
-C077577,2025-12-31,2025-12-30,1,0,9,2379.0,0.121553,0.131956,gru,Artificial Neural Network (GRU),0.131956,1,no descriptive flag
-C061915,2025-12-31,2025-11-26,35,0,0,5175.0,0.107254,0.13191,gru,Artificial Neural Network (GRU),0.13191,1,at least 14 days without usage
-C027407,2025-12-31,2025-11-28,33,0,0,4485.0,0.104293,0.13189,gru,Artificial Neural Network (GRU),0.13189,1,at least 14 days without usage
-C036633,2025-12-31,2025-12-09,22,0,2,2769.0,0.102368,0.13188,gru,Artificial Neural Network (GRU),0.13188,1,at least 14 days without usage
-C029325,2025-12-31,2025-12-03,28,0,1,4968.0,0.110674,0.131815,gru,Artificial Neural Network (GRU),0.131815,1,at least 14 days without usage
-C012375,2025-12-31,2025-12-26,5,0,6,2760.0,0.126008,0.131787,gru,Artificial Neural Network (GRU),0.131787,1,core actions fell by more than 50% in the last week
-C057099,2025-12-31,2025-12-28,3,0,5,3450.0,0.108253,0.131762,gru,Artificial Neural Network (GRU),0.131762,1,core actions fell by more than 50% in the last week
-C007848,2025-12-31,2025-12-30,1,0,1,2223.0,0.111606,0.131735,gru,Artificial Neural Network (GRU),0.131735,1,no descriptive flag
-C025882,2025-12-31,2025-12-23,8,0,4,4830.0,0.119916,0.131723,gru,Artificial Neural Network (GRU),0.131723,1,no descriptive flag
-C092319,2025-12-31,2025-12-08,23,0,1,3795.0,0.103487,0.131721,gru,Artificial Neural Network (GRU),0.131721,1,at least 14 days without usage
-C112270,2025-12-31,2025-12-08,23,0,1,1482.0,0.099367,0.13171,gru,Artificial Neural Network (GRU),0.13171,1,at least 14 days without usage
-C079582,2025-12-31,2025-12-08,23,0,2,2829.0,0.118381,0.131561,gru,Artificial Neural Network (GRU),0.131561,1,at least 14 days without usage
-C075599,2025-12-31,2025-12-15,16,0,3,2001.0,0.104972,0.131537,gru,Artificial Neural Network (GRU),0.131537,1,at least 14 days without usage
-C025615,2025-12-31,2025-12-30,1,0,5,1444.0,0.096609,0.131496,gru,Artificial Neural Network (GRU),0.131496,1,no descriptive flag
-C054764,2025-12-31,2025-12-27,4,0,5,5382.0,0.123453,0.131482,gru,Artificial Neural Network (GRU),0.131482,1,no descriptive flag
-C024906,2025-12-31,2025-12-20,11,0,6,4347.0,0.115548,0.131461,gru,Artificial Neural Network (GRU),0.131461,1,no descriptive flag
-C069152,2025-12-31,2025-12-11,20,0,3,702.0,0.097925,0.131431,gru,Artificial Neural Network (GRU),0.131431,1,at least 14 days without usage
-C096585,2025-12-31,2025-12-30,1,0,2,468.0,0.097151,0.131333,gru,Artificial Neural Network (GRU),0.131333,1,no descriptive flag
-C091065,2025-12-31,2025-12-24,7,0,3,1104.0,0.112395,0.131308,gru,Artificial Neural Network (GRU),0.131308,1,core actions fell by more than 50% in the last week
-C065844,2025-12-31,2025-12-16,15,0,3,5451.0,0.117039,0.131276,gru,Artificial Neural Network (GRU),0.131276,1,at least 14 days without usage
-C066367,2025-12-31,2025-12-27,4,0,5,3003.0,0.124033,0.131261,gru,Artificial Neural Network (GRU),0.131261,1,core actions fell by more than 50% in the last week
-C060176,2025-12-31,2025-12-24,7,0,3,1794.0,0.118168,0.131253,gru,Artificial Neural Network (GRU),0.131253,1,no descriptive flag
-C090430,2025-12-31,2025-12-30,1,0,3,5313.0,0.149193,0.131246,gru,Artificial Neural Network (GRU),0.131246,1,no descriptive flag
-C085316,2025-12-31,2025-12-25,6,0,2,3519.0,0.124166,0.131227,gru,Artificial Neural Network (GRU),0.131227,1,no descriptive flag
-C103464,2025-12-31,2025-12-24,7,0,8,3312.0,0.115305,0.131221,gru,Artificial Neural Network (GRU),0.131221,1,core actions fell by more than 50% in the last week
-C093043,2025-12-31,2025-12-05,26,0,2,1287.0,0.090169,0.1312,gru,Artificial Neural Network (GRU),0.1312,1,at least 14 days without usage
-C007334,2025-12-31,2025-12-30,1,0,6,5313.0,0.13624,0.131104,gru,Artificial Neural Network (GRU),0.131104,1,core actions fell by more than 50% in the last week
-C052629,2025-12-31,2025-12-30,1,0,6,1677.0,0.123914,0.131087,gru,Artificial Neural Network (GRU),0.131087,1,core actions fell by more than 50% in the last week
-C059478,2025-12-31,2025-11-21,40,0,0,3519.0,0.109012,0.131066,gru,Artificial Neural Network (GRU),0.131066,1,at least 14 days without usage
-C064466,2025-12-31,2025-12-14,17,0,2,5106.0,0.104138,0.131029,gru,Artificial Neural Network (GRU),0.131029,1,at least 14 days without usage
-C070826,2025-12-31,2025-11-28,33,0,0,1599.0,0.095821,0.131019,gru,Artificial Neural Network (GRU),0.131019,1,at least 14 days without usage
-C002544,2025-12-31,2025-12-29,2,0,8,4485.0,0.12469,0.131014,gru,Artificial Neural Network (GRU),0.131014,1,no descriptive flag
-C055752,2025-12-31,2025-11-25,36,0,0,4071.0,0.11193,0.130999,gru,Artificial Neural Network (GRU),0.130999,1,at least 14 days without usage
-C042362,2025-12-31,2025-12-25,6,0,7,5175.0,0.114502,0.130942,gru,Artificial Neural Network (GRU),0.130942,1,no descriptive flag
-C059126,2025-12-31,2025-12-20,11,0,7,1330.0,0.095696,0.130923,gru,Artificial Neural Network (GRU),0.130923,1,core actions fell by more than 50% in the last week
-C012674,2025-12-31,2025-11-27,34,0,0,2691.0,0.110077,0.130916,gru,Artificial Neural Network (GRU),0.130916,1,at least 14 days without usage
-C072801,2025-12-31,2025-12-21,10,0,5,1656.0,0.105585,0.130867,gru,Artificial Neural Network (GRU),0.130867,1,core actions fell by more than 50% in the last week
-C064769,2025-12-31,2025-12-27,4,0,9,4554.0,0.121651,0.130865,gru,Artificial Neural Network (GRU),0.130865,1,no descriptive flag
-C076429,2025-12-31,2025-11-25,36,0,0,1932.0,0.108189,0.130842,gru,Artificial Neural Network (GRU),0.130842,1,at least 14 days without usage
-C110975,2025-12-31,2025-12-04,27,0,1,4761.0,0.109282,0.13083,gru,Artificial Neural Network (GRU),0.13083,1,at least 14 days without usage
-C096556,2025-12-31,2025-12-20,11,0,4,2379.0,0.099938,0.130769,gru,Artificial Neural Network (GRU),0.130769,1,core actions fell by more than 50% in the last week
-C009538,2025-12-31,2025-12-15,16,0,2,3450.0,0.10731,0.130759,gru,Artificial Neural Network (GRU),0.130759,1,at least 14 days without usage
-C003827,2025-12-31,2025-12-29,2,0,8,3519.0,0.12059,0.130692,gru,Artificial Neural Network (GRU),0.130692,1,no descriptive flag
-C018424,2025-12-31,2025-12-22,9,0,4,4899.0,0.119238,0.130641,gru,Artificial Neural Network (GRU),0.130641,1,core actions fell by more than 50% in the last week
-C020678,2025-12-31,2025-11-17,44,0,0,1007.0,0.08083,0.130618,gru,Artificial Neural Network (GRU),0.130618,1,at least 14 days without usage
-C020371,2025-12-31,2025-12-19,12,0,2,2496.0,0.106532,0.13061,gru,Artificial Neural Network (GRU),0.13061,1,core actions fell by more than 50% in the last week
-C047873,2025-12-31,2025-12-01,30,0,0,2730.0,0.088422,0.130607,gru,Artificial Neural Network (GRU),0.130607,1,at least 14 days without usage
-C017200,2025-12-31,2025-12-17,14,0,6,4554.0,0.111205,0.13058,gru,Artificial Neural Network (GRU),0.13058,1,at least 14 days without usage
-C056742,2025-12-31,2025-11-18,43,0,0,5313.0,0.105037,0.130578,gru,Artificial Neural Network (GRU),0.130578,1,at least 14 days without usage
-C052291,2025-12-31,2025-12-25,6,0,2,3657.0,0.12035,0.130542,gru,Artificial Neural Network (GRU),0.130542,1,no descriptive flag
-C023157,2025-12-31,2025-12-21,10,0,4,4899.0,0.115364,0.130524,gru,Artificial Neural Network (GRU),0.130524,1,no descriptive flag
-C081340,2025-12-31,2025-12-11,20,0,3,4968.0,0.110392,0.130489,gru,Artificial Neural Network (GRU),0.130489,1,at least 14 days without usage
-C062189,2025-12-31,2025-12-25,6,0,8,5520.0,0.128149,0.130488,gru,Artificial Neural Network (GRU),0.130488,1,core actions fell by more than 50% in the last week
-C051713,2025-12-31,2025-12-16,15,0,3,5244.0,0.115374,0.130434,gru,Artificial Neural Network (GRU),0.130434,1,at least 14 days without usage
-C114267,2025-12-31,2025-12-31,0,0,5,2964.0,0.118462,0.130402,gru,Artificial Neural Network (GRU),0.130402,1,no descriptive flag
-C077022,2025-12-31,2025-12-25,6,0,6,4485.0,0.105151,0.130394,gru,Artificial Neural Network (GRU),0.130394,1,no descriptive flag
-C080138,2025-12-31,2025-12-05,26,0,2,3081.0,0.097705,0.130391,gru,Artificial Neural Network (GRU),0.130391,1,at least 14 days without usage
-C000584,2025-12-31,2025-11-17,44,0,0,3174.0,0.108199,0.130349,gru,Artificial Neural Network (GRU),0.130349,1,at least 14 days without usage
-C118963,2025-12-31,2025-12-11,20,0,2,1521.0,0.092291,0.130298,gru,Artificial Neural Network (GRU),0.130298,1,at least 14 days without usage
-C115959,2025-12-31,2025-12-10,21,0,1,2829.0,0.113574,0.130262,gru,Artificial Neural Network (GRU),0.130262,1,at least 14 days without usage
-C070434,2025-12-31,2025-12-16,15,0,4,2277.0,0.108849,0.130237,gru,Artificial Neural Network (GRU),0.130237,1,at least 14 days without usage
-C117525,2025-12-31,2025-12-19,12,0,1,3588.0,0.11571,0.130215,gru,Artificial Neural Network (GRU),0.130215,1,core actions fell by more than 50% in the last week
-C011021,2025-12-31,2025-12-31,0,0,8,2379.0,0.137771,0.130205,gru,Artificial Neural Network (GRU),0.130205,1,no descriptive flag
-C092568,2025-12-31,2025-12-12,19,0,2,4416.0,0.103714,0.130113,gru,Artificial Neural Network (GRU),0.130113,1,at least 14 days without usage
-C105090,2025-12-31,2025-12-23,8,0,8,5313.0,0.127742,0.130093,gru,Artificial Neural Network (GRU),0.130093,1,core actions fell by more than 50% in the last week
-C001147,2025-12-31,2025-12-25,6,0,5,4830.0,0.117617,0.130078,gru,Artificial Neural Network (GRU),0.130078,1,core actions fell by more than 50% in the last week
-C099042,2025-12-31,2025-12-11,20,0,1,4278.0,0.103525,0.130056,gru,Artificial Neural Network (GRU),0.130056,1,at least 14 days without usage
-C111515,2025-12-31,2025-12-15,16,0,8,2535.0,0.087254,0.130022,gru,Artificial Neural Network (GRU),0.130022,1,at least 14 days without usage
-C093184,2025-12-31,2025-12-17,14,0,2,1911.0,0.094078,0.13,gru,Artificial Neural Network (GRU),0.13,1,at least 14 days without usage
-C110766,2025-12-31,2025-12-29,2,0,7,1311.0,0.118544,0.129998,gru,Artificial Neural Network (GRU),0.129998,1,no descriptive flag
-C107551,2025-12-31,2025-12-06,25,0,1,3081.0,0.095626,0.129964,gru,Artificial Neural Network (GRU),0.129964,1,at least 14 days without usage
-C107308,2025-12-31,2025-11-19,42,0,0,585.0,0.087534,0.129921,gru,Artificial Neural Network (GRU),0.129921,1,at least 14 days without usage
-C059984,2025-12-31,2025-12-08,23,0,1,836.0,0.082137,0.129918,gru,Artificial Neural Network (GRU),0.129918,1,at least 14 days without usage
-C064724,2025-12-31,2025-12-19,12,0,7,2301.0,0.094781,0.129907,gru,Artificial Neural Network (GRU),0.129907,1,no descriptive flag
-C010714,2025-12-31,2025-12-29,2,0,11,4899.0,0.140504,0.129874,gru,Artificial Neural Network (GRU),0.129874,1,core actions fell by more than 50% in the last week
-C086144,2025-12-31,2025-12-27,4,0,3,966.0,0.127165,0.129863,gru,Artificial Neural Network (GRU),0.129863,1,no descriptive flag
-C089539,2025-12-31,2025-12-21,10,0,2,4692.0,0.116732,0.129848,gru,Artificial Neural Network (GRU),0.129848,1,core actions fell by more than 50% in the last week
-C100164,2025-12-31,2025-11-29,32,0,0,4899.0,0.105952,0.129815,gru,Artificial Neural Network (GRU),0.129815,1,at least 14 days without usage
-C075270,2025-12-31,2025-12-22,9,0,8,5382.0,0.113743,0.129779,gru,Artificial Neural Network (GRU),0.129779,1,no descriptive flag
-C003228,2025-12-31,2025-12-15,16,0,1,1794.0,0.099358,0.129767,gru,Artificial Neural Network (GRU),0.129767,1,at least 14 days without usage
-C028386,2025-12-31,2025-11-11,50,0,0,4347.0,0.109859,0.12976,gru,Artificial Neural Network (GRU),0.12976,1,at least 14 days without usage
-C025489,2025-12-31,2025-12-23,8,0,6,1638.0,0.119608,0.129743,gru,Artificial Neural Network (GRU),0.129743,1,core actions fell by more than 50% in the last week
-C103918,2025-12-31,2025-12-19,12,0,4,5313.0,0.121602,0.129743,gru,Artificial Neural Network (GRU),0.129743,1,core actions fell by more than 50% in the last week
-C102145,2025-12-31,2025-12-17,14,0,2,828.0,0.104631,0.129738,gru,Artificial Neural Network (GRU),0.129738,1,at least 14 days without usage
-C017926,2025-12-31,2025-11-12,49,0,0,1794.0,0.103751,0.12973,gru,Artificial Neural Network (GRU),0.12973,1,at least 14 days without usage
-C105218,2025-12-31,2025-12-19,12,0,5,1235.0,0.091108,0.129715,gru,Artificial Neural Network (GRU),0.129715,1,no descriptive flag
-C040403,2025-12-31,2025-12-14,17,0,1,2415.0,0.105036,0.129713,gru,Artificial Neural Network (GRU),0.129713,1,at least 14 days without usage
-C078622,2025-12-31,2025-12-25,6,0,5,3312.0,0.119123,0.129691,gru,Artificial Neural Network (GRU),0.129691,1,core actions fell by more than 50% in the last week
-C080669,2025-12-31,2025-11-26,35,0,0,3588.0,0.112058,0.12965,gru,Artificial Neural Network (GRU),0.12965,1,at least 14 days without usage
-C010217,2025-12-31,2025-12-15,16,0,2,5451.0,0.109021,0.129641,gru,Artificial Neural Network (GRU),0.129641,1,at least 14 days without usage
-C063262,2025-12-31,2025-12-02,29,0,1,1520.0,0.085523,0.129636,gru,Artificial Neural Network (GRU),0.129636,1,at least 14 days without usage
-C020510,2025-12-31,2025-10-20,72,0,0,2379.0,0.091757,0.129511,gru,Artificial Neural Network (GRU),0.129511,1,at least 14 days without usage
-C116844,2025-12-31,2025-12-04,27,0,2,2847.0,0.111982,0.12951,gru,Artificial Neural Network (GRU),0.12951,1,at least 14 days without usage
-C116247,2025-12-31,2025-12-05,26,0,2,3243.0,0.106193,0.129504,gru,Artificial Neural Network (GRU),0.129504,1,at least 14 days without usage
-C111112,2025-12-31,2025-11-14,47,0,0,2145.0,0.095115,0.129503,gru,Artificial Neural Network (GRU),0.129503,1,at least 14 days without usage
-C111305,2025-12-31,2025-12-23,8,0,5,4899.0,0.116403,0.129489,gru,Artificial Neural Network (GRU),0.129489,1,core actions fell by more than 50% in the last week
-C071101,2025-12-31,2025-12-30,1,0,5,3864.0,0.138357,0.129475,gru,Artificial Neural Network (GRU),0.129475,1,no descriptive flag
-C058636,2025-12-31,2025-11-21,40,0,0,3081.0,0.097777,0.129467,gru,Artificial Neural Network (GRU),0.129467,1,at least 14 days without usage
-C036737,2025-12-31,2025-12-27,4,0,8,4347.0,0.122173,0.129436,gru,Artificial Neural Network (GRU),0.129436,1,core actions fell by more than 50% in the last week
-C078985,2025-12-31,2025-12-03,28,0,1,1449.0,0.101275,0.129435,gru,Artificial Neural Network (GRU),0.129435,1,at least 14 days without usage
-C088509,2025-12-31,2025-12-31,0,0,5,5451.0,0.129607,0.129407,gru,Artificial Neural Network (GRU),0.129407,1,core actions fell by more than 50% in the last week
-C033911,2025-12-31,2025-12-30,1,0,4,207.0,0.112152,0.129387,gru,Artificial Neural Network (GRU),0.129387,1,core actions fell by more than 50% in the last week
-C091972,2025-12-31,2025-12-19,12,0,5,4347.0,0.106479,0.129371,gru,Artificial Neural Network (GRU),0.129371,1,core actions fell by more than 50% in the last week
-C102232,2025-12-31,2025-12-17,14,0,1,4623.0,0.115592,0.12935,gru,Artificial Neural Network (GRU),0.12935,1,at least 14 days without usage
-C022004,2025-12-31,2025-12-27,4,0,6,4140.0,0.115336,0.129297,gru,Artificial Neural Network (GRU),0.129297,1,core actions fell by more than 50% in the last week
-C097601,2025-12-31,2025-12-01,30,0,0,3933.0,0.108158,0.129291,gru,Artificial Neural Network (GRU),0.129291,1,at least 14 days without usage
-C111291,2025-12-31,2025-12-22,9,0,5,2070.0,0.118072,0.129273,gru,Artificial Neural Network (GRU),0.129273,1,core actions fell by more than 50% in the last week
-C104624,2025-12-31,2025-12-07,24,0,2,1326.0,0.091451,0.129224,gru,Artificial Neural Network (GRU),0.129224,1,at least 14 days without usage
-C107869,2025-12-31,2025-12-22,9,0,5,5037.0,0.111365,0.129214,gru,Artificial Neural Network (GRU),0.129214,1,core actions fell by more than 50% in the last week
-C101861,2025-12-31,2025-12-08,23,0,2,1872.0,0.095372,0.129213,gru,Artificial Neural Network (GRU),0.129213,1,at least 14 days without usage
-C057478,2025-12-31,2025-12-17,14,0,4,3174.0,0.109709,0.12921,gru,Artificial Neural Network (GRU),0.12921,1,at least 14 days without usage
-C042992,2025-12-31,2025-12-07,24,0,3,3450.0,0.112725,0.129208,gru,Artificial Neural Network (GRU),0.129208,1,at least 14 days without usage
-C102819,2025-12-31,2025-12-06,25,0,2,4002.0,0.129317,0.12918,gru,Artificial Neural Network (GRU),0.12918,1,at least 14 days without usage
-C008055,2025-12-31,2025-12-31,0,0,9,3588.0,0.12472,0.129159,gru,Artificial Neural Network (GRU),0.129159,1,no descriptive flag
-C026444,2025-12-31,2025-12-30,1,0,9,4899.0,0.120075,0.129152,gru,Artificial Neural Network (GRU),0.129152,1,no descriptive flag
-C058950,2025-12-31,2025-12-27,4,0,11,1242.0,0.119512,0.129151,gru,Artificial Neural Network (GRU),0.129151,1,no descriptive flag
-C024676,2025-12-31,2025-12-16,15,0,8,2277.0,0.110638,0.129142,gru,Artificial Neural Network (GRU),0.129142,1,at least 14 days without usage
-C076797,2025-12-31,2025-12-22,9,0,7,2139.0,0.117125,0.129132,gru,Artificial Neural Network (GRU),0.129132,1,core actions fell by more than 50% in the last week
-C021755,2025-12-31,2025-12-19,12,0,1,2769.0,0.106419,0.129101,gru,Artificial Neural Network (GRU),0.129101,1,core actions fell by more than 50% in the last week
-C084498,2025-12-31,2025-12-23,8,0,8,5520.0,0.111367,0.129078,gru,Artificial Neural Network (GRU),0.129078,1,core actions fell by more than 50% in the last week
-C087957,2025-12-31,2025-12-24,7,0,5,5313.0,0.123258,0.129056,gru,Artificial Neural Network (GRU),0.129056,1,core actions fell by more than 50% in the last week
-C026232,2025-12-31,2025-12-05,26,0,3,4140.0,0.10656,0.129026,gru,Artificial Neural Network (GRU),0.129026,1,at least 14 days without usage
-C104996,2025-12-31,2025-12-11,20,0,7,2418.0,0.105099,0.129005,gru,Artificial Neural Network (GRU),0.129005,1,at least 14 days without usage
-C022590,2025-12-31,2025-12-18,13,0,3,4485.0,0.099385,0.128992,gru,Artificial Neural Network (GRU),0.128992,1,core actions fell by more than 50% in the last week
-C092639,2025-12-31,2025-12-12,19,0,4,5106.0,0.113548,0.128982,gru,Artificial Neural Network (GRU),0.128982,1,at least 14 days without usage
-C115350,2025-12-31,2025-12-17,14,0,7,966.0,0.101369,0.128949,gru,Artificial Neural Network (GRU),0.128949,1,at least 14 days without usage
-C095623,2025-12-31,2025-12-23,8,0,6,2898.0,0.119332,0.128939,gru,Artificial Neural Network (GRU),0.128939,1,core actions fell by more than 50% in the last week
-C002496,2025-12-31,2025-10-30,62,0,0,1833.0,0.086605,0.128935,gru,Artificial Neural Network (GRU),0.128935,1,at least 14 days without usage
-C021904,2025-12-31,2025-12-28,3,0,10,3174.0,0.12396,0.12893,gru,Artificial Neural Network (GRU),0.12893,1,no descriptive flag
-C069387,2025-12-31,2025-12-26,5,0,6,5037.0,0.125205,0.128899,gru,Artificial Neural Network (GRU),0.128899,1,core actions fell by more than 50% in the last week
-C092839,2025-12-31,2025-12-31,0,0,6,2301.0,0.128785,0.128891,gru,Artificial Neural Network (GRU),0.128891,1,no descriptive flag
-C055481,2025-12-31,2025-12-31,0,0,10,931.0,0.116916,0.128856,gru,Artificial Neural Network (GRU),0.128856,1,core actions fell by more than 50% in the last week
-C077667,2025-12-31,2025-12-13,18,0,2,3657.0,0.114486,0.128848,gru,Artificial Neural Network (GRU),0.128848,1,at least 14 days without usage
-C096646,2025-12-31,2025-12-05,26,0,1,3105.0,0.112742,0.128815,gru,Artificial Neural Network (GRU),0.128815,1,at least 14 days without usage
-C059907,2025-12-31,2025-12-17,14,0,4,1599.0,0.101494,0.12881,gru,Artificial Neural Network (GRU),0.12881,1,at least 14 days without usage
-C005816,2025-12-31,2025-12-26,5,0,6,4347.0,0.122148,0.128807,gru,Artificial Neural Network (GRU),0.128807,1,no descriptive flag
-C067821,2025-12-31,2025-12-29,2,0,8,4140.0,0.11905,0.128804,gru,Artificial Neural Network (GRU),0.128804,1,no descriptive flag
-C063574,2025-12-31,2025-12-18,13,0,6,912.0,0.086127,0.128802,gru,Artificial Neural Network (GRU),0.128802,1,core actions fell by more than 50% in the last week
-C079331,2025-12-31,2025-12-20,11,0,5,2340.0,0.099193,0.128802,gru,Artificial Neural Network (GRU),0.128802,1,core actions fell by more than 50% in the last week
-C029422,2025-12-31,2025-12-13,18,0,2,4485.0,0.108891,0.128796,gru,Artificial Neural Network (GRU),0.128796,1,at least 14 days without usage
-C106326,2025-12-31,2025-12-11,20,0,1,4071.0,0.105288,0.128792,gru,Artificial Neural Network (GRU),0.128792,1,at least 14 days without usage
-C078992,2025-12-31,2025-12-26,5,0,2,1587.0,0.102597,0.128765,gru,Artificial Neural Network (GRU),0.128765,1,no descriptive flag
-C015709,2025-12-31,2025-12-31,0,0,1,2574.0,0.119363,0.128762,gru,Artificial Neural Network (GRU),0.128762,1,no descriptive flag
-C073711,2025-12-31,2025-12-25,6,0,6,4692.0,0.118533,0.128762,gru,Artificial Neural Network (GRU),0.128762,1,no descriptive flag
-C004310,2025-12-31,2025-12-22,9,0,4,5037.0,0.121518,0.128734,gru,Artificial Neural Network (GRU),0.128734,1,core actions fell by more than 50% in the last week
-C116393,2025-12-31,2025-12-20,11,0,4,1872.0,0.114139,0.128734,gru,Artificial Neural Network (GRU),0.128734,1,core actions fell by more than 50% in the last week
-C040119,2025-12-31,2025-12-15,16,0,5,2301.0,0.098913,0.128725,gru,Artificial Neural Network (GRU),0.128725,1,at least 14 days without usage
-C017407,2025-12-31,2025-12-11,20,0,2,3726.0,0.113748,0.128713,gru,Artificial Neural Network (GRU),0.128713,1,at least 14 days without usage
-C068877,2025-12-31,2025-12-17,14,0,5,2898.0,0.115509,0.128709,gru,Artificial Neural Network (GRU),0.128709,1,at least 14 days without usage
-C067905,2025-12-31,2025-12-10,21,0,1,2301.0,0.094179,0.128681,gru,Artificial Neural Network (GRU),0.128681,1,at least 14 days without usage
-C094309,2025-12-31,2025-12-21,10,0,2,4416.0,0.112867,0.128681,gru,Artificial Neural Network (GRU),0.128681,1,no descriptive flag
-C000130,2025-12-31,2025-12-13,18,0,3,3519.0,0.133331,0.128648,gru,Artificial Neural Network (GRU),0.128648,1,at least 14 days without usage
-C028168,2025-12-31,2025-12-11,20,0,1,2277.0,0.112762,0.128628,gru,Artificial Neural Network (GRU),0.128628,1,at least 14 days without usage
+C094530,2025-12-31,2025-12-24,7,0,4,4485.0,0.121213,0.153371,gru,Artificial Neural Network (GRU),0.153371,1,core actions fell by more than 50% in the last week
+C080224,2025-12-31,2025-12-31,0,0,9,3105.0,0.153349,0.147811,gru,Artificial Neural Network (GRU),0.147811,1,core actions fell by more than 50% in the last week
+C029407,2025-12-31,2025-12-26,5,0,8,759.0,0.143155,0.14636,gru,Artificial Neural Network (GRU),0.14636,1,no descriptive flag
+C050591,2025-12-31,2025-12-14,17,0,5,2769.0,0.099127,0.144858,gru,Artificial Neural Network (GRU),0.144858,1,at least 14 days without usage
+C063669,2025-12-31,2025-10-20,72,0,0,4485.0,0.096706,0.141466,gru,Artificial Neural Network (GRU),0.141466,1,at least 14 days without usage
+C042831,2025-12-31,2025-11-28,33,0,0,4416.0,0.119191,0.140404,gru,Artificial Neural Network (GRU),0.140404,1,at least 14 days without usage
+C030367,2025-12-31,2025-12-31,0,0,11,4347.0,0.153276,0.139653,gru,Artificial Neural Network (GRU),0.139653,1,no descriptive flag
+C079999,2025-12-31,2025-11-11,50,0,0,2613.0,0.101694,0.139517,gru,Artificial Neural Network (GRU),0.139517,1,at least 14 days without usage
+C094956,2025-12-31,2025-12-30,1,0,4,2067.0,0.123186,0.13834,gru,Artificial Neural Network (GRU),0.13834,1,no descriptive flag
+C064404,2025-12-31,2025-11-03,58,0,0,4899.0,0.10447,0.137697,gru,Artificial Neural Network (GRU),0.137697,1,at least 14 days without usage
+C047984,2025-12-31,2025-12-16,15,0,2,2346.0,0.12151,0.137585,gru,Artificial Neural Network (GRU),0.137585,1,at least 14 days without usage
+C116096,2025-12-31,2025-12-13,18,0,2,4761.0,0.105149,0.137318,gru,Artificial Neural Network (GRU),0.137318,1,at least 14 days without usage
+C024878,2025-12-31,2025-12-31,0,0,10,3519.0,0.121172,0.136951,gru,Artificial Neural Network (GRU),0.136951,1,no descriptive flag
+C009202,2025-12-31,2025-12-27,4,0,12,2139.0,0.127533,0.135893,gru,Artificial Neural Network (GRU),0.135893,1,core actions fell by more than 50% in the last week
+C055481,2025-12-31,2025-12-31,0,0,10,931.0,0.110134,0.135206,gru,Artificial Neural Network (GRU),0.135206,1,core actions fell by more than 50% in the last week
+C109022,2025-12-31,2025-12-24,7,0,8,2898.0,0.104499,0.134642,gru,Artificial Neural Network (GRU),0.134642,1,core actions fell by more than 50% in the last week
+C025339,2025-12-31,2025-12-25,6,0,6,3174.0,0.132045,0.134382,gru,Artificial Neural Network (GRU),0.134382,1,no descriptive flag
+C085929,2025-12-31,2025-12-31,0,0,9,3003.0,0.142578,0.13379,gru,Artificial Neural Network (GRU),0.13379,1,no descriptive flag
+C076452,2025-12-31,2025-12-26,5,0,8,3519.0,0.123579,0.133449,gru,Artificial Neural Network (GRU),0.133449,1,core actions fell by more than 50% in the last week
+C074517,2025-12-31,2025-12-29,2,0,7,3657.0,0.131956,0.133258,gru,Artificial Neural Network (GRU),0.133258,1,no descriptive flag
+C080418,2025-12-31,2025-12-18,13,0,1,1380.0,0.09283,0.133228,gru,Artificial Neural Network (GRU),0.133228,1,no descriptive flag
+C076678,2025-12-31,2025-12-26,5,0,1,5106.0,0.085422,0.132329,gru,Artificial Neural Network (GRU),0.132329,1,no descriptive flag
+C112257,2025-12-31,2025-11-24,37,0,0,2208.0,0.100817,0.132291,gru,Artificial Neural Network (GRU),0.132291,1,at least 14 days without usage
+C040075,2025-12-31,2025-12-25,6,0,7,4278.0,0.121965,0.132252,gru,Artificial Neural Network (GRU),0.132252,1,core actions fell by more than 50% in the last week
+C053445,2025-12-31,2025-12-26,5,0,6,2106.0,0.103591,0.131653,gru,Artificial Neural Network (GRU),0.131653,1,no descriptive flag
+C036737,2025-12-31,2025-12-27,4,0,8,4347.0,0.117519,0.131118,gru,Artificial Neural Network (GRU),0.131118,1,core actions fell by more than 50% in the last week
+C048016,2025-12-31,2025-12-23,8,0,8,1863.0,0.118196,0.130983,gru,Artificial Neural Network (GRU),0.130983,1,no descriptive flag
+C033606,2025-12-31,2025-12-31,0,0,2,4899.0,0.148903,0.130749,gru,Artificial Neural Network (GRU),0.130749,1,no descriptive flag
+C100831,2025-12-31,2025-12-29,2,0,8,2553.0,0.113319,0.130733,gru,Artificial Neural Network (GRU),0.130733,1,no descriptive flag
+C079278,2025-12-31,2025-12-11,20,0,1,3312.0,0.108326,0.130632,gru,Artificial Neural Network (GRU),0.130632,1,at least 14 days without usage
+C109270,2025-12-31,2025-12-24,7,0,8,1863.0,0.137688,0.129447,gru,Artificial Neural Network (GRU),0.129447,1,core actions fell by more than 50% in the last week
+C011021,2025-12-31,2025-12-31,0,0,8,2379.0,0.140192,0.129217,gru,Artificial Neural Network (GRU),0.129217,1,no descriptive flag
+C019246,2025-12-31,2025-12-31,0,0,12,3036.0,0.164477,0.129182,gru,Artificial Neural Network (GRU),0.129182,1,no descriptive flag
+C095641,2025-12-31,2025-12-31,0,0,6,3726.0,0.148442,0.128882,gru,Artificial Neural Network (GRU),0.128882,1,no descriptive flag
+C082577,2025-12-31,2025-12-28,3,0,12,5451.0,0.119203,0.128785,gru,Artificial Neural Network (GRU),0.128785,1,no descriptive flag
+C100514,2025-12-31,2025-12-30,1,0,9,4278.0,0.111307,0.128666,gru,Artificial Neural Network (GRU),0.128666,1,no descriptive flag
+C074521,2025-12-31,2025-12-29,2,0,7,3519.0,0.101957,0.128387,gru,Artificial Neural Network (GRU),0.128387,1,no descriptive flag
+C009600,2025-12-31,2025-12-24,7,0,8,4968.0,0.110376,0.12829,gru,Artificial Neural Network (GRU),0.12829,1,no descriptive flag
+C099942,2025-12-31,2025-12-27,4,0,5,4554.0,0.13652,0.128216,gru,Artificial Neural Network (GRU),0.128216,1,no descriptive flag
+C010714,2025-12-31,2025-12-29,2,0,11,4899.0,0.144273,0.12803,gru,Artificial Neural Network (GRU),0.12803,1,core actions fell by more than 50% in the last week
+C048646,2025-12-31,2025-12-15,16,0,1,4830.0,0.13645,0.127987,gru,Artificial Neural Network (GRU),0.127987,1,at least 14 days without usage
+C003827,2025-12-31,2025-12-29,2,0,8,3519.0,0.11528,0.127623,gru,Artificial Neural Network (GRU),0.127623,1,no descriptive flag
+C097981,2025-12-31,2025-12-19,12,0,9,1368.0,0.08771,0.127552,gru,Artificial Neural Network (GRU),0.127552,1,core actions fell by more than 50% in the last week
+C093958,2025-12-31,2025-12-29,2,0,8,3174.0,0.102635,0.127442,gru,Artificial Neural Network (GRU),0.127442,1,core actions fell by more than 50% in the last week
+C041186,2025-12-31,2025-12-26,5,0,6,5037.0,0.135661,0.127314,gru,Artificial Neural Network (GRU),0.127314,1,no descriptive flag
+C038698,2025-12-31,2025-12-23,8,0,8,4830.0,0.124274,0.127217,gru,Artificial Neural Network (GRU),0.127217,1,core actions fell by more than 50% in the last week
+C052629,2025-12-31,2025-12-30,1,0,6,1677.0,0.119995,0.127175,gru,Artificial Neural Network (GRU),0.127175,1,core actions fell by more than 50% in the last week
+C067612,2025-12-31,2025-11-20,41,0,0,3105.0,0.1121,0.12716,gru,Artificial Neural Network (GRU),0.12716,1,at least 14 days without usage
+C117156,2025-12-31,2025-12-21,10,0,3,950.0,0.063759,0.126972,gru,Artificial Neural Network (GRU),0.126972,1,core actions fell by more than 50% in the last week
+C015928,2025-12-31,2025-12-14,17,0,1,2067.0,0.085146,0.126804,gru,Artificial Neural Network (GRU),0.126804,1,at least 14 days without usage
+C025508,2025-12-31,2025-12-31,0,0,11,1406.0,0.093152,0.126623,gru,Artificial Neural Network (GRU),0.126623,1,no descriptive flag
+C081133,2025-12-31,2025-12-30,1,0,1,4347.0,0.124133,0.126574,gru,Artificial Neural Network (GRU),0.126574,1,no descriptive flag
+C036146,2025-12-31,2025-12-29,2,0,9,4485.0,0.144948,0.126367,gru,Artificial Neural Network (GRU),0.126367,1,no descriptive flag
+C004452,2025-12-31,2025-12-23,8,0,8,3450.0,0.129662,0.126228,gru,Artificial Neural Network (GRU),0.126228,1,core actions fell by more than 50% in the last week
+C030402,2025-12-31,2025-11-14,47,0,0,1178.0,0.079743,0.125949,gru,Artificial Neural Network (GRU),0.125949,1,at least 14 days without usage
+C112387,2025-12-31,2025-12-18,13,0,3,3174.0,0.122104,0.125913,gru,Artificial Neural Network (GRU),0.125913,1,no descriptive flag
+C062297,2025-12-31,2025-12-09,22,0,2,3036.0,0.122097,0.125701,gru,Artificial Neural Network (GRU),0.125701,1,at least 14 days without usage
+C044982,2025-12-31,2025-12-24,7,0,6,4140.0,0.099499,0.125605,gru,Artificial Neural Network (GRU),0.125605,1,no descriptive flag
+C029013,2025-12-31,2025-12-30,1,0,5,4209.0,0.119322,0.125592,gru,Artificial Neural Network (GRU),0.125592,1,core actions fell by more than 50% in the last week
+C014863,2025-12-31,2025-12-31,0,0,8,2484.0,0.143165,0.125488,gru,Artificial Neural Network (GRU),0.125488,1,no descriptive flag
+C082462,2025-12-31,2025-12-18,13,0,5,2301.0,0.097183,0.125305,gru,Artificial Neural Network (GRU),0.125305,1,core actions fell by more than 50% in the last week
+C113086,2025-12-31,2025-12-22,9,0,4,1716.0,0.099724,0.125301,gru,Artificial Neural Network (GRU),0.125301,1,core actions fell by more than 50% in the last week
+C072972,2025-12-31,2025-12-25,6,0,9,4692.0,0.104852,0.125068,gru,Artificial Neural Network (GRU),0.125068,1,core actions fell by more than 50% in the last week
+C004415,2025-12-31,2025-12-20,11,0,8,4830.0,0.106303,0.125004,gru,Artificial Neural Network (GRU),0.125004,1,core actions fell by more than 50% in the last week
+C050647,2025-12-31,2025-12-18,13,0,1,2208.0,0.118687,0.12492,gru,Artificial Neural Network (GRU),0.12492,1,core actions fell by more than 50% in the last week
+C063484,2025-12-31,2025-12-25,6,0,2,3450.0,0.120278,0.124846,gru,Artificial Neural Network (GRU),0.124846,1,no descriptive flag
+C044864,2025-12-31,2025-12-29,2,0,10,4623.0,0.155535,0.124627,gru,Artificial Neural Network (GRU),0.124627,1,core actions fell by more than 50% in the last week
+C090430,2025-12-31,2025-12-30,1,0,3,5313.0,0.157444,0.124578,gru,Artificial Neural Network (GRU),0.124578,1,no descriptive flag
+C064769,2025-12-31,2025-12-27,4,0,9,4554.0,0.11678,0.124444,gru,Artificial Neural Network (GRU),0.124444,1,no descriptive flag
+C022305,2025-12-31,2025-12-27,4,0,1,5313.0,0.112986,0.124437,gru,Artificial Neural Network (GRU),0.124437,1,no descriptive flag
+C025581,2025-12-31,2025-12-28,3,0,8,2262.0,0.090747,0.12435,gru,Artificial Neural Network (GRU),0.12435,1,core actions fell by more than 50% in the last week
+C037287,2025-12-31,2025-12-25,6,0,8,3657.0,0.130676,0.124274,gru,Artificial Neural Network (GRU),0.124274,1,no descriptive flag
+C025489,2025-12-31,2025-12-23,8,0,6,1638.0,0.113898,0.12427,gru,Artificial Neural Network (GRU),0.12427,1,core actions fell by more than 50% in the last week
+C059984,2025-12-31,2025-12-08,23,0,1,836.0,0.065154,0.124243,gru,Artificial Neural Network (GRU),0.124243,1,at least 14 days without usage
+C045872,2025-12-31,2025-12-24,7,0,4,2415.0,0.125193,0.124071,gru,Artificial Neural Network (GRU),0.124071,1,core actions fell by more than 50% in the last week
+C106561,2025-12-31,2025-12-31,0,0,6,2067.0,0.112831,0.124028,gru,Artificial Neural Network (GRU),0.124028,1,no descriptive flag
+C102519,2025-12-31,2025-12-26,5,0,7,2223.0,0.081314,0.124017,gru,Artificial Neural Network (GRU),0.124017,1,core actions fell by more than 50% in the last week
+C105864,2025-12-31,2025-12-22,9,0,4,5313.0,0.113949,0.124004,gru,Artificial Neural Network (GRU),0.124004,1,core actions fell by more than 50% in the last week
+C072980,2025-12-31,2025-12-26,5,0,11,3864.0,0.12103,0.123972,gru,Artificial Neural Network (GRU),0.123972,1,no descriptive flag
+C033911,2025-12-31,2025-12-30,1,0,4,207.0,0.103562,0.123935,gru,Artificial Neural Network (GRU),0.123935,1,core actions fell by more than 50% in the last week
+C119335,2025-12-31,2025-12-19,12,0,3,2964.0,0.072225,0.123932,gru,Artificial Neural Network (GRU),0.123932,1,core actions fell by more than 50% in the last week
+C082129,2025-12-31,2025-12-13,18,0,6,1443.0,0.080984,0.123811,gru,Artificial Neural Network (GRU),0.123811,1,at least 14 days without usage
+C067986,2025-12-31,2025-12-31,0,0,7,1178.0,0.086265,0.1238,gru,Artificial Neural Network (GRU),0.1238,1,core actions fell by more than 50% in the last week
+C066367,2025-12-31,2025-12-27,4,0,5,3003.0,0.120165,0.123793,gru,Artificial Neural Network (GRU),0.123793,1,core actions fell by more than 50% in the last week
+C067018,2025-12-31,2025-12-30,1,0,7,3312.0,0.12268,0.123712,gru,Artificial Neural Network (GRU),0.123712,1,no descriptive flag
+C030222,2025-12-31,2025-12-29,2,0,1,2847.0,0.112091,0.123571,gru,Artificial Neural Network (GRU),0.123571,1,no descriptive flag
+C075474,2025-12-31,2025-12-24,7,0,4,5313.0,0.1276,0.123526,gru,Artificial Neural Network (GRU),0.123526,1,no descriptive flag
+C110835,2025-12-31,2025-12-31,0,0,8,2622.0,0.140952,0.12347,gru,Artificial Neural Network (GRU),0.12347,1,no descriptive flag
+C087395,2025-12-31,2025-12-12,19,0,4,1311.0,0.094565,0.12331,gru,Artificial Neural Network (GRU),0.12331,1,at least 14 days without usage
+C060192,2025-12-31,2025-12-31,0,0,7,1292.0,0.09303,0.123271,gru,Artificial Neural Network (GRU),0.123271,1,no descriptive flag
+C036051,2025-12-31,2025-12-26,5,0,7,1273.0,0.069714,0.123254,gru,Artificial Neural Network (GRU),0.123254,1,no descriptive flag
+C075289,2025-12-31,2025-12-24,7,0,9,3657.0,0.133542,0.123176,gru,Artificial Neural Network (GRU),0.123176,1,core actions fell by more than 50% in the last week
+C105529,2025-12-31,2025-12-22,9,0,6,1216.0,0.081177,0.122967,gru,Artificial Neural Network (GRU),0.122967,1,core actions fell by more than 50% in the last week
+C034121,2025-12-31,2025-12-19,12,0,2,5382.0,0.11193,0.122958,gru,Artificial Neural Network (GRU),0.122958,1,no descriptive flag
+C064466,2025-12-31,2025-12-14,17,0,2,5106.0,0.092783,0.122947,gru,Artificial Neural Network (GRU),0.122947,1,at least 14 days without usage
+C073959,2025-12-31,2025-12-23,8,0,4,5244.0,0.125849,0.122935,gru,Artificial Neural Network (GRU),0.122935,1,core actions fell by more than 50% in the last week
+C026310,2025-12-31,2025-12-17,14,0,1,4554.0,0.107742,0.122821,gru,Artificial Neural Network (GRU),0.122821,1,at least 14 days without usage
+C026444,2025-12-31,2025-12-30,1,0,9,4899.0,0.114555,0.122808,gru,Artificial Neural Network (GRU),0.122808,1,no descriptive flag
+C065714,2025-12-31,2025-12-27,4,0,7,1425.0,0.071641,0.122573,gru,Artificial Neural Network (GRU),0.122573,1,core actions fell by more than 50% in the last week
+C016420,2025-12-31,2025-12-31,0,0,10,3657.0,0.132845,0.122466,gru,Artificial Neural Network (GRU),0.122466,1,no descriptive flag
+C068484,2025-12-31,2025-12-30,1,0,7,4002.0,0.121626,0.122397,gru,Artificial Neural Network (GRU),0.122397,1,no descriptive flag
+C094129,2025-12-31,2025-12-30,1,0,8,3588.0,0.119895,0.122361,gru,Artificial Neural Network (GRU),0.122361,1,core actions fell by more than 50% in the last week
+C080677,2025-12-31,2025-12-30,1,0,9,2340.0,0.110181,0.122348,gru,Artificial Neural Network (GRU),0.122348,1,core actions fell by more than 50% in the last week
+C009700,2025-12-31,2025-12-26,5,0,9,3864.0,0.112765,0.122238,gru,Artificial Neural Network (GRU),0.122238,1,no descriptive flag
+C109812,2025-12-31,2025-12-30,1,0,7,2967.0,0.12023,0.12212,gru,Artificial Neural Network (GRU),0.12212,1,no descriptive flag
+C093048,2025-12-31,2025-12-31,0,0,14,1725.0,0.1368,0.1221,gru,Artificial Neural Network (GRU),0.1221,1,core actions fell by more than 50% in the last week
+C057839,2025-12-31,2025-12-24,7,0,5,897.0,0.097877,0.121854,gru,Artificial Neural Network (GRU),0.121854,1,core actions fell by more than 50% in the last week
+C097542,2025-12-31,2025-12-18,13,0,2,3450.0,0.106442,0.12183,gru,Artificial Neural Network (GRU),0.12183,1,no descriptive flag
+C093232,2025-12-31,2025-12-21,10,0,2,1121.0,0.079861,0.121756,gru,Artificial Neural Network (GRU),0.121756,1,no descriptive flag
+C017469,2025-12-31,2025-12-29,2,0,10,1482.0,0.082929,0.12162,gru,Artificial Neural Network (GRU),0.12162,1,no descriptive flag
+C049372,2025-12-31,2025-12-29,2,0,7,3726.0,0.135947,0.121552,gru,Artificial Neural Network (GRU),0.121552,1,no descriptive flag
+C004465,2025-12-31,2025-12-30,1,0,8,817.0,0.08084,0.121529,gru,Artificial Neural Network (GRU),0.121529,1,core actions fell by more than 50% in the last week
+C102529,2025-12-31,2025-12-29,2,0,8,3726.0,0.109269,0.121418,gru,Artificial Neural Network (GRU),0.121418,1,core actions fell by more than 50% in the last week
+C096749,2025-12-31,2025-12-30,1,0,9,1035.0,0.116579,0.121405,gru,Artificial Neural Network (GRU),0.121405,1,no descriptive flag
+C035959,2025-12-31,2025-12-31,0,0,7,966.0,0.137869,0.121388,gru,Artificial Neural Network (GRU),0.121388,1,no descriptive flag
+C049794,2025-12-31,2025-12-23,8,0,5,1242.0,0.093906,0.121386,gru,Artificial Neural Network (GRU),0.121386,1,core actions fell by more than 50% in the last week
+C022019,2025-12-31,2025-12-31,0,0,9,1235.0,0.083769,0.121301,gru,Artificial Neural Network (GRU),0.121301,1,core actions fell by more than 50% in the last week
+C097503,2025-12-31,2025-12-30,1,0,4,779.0,0.085321,0.121271,gru,Artificial Neural Network (GRU),0.121271,1,no descriptive flag
+C079345,2025-12-31,2025-12-26,5,0,11,4899.0,0.110881,0.121227,gru,Artificial Neural Network (GRU),0.121227,1,core actions fell by more than 50% in the last week
+C064411,2025-12-31,2025-12-30,1,0,6,570.0,0.092362,0.121111,gru,Artificial Neural Network (GRU),0.121111,1,no descriptive flag
+C000130,2025-12-31,2025-12-13,18,0,3,3519.0,0.133628,0.121075,gru,Artificial Neural Network (GRU),0.121075,1,at least 14 days without usage
+C092839,2025-12-31,2025-12-31,0,0,6,2301.0,0.126996,0.121054,gru,Artificial Neural Network (GRU),0.121054,1,no descriptive flag
+C015639,2025-12-31,2025-12-06,25,0,1,2346.0,0.101824,0.121035,gru,Artificial Neural Network (GRU),0.121035,1,at least 14 days without usage
+C080265,2025-12-31,2025-12-28,3,0,6,931.0,0.085957,0.121034,gru,Artificial Neural Network (GRU),0.121034,1,no descriptive flag
+C020000,2025-12-31,2025-12-31,0,0,10,2886.0,0.124813,0.120821,gru,Artificial Neural Network (GRU),0.120821,1,core actions fell by more than 50% in the last week
+C065190,2025-12-31,2025-12-30,1,0,8,3312.0,0.126406,0.12081,gru,Artificial Neural Network (GRU),0.12081,1,no descriptive flag
+C058950,2025-12-31,2025-12-27,4,0,11,1242.0,0.113764,0.120797,gru,Artificial Neural Network (GRU),0.120797,1,no descriptive flag
+C021973,2025-12-31,2025-12-25,6,0,4,3312.0,0.122603,0.120795,gru,Artificial Neural Network (GRU),0.120795,1,no descriptive flag
+C062452,2025-12-31,2025-12-06,25,0,4,4692.0,0.106543,0.120776,gru,Artificial Neural Network (GRU),0.120776,1,at least 14 days without usage
+C022004,2025-12-31,2025-12-27,4,0,6,4140.0,0.107941,0.120741,gru,Artificial Neural Network (GRU),0.120741,1,core actions fell by more than 50% in the last week
+C023898,2025-12-31,2025-12-19,12,0,7,2535.0,0.110891,0.120737,gru,Artificial Neural Network (GRU),0.120737,1,core actions fell by more than 50% in the last week
+C102083,2025-12-31,2025-12-20,11,0,6,5382.0,0.115404,0.120736,gru,Artificial Neural Network (GRU),0.120736,1,core actions fell by more than 50% in the last week
+C036955,2025-12-31,2025-12-25,6,0,4,1833.0,0.090574,0.120701,gru,Artificial Neural Network (GRU),0.120701,1,no descriptive flag
+C114439,2025-12-31,2025-11-26,35,0,0,5313.0,0.102647,0.120685,gru,Artificial Neural Network (GRU),0.120685,1,at least 14 days without usage
+C039363,2025-12-31,2025-12-31,0,0,4,5520.0,0.102478,0.120673,gru,Artificial Neural Network (GRU),0.120673,1,no descriptive flag
+C031999,2025-12-31,2025-12-30,1,0,11,2898.0,0.150446,0.120658,gru,Artificial Neural Network (GRU),0.120658,1,no descriptive flag
+C111291,2025-12-31,2025-12-22,9,0,5,2070.0,0.111746,0.120596,gru,Artificial Neural Network (GRU),0.120596,1,core actions fell by more than 50% in the last week
+C116477,2025-12-31,2025-12-25,6,0,8,2277.0,0.138137,0.120564,gru,Artificial Neural Network (GRU),0.120564,1,no descriptive flag
+C108649,2025-12-31,2025-12-31,0,0,12,741.0,0.090328,0.120526,gru,Artificial Neural Network (GRU),0.120526,1,core actions fell by more than 50% in the last week
+C118508,2025-12-31,2025-12-24,7,0,9,4554.0,0.104709,0.120454,gru,Artificial Neural Network (GRU),0.120454,1,core actions fell by more than 50% in the last week
+C067334,2025-12-31,2025-12-30,1,0,11,988.0,0.080448,0.120425,gru,Artificial Neural Network (GRU),0.120425,1,core actions fell by more than 50% in the last week
+C035009,2025-12-31,2025-12-25,6,0,4,2967.0,0.104957,0.12039,gru,Artificial Neural Network (GRU),0.12039,1,core actions fell by more than 50% in the last week
+C063429,2025-12-31,2025-12-31,0,0,7,1725.0,0.121007,0.120373,gru,Artificial Neural Network (GRU),0.120373,1,no descriptive flag
+C031978,2025-12-31,2025-12-24,7,0,8,1349.0,0.074617,0.120372,gru,Artificial Neural Network (GRU),0.120372,1,no descriptive flag
+C086807,2025-12-31,2025-12-26,5,0,9,1178.0,0.082633,0.120346,gru,Artificial Neural Network (GRU),0.120346,1,core actions fell by more than 50% in the last week
+C034423,2025-12-31,2025-12-29,2,0,11,1950.0,0.110259,0.120296,gru,Artificial Neural Network (GRU),0.120296,1,core actions fell by more than 50% in the last week
+C069569,2025-12-31,2025-12-31,0,0,5,1950.0,0.124899,0.120293,gru,Artificial Neural Network (GRU),0.120293,1,no descriptive flag
+C113843,2025-12-31,2025-12-29,2,0,8,2106.0,0.1194,0.120201,gru,Artificial Neural Network (GRU),0.120201,1,no descriptive flag
+C042362,2025-12-31,2025-12-25,6,0,7,5175.0,0.106789,0.120172,gru,Artificial Neural Network (GRU),0.120172,1,no descriptive flag
+C102145,2025-12-31,2025-12-17,14,0,2,828.0,0.093436,0.120171,gru,Artificial Neural Network (GRU),0.120171,1,at least 14 days without usage
+C050413,2025-12-31,2025-12-31,0,0,4,546.0,0.09854,0.120038,gru,Artificial Neural Network (GRU),0.120038,1,no descriptive flag
+C048071,2025-12-31,2025-12-31,0,0,3,2277.0,0.117463,0.120033,gru,Artificial Neural Network (GRU),0.120033,1,no descriptive flag
+C091065,2025-12-31,2025-12-24,7,0,3,1104.0,0.103895,0.120008,gru,Artificial Neural Network (GRU),0.120008,1,core actions fell by more than 50% in the last week
+C074189,2025-12-31,2025-12-03,28,0,1,4485.0,0.102853,0.119953,gru,Artificial Neural Network (GRU),0.119953,1,at least 14 days without usage
+C057099,2025-12-31,2025-12-28,3,0,5,3450.0,0.098273,0.119946,gru,Artificial Neural Network (GRU),0.119946,1,core actions fell by more than 50% in the last week
+C024047,2025-12-31,2025-12-23,8,0,5,4416.0,0.09793,0.119944,gru,Artificial Neural Network (GRU),0.119944,1,core actions fell by more than 50% in the last week
+C002544,2025-12-31,2025-12-29,2,0,8,4485.0,0.121103,0.119905,gru,Artificial Neural Network (GRU),0.119905,1,no descriptive flag
+C010711,2025-12-31,2025-12-31,0,0,9,3003.0,0.125718,0.119829,gru,Artificial Neural Network (GRU),0.119829,1,no descriptive flag
+C025615,2025-12-31,2025-12-30,1,0,5,1444.0,0.082989,0.119763,gru,Artificial Neural Network (GRU),0.119763,1,no descriptive flag
+C102819,2025-12-31,2025-12-06,25,0,2,4002.0,0.127767,0.119754,gru,Artificial Neural Network (GRU),0.119754,1,at least 14 days without usage
+C097780,2025-12-31,2025-12-31,0,0,5,627.0,0.077708,0.119691,gru,Artificial Neural Network (GRU),0.119691,1,no descriptive flag
+C054601,2025-12-31,2025-12-18,13,0,5,3519.0,0.121419,0.119509,gru,Artificial Neural Network (GRU),0.119509,1,no descriptive flag
+C053841,2025-12-31,2025-12-27,4,0,8,3003.0,0.094472,0.119495,gru,Artificial Neural Network (GRU),0.119495,1,core actions fell by more than 50% in the last week
+C031631,2025-12-31,2025-12-31,0,0,8,2484.0,0.118394,0.119471,gru,Artificial Neural Network (GRU),0.119471,1,core actions fell by more than 50% in the last week
+C099064,2025-12-31,2025-12-29,2,0,9,2652.0,0.096401,0.119397,gru,Artificial Neural Network (GRU),0.119397,1,core actions fell by more than 50% in the last week
+C116135,2025-12-31,2025-12-26,5,0,7,2028.0,0.105354,0.119323,gru,Artificial Neural Network (GRU),0.119323,1,no descriptive flag
+C075200,2025-12-31,2025-12-25,6,0,3,4002.0,0.109307,0.119225,gru,Artificial Neural Network (GRU),0.119225,1,no descriptive flag
+C064699,2025-12-31,2025-12-20,11,0,2,4140.0,0.116828,0.119218,gru,Artificial Neural Network (GRU),0.119218,1,core actions fell by more than 50% in the last week
+C061809,2025-12-31,2025-12-13,18,0,1,5520.0,0.106919,0.119202,gru,Artificial Neural Network (GRU),0.119202,1,at least 14 days without usage
+C011266,2025-12-31,2025-12-31,0,0,8,2223.0,0.118831,0.1192,gru,Artificial Neural Network (GRU),0.1192,1,core actions fell by more than 50% in the last week
+C039112,2025-12-31,2025-12-31,0,0,9,3657.0,0.139584,0.119135,gru,Artificial Neural Network (GRU),0.119135,1,no descriptive flag
+C090437,2025-12-31,2025-12-31,0,0,2,1449.0,0.115145,0.11905,gru,Artificial Neural Network (GRU),0.11905,1,no descriptive flag
+C026658,2025-12-31,2025-12-30,1,0,9,2886.0,0.122654,0.118988,gru,Artificial Neural Network (GRU),0.118988,1,no descriptive flag
+C034696,2025-12-31,2025-12-30,1,0,12,2277.0,0.107844,0.118971,gru,Artificial Neural Network (GRU),0.118971,1,core actions fell by more than 50% in the last week
+C096535,2025-12-31,2025-12-08,23,0,1,2847.0,0.099494,0.118955,gru,Artificial Neural Network (GRU),0.118955,1,at least 14 days without usage
+C032044,2025-12-31,2025-12-31,0,0,9,2898.0,0.130395,0.118953,gru,Artificial Neural Network (GRU),0.118953,1,no descriptive flag
+C002971,2025-12-31,2025-12-29,2,0,4,3120.0,0.09031,0.118897,gru,Artificial Neural Network (GRU),0.118897,1,no descriptive flag
+C091195,2025-12-31,2025-12-24,7,0,6,1121.0,0.075275,0.118858,gru,Artificial Neural Network (GRU),0.118858,1,no descriptive flag
+C058168,2025-12-31,2025-12-28,3,0,10,2967.0,0.125215,0.118713,gru,Artificial Neural Network (GRU),0.118713,1,no descriptive flag
+C097264,2025-12-31,2025-12-30,1,0,6,2760.0,0.131569,0.118686,gru,Artificial Neural Network (GRU),0.118686,1,no descriptive flag
+C014017,2025-12-31,2025-12-31,0,0,7,931.0,0.099996,0.118641,gru,Artificial Neural Network (GRU),0.118641,1,core actions fell by more than 50% in the last week
+C062842,2025-12-31,2025-12-23,8,0,9,2457.0,0.092395,0.118608,gru,Artificial Neural Network (GRU),0.118608,1,core actions fell by more than 50% in the last week
+C031507,2025-12-31,2025-12-26,5,0,6,2886.0,0.107566,0.118604,gru,Artificial Neural Network (GRU),0.118604,1,no descriptive flag
+C064759,2025-12-31,2025-12-31,0,0,11,874.0,0.103947,0.118592,gru,Artificial Neural Network (GRU),0.118592,1,core actions fell by more than 50% in the last week
+C029286,2025-12-31,2025-12-23,8,0,5,702.0,0.071069,0.118571,gru,Artificial Neural Network (GRU),0.118571,1,core actions fell by more than 50% in the last week
+C073199,2025-12-31,2025-12-24,7,0,5,3519.0,0.097089,0.118564,gru,Artificial Neural Network (GRU),0.118564,1,core actions fell by more than 50% in the last week
+C045188,2025-12-31,2025-12-30,1,0,12,1794.0,0.124805,0.118539,gru,Artificial Neural Network (GRU),0.118539,1,core actions fell by more than 50% in the last week
+C028103,2025-12-31,2025-12-25,6,0,7,1121.0,0.085329,0.118452,gru,Artificial Neural Network (GRU),0.118452,1,core actions fell by more than 50% in the last week
+C000564,2025-12-31,2025-12-29,2,0,3,663.0,0.098364,0.118381,gru,Artificial Neural Network (GRU),0.118381,1,no descriptive flag
+C025882,2025-12-31,2025-12-23,8,0,4,4830.0,0.114331,0.118329,gru,Artificial Neural Network (GRU),0.118329,1,no descriptive flag
+C059126,2025-12-31,2025-12-20,11,0,7,1330.0,0.081824,0.11828,gru,Artificial Neural Network (GRU),0.11828,1,core actions fell by more than 50% in the last week
+C092062,2025-12-31,2025-12-22,9,0,4,3726.0,0.124096,0.118216,gru,Artificial Neural Network (GRU),0.118216,1,core actions fell by more than 50% in the last week
+C114267,2025-12-31,2025-12-31,0,0,5,2964.0,0.112291,0.11816,gru,Artificial Neural Network (GRU),0.11816,1,no descriptive flag
+C006027,2025-12-31,2025-12-09,22,0,1,4899.0,0.110634,0.118155,gru,Artificial Neural Network (GRU),0.118155,1,at least 14 days without usage
+C047483,2025-12-31,2025-12-26,5,0,8,2730.0,0.109155,0.118132,gru,Artificial Neural Network (GRU),0.118132,1,no descriptive flag
+C084498,2025-12-31,2025-12-23,8,0,8,5520.0,0.102492,0.118068,gru,Artificial Neural Network (GRU),0.118068,1,core actions fell by more than 50% in the last week
+C023157,2025-12-31,2025-12-21,10,0,4,4899.0,0.10798,0.118065,gru,Artificial Neural Network (GRU),0.118065,1,no descriptive flag
+C050006,2025-12-31,2025-12-31,0,0,2,2925.0,0.122087,0.118004,gru,Artificial Neural Network (GRU),0.118004,1,core actions fell by more than 50% in the last week
+C033483,2025-12-31,2025-12-30,1,0,4,741.0,0.082325,0.118,gru,Artificial Neural Network (GRU),0.118,1,no descriptive flag
+C085316,2025-12-31,2025-12-25,6,0,2,3519.0,0.120353,0.117977,gru,Artificial Neural Network (GRU),0.117977,1,no descriptive flag
+C022236,2025-12-31,2025-12-22,9,0,2,2262.0,0.097852,0.11793,gru,Artificial Neural Network (GRU),0.11793,1,core actions fell by more than 50% in the last week
+C037895,2025-12-31,2025-12-31,0,0,4,1311.0,0.122565,0.117917,gru,Artificial Neural Network (GRU),0.117917,1,no descriptive flag
+C007334,2025-12-31,2025-12-30,1,0,6,5313.0,0.13792,0.11791,gru,Artificial Neural Network (GRU),0.11791,1,core actions fell by more than 50% in the last week
+C041541,2025-12-31,2025-12-22,9,0,6,3933.0,0.100982,0.117886,gru,Artificial Neural Network (GRU),0.117886,1,no descriptive flag
+C008055,2025-12-31,2025-12-31,0,0,9,3588.0,0.121145,0.117847,gru,Artificial Neural Network (GRU),0.117847,1,no descriptive flag
+C021904,2025-12-31,2025-12-28,3,0,10,3174.0,0.12006,0.117845,gru,Artificial Neural Network (GRU),0.117845,1,no descriptive flag
+C055262,2025-12-31,2025-12-31,0,0,8,2223.0,0.12004,0.117843,gru,Artificial Neural Network (GRU),0.117843,1,no descriptive flag
+C073975,2025-12-31,2025-12-24,7,0,5,2535.0,0.105445,0.117843,gru,Artificial Neural Network (GRU),0.117843,1,core actions fell by more than 50% in the last week
+C089262,2025-12-31,2025-12-24,7,0,8,2457.0,0.106586,0.117815,gru,Artificial Neural Network (GRU),0.117815,1,core actions fell by more than 50% in the last week
+C003871,2025-12-31,2025-12-31,0,0,10,690.0,0.141064,0.11768,gru,Artificial Neural Network (GRU),0.11768,1,no descriptive flag
+C043425,2025-12-31,2025-12-31,0,0,7,1406.0,0.100021,0.117571,gru,Artificial Neural Network (GRU),0.117571,1,no descriptive flag
+C032480,2025-12-31,2025-12-27,4,0,11,722.0,0.080988,0.11752,gru,Artificial Neural Network (GRU),0.11752,1,no descriptive flag
+C077577,2025-12-31,2025-12-30,1,0,9,2379.0,0.116641,0.117482,gru,Artificial Neural Network (GRU),0.117482,1,no descriptive flag
+C114398,2025-12-31,2025-12-31,0,0,4,646.0,0.091731,0.117482,gru,Artificial Neural Network (GRU),0.117482,1,core actions fell by more than 50% in the last week
+C117978,2025-12-31,2025-12-31,0,0,8,390.0,0.1074,0.117436,gru,Artificial Neural Network (GRU),0.117436,1,no descriptive flag
+C104420,2025-12-31,2025-12-31,0,0,8,5451.0,0.13159,0.117356,gru,Artificial Neural Network (GRU),0.117356,1,core actions fell by more than 50% in the last week
+C038633,2025-12-31,2025-12-31,0,0,11,2622.0,0.128879,0.117345,gru,Artificial Neural Network (GRU),0.117345,1,no descriptive flag
+C107611,2025-12-31,2025-12-31,0,0,8,1501.0,0.092134,0.11732,gru,Artificial Neural Network (GRU),0.11732,1,core actions fell by more than 50% in the last week
+C066499,2025-12-31,2025-12-29,2,0,8,1064.0,0.09216,0.117305,gru,Artificial Neural Network (GRU),0.117305,1,no descriptive flag
+C080119,2025-12-31,2025-12-26,5,0,6,4830.0,0.108258,0.117276,gru,Artificial Neural Network (GRU),0.117276,1,no descriptive flag
+C036034,2025-12-31,2025-12-28,3,0,6,4761.0,0.116019,0.117257,gru,Artificial Neural Network (GRU),0.117257,1,core actions fell by more than 50% in the last week
+C114276,2025-12-31,2025-12-21,10,0,2,4278.0,0.105097,0.117225,gru,Artificial Neural Network (GRU),0.117225,1,no descriptive flag
+C002101,2025-12-31,2025-12-31,0,0,9,1159.0,0.086653,0.117219,gru,Artificial Neural Network (GRU),0.117219,1,no descriptive flag
+C105218,2025-12-31,2025-12-19,12,0,5,1235.0,0.076049,0.117149,gru,Artificial Neural Network (GRU),0.117149,1,no descriptive flag
+C105786,2025-12-31,2025-12-31,0,0,8,5244.0,0.145103,0.11714,gru,Artificial Neural Network (GRU),0.11714,1,core actions fell by more than 50% in the last week
+C013082,2025-12-31,2025-12-16,15,0,6,1064.0,0.081952,0.117106,gru,Artificial Neural Network (GRU),0.117106,1,at least 14 days without usage
+C019873,2025-12-31,2025-12-31,0,0,7,3312.0,0.143792,0.117098,gru,Artificial Neural Network (GRU),0.117098,1,no descriptive flag
+C103122,2025-12-31,2025-12-31,0,0,4,690.0,0.126105,0.117048,gru,Artificial Neural Network (GRU),0.117048,1,core actions fell by more than 50% in the last week
+C034449,2025-12-31,2025-12-30,1,0,5,2535.0,0.106486,0.117038,gru,Artificial Neural Network (GRU),0.117038,1,no descriptive flag
+C111315,2025-12-31,2025-12-29,2,0,6,3042.0,0.077606,0.117015,gru,Artificial Neural Network (GRU),0.117015,1,core actions fell by more than 50% in the last week
+C092127,2025-12-31,2025-12-17,14,0,7,1311.0,0.109134,0.116937,gru,Artificial Neural Network (GRU),0.116937,1,at least 14 days without usage
+C053389,2025-12-31,2025-12-12,19,0,2,3174.0,0.115111,0.116897,gru,Artificial Neural Network (GRU),0.116897,1,at least 14 days without usage
+C053345,2025-12-31,2025-12-26,5,0,2,3933.0,0.102749,0.116878,gru,Artificial Neural Network (GRU),0.116878,1,no descriptive flag
+C119515,2025-12-31,2025-12-29,2,0,8,2553.0,0.135581,0.116868,gru,Artificial Neural Network (GRU),0.116868,1,core actions fell by more than 50% in the last week
+C105090,2025-12-31,2025-12-23,8,0,8,5313.0,0.125488,0.116798,gru,Artificial Neural Network (GRU),0.116798,1,core actions fell by more than 50% in the last week
+C024906,2025-12-31,2025-12-20,11,0,6,4347.0,0.108235,0.116784,gru,Artificial Neural Network (GRU),0.116784,1,no descriptive flag
+C086196,2025-12-31,2025-12-19,12,0,8,1197.0,0.074941,0.116759,gru,Artificial Neural Network (GRU),0.116759,1,no descriptive flag
+C009068,2025-12-31,2025-12-29,2,0,9,1406.0,0.073106,0.116686,gru,Artificial Neural Network (GRU),0.116686,1,core actions fell by more than 50% in the last week
+C095488,2025-12-31,2025-12-22,9,0,8,836.0,0.081055,0.116675,gru,Artificial Neural Network (GRU),0.116675,1,core actions fell by more than 50% in the last week
+C054006,2025-12-31,2025-12-25,6,0,7,1755.0,0.098444,0.116628,gru,Artificial Neural Network (GRU),0.116628,1,no descriptive flag
+C018261,2025-12-31,2025-12-31,0,0,3,2967.0,0.129692,0.116626,gru,Artificial Neural Network (GRU),0.116626,1,no descriptive flag
+C015066,2025-12-31,2025-12-31,0,0,11,1587.0,0.134557,0.116552,gru,Artificial Neural Network (GRU),0.116552,1,no descriptive flag
+C077062,2025-12-31,2025-12-31,0,0,5,759.0,0.123067,0.11654,gru,Artificial Neural Network (GRU),0.11654,1,core actions fell by more than 50% in the last week
+C031816,2025-12-31,2025-12-19,12,0,4,2346.0,0.094417,0.116539,gru,Artificial Neural Network (GRU),0.116539,1,core actions fell by more than 50% in the last week
+C109748,2025-12-31,2025-12-30,1,0,11,4209.0,0.129802,0.116535,gru,Artificial Neural Network (GRU),0.116535,1,no descriptive flag
+C063486,2025-12-31,2025-12-24,7,0,12,1026.0,0.071826,0.1165,gru,Artificial Neural Network (GRU),0.1165,1,core actions fell by more than 50% in the last week
+C101686,2025-12-31,2025-12-26,5,0,6,3726.0,0.128366,0.116486,gru,Artificial Neural Network (GRU),0.116486,1,no descriptive flag
+C021504,2025-12-31,2025-12-31,0,0,10,858.0,0.112864,0.116476,gru,Artificial Neural Network (GRU),0.116476,1,no descriptive flag
+C063638,2025-12-31,2025-12-18,13,0,1,2106.0,0.096813,0.116459,gru,Artificial Neural Network (GRU),0.116459,1,no descriptive flag
+C027791,2025-12-31,2025-12-23,8,0,1,4554.0,0.102515,0.116431,gru,Artificial Neural Network (GRU),0.116431,1,core actions fell by more than 50% in the last week
+C049464,2025-12-31,2025-12-15,16,0,1,2760.0,0.098645,0.116373,gru,Artificial Neural Network (GRU),0.116373,1,at least 14 days without usage
+C103889,2025-12-31,2025-12-31,0,0,7,1406.0,0.095851,0.116346,gru,Artificial Neural Network (GRU),0.116346,1,no descriptive flag
+C000941,2025-12-31,2025-12-31,0,0,7,1292.0,0.096753,0.116335,gru,Artificial Neural Network (GRU),0.116335,1,no descriptive flag
+C075912,2025-12-31,2025-12-29,2,0,12,627.0,0.086445,0.116281,gru,Artificial Neural Network (GRU),0.116281,1,core actions fell by more than 50% in the last week
+C092144,2025-12-31,2025-12-29,2,0,7,3864.0,0.099132,0.11628,gru,Artificial Neural Network (GRU),0.11628,1,core actions fell by more than 50% in the last week
+C043998,2025-12-31,2025-12-27,4,0,8,5244.0,0.118044,0.116275,gru,Artificial Neural Network (GRU),0.116275,1,no descriptive flag
+C005337,2025-12-31,2025-12-29,2,0,6,836.0,0.08124,0.116261,gru,Artificial Neural Network (GRU),0.116261,1,core actions fell by more than 50% in the last week
+C067821,2025-12-31,2025-12-29,2,0,8,4140.0,0.113115,0.116258,gru,Artificial Neural Network (GRU),0.116258,1,no descriptive flag
+C007848,2025-12-31,2025-12-30,1,0,1,2223.0,0.102816,0.116251,gru,Artificial Neural Network (GRU),0.116251,1,no descriptive flag
+C081568,2025-12-31,2025-12-29,2,0,10,858.0,0.100866,0.116249,gru,Artificial Neural Network (GRU),0.116249,1,no descriptive flag
+C085484,2025-12-31,2025-12-24,7,0,4,1501.0,0.084992,0.116231,gru,Artificial Neural Network (GRU),0.116231,1,core actions fell by more than 50% in the last week
+C073513,2025-12-31,2025-12-26,5,0,10,4692.0,0.108443,0.116223,gru,Artificial Neural Network (GRU),0.116223,1,no descriptive flag
+C118901,2025-12-31,2025-12-31,0,0,11,5244.0,0.159631,0.116157,gru,Artificial Neural Network (GRU),0.116157,1,no descriptive flag
+C070885,2025-12-31,2025-12-29,2,0,2,2553.0,0.109914,0.116146,gru,Artificial Neural Network (GRU),0.116146,1,no descriptive flag
+C046126,2025-12-31,2025-12-30,1,0,9,5037.0,0.104356,0.116132,gru,Artificial Neural Network (GRU),0.116132,1,no descriptive flag
+C077022,2025-12-31,2025-12-25,6,0,6,4485.0,0.094125,0.116129,gru,Artificial Neural Network (GRU),0.116129,1,no descriptive flag
+C107869,2025-12-31,2025-12-22,9,0,5,5037.0,0.102488,0.116048,gru,Artificial Neural Network (GRU),0.116048,1,core actions fell by more than 50% in the last week
+C012113,2025-12-31,2025-12-26,5,0,4,1638.0,0.09857,0.115995,gru,Artificial Neural Network (GRU),0.115995,1,no descriptive flag
+C118310,2025-12-31,2025-12-30,1,0,6,5175.0,0.117268,0.115989,gru,Artificial Neural Network (GRU),0.115989,1,no descriptive flag
+C077428,2025-12-31,2025-12-31,0,0,10,966.0,0.117806,0.115987,gru,Artificial Neural Network (GRU),0.115987,1,core actions fell by more than 50% in the last week
+C015012,2025-12-31,2025-12-26,5,0,7,4209.0,0.136753,0.115963,gru,Artificial Neural Network (GRU),0.115963,1,core actions fell by more than 50% in the last week
+C046950,2025-12-31,2025-12-29,2,0,5,5520.0,0.146376,0.115932,gru,Artificial Neural Network (GRU),0.115932,1,core actions fell by more than 50% in the last week
+C058633,2025-12-31,2025-12-24,7,0,7,5451.0,0.098163,0.115873,gru,Artificial Neural Network (GRU),0.115873,1,core actions fell by more than 50% in the last week
+C006154,2025-12-31,2025-12-31,0,0,5,1045.0,0.08024,0.115865,gru,Artificial Neural Network (GRU),0.115865,1,no descriptive flag
+C069591,2025-12-31,2025-12-30,1,0,12,1216.0,0.078185,0.115819,gru,Artificial Neural Network (GRU),0.115819,1,core actions fell by more than 50% in the last week
+C036759,2025-12-31,2025-12-31,0,0,3,855.0,0.087045,0.115815,gru,Artificial Neural Network (GRU),0.115815,1,core actions fell by more than 50% in the last week
+C014911,2025-12-31,2025-12-31,0,0,6,893.0,0.081565,0.115808,gru,Artificial Neural Network (GRU),0.115808,1,core actions fell by more than 50% in the last week
+C040462,2025-12-31,2025-12-25,6,0,6,4209.0,0.114394,0.115768,gru,Artificial Neural Network (GRU),0.115768,1,no descriptive flag
+C048417,2025-12-31,2025-12-27,4,0,11,2967.0,0.108107,0.115739,gru,Artificial Neural Network (GRU),0.115739,1,core actions fell by more than 50% in the last week
+C029194,2025-12-31,2025-12-30,1,0,11,5382.0,0.128206,0.115726,gru,Artificial Neural Network (GRU),0.115726,1,core actions fell by more than 50% in the last week
+C113003,2025-12-31,2025-12-31,0,0,5,4761.0,0.133509,0.115726,gru,Artificial Neural Network (GRU),0.115726,1,core actions fell by more than 50% in the last week
+C014747,2025-12-31,2025-12-31,0,0,5,2001.0,0.131933,0.115722,gru,Artificial Neural Network (GRU),0.115722,1,core actions fell by more than 50% in the last week
+C089842,2025-12-31,2025-12-01,30,0,0,3657.0,0.093421,0.11572,gru,Artificial Neural Network (GRU),0.11572,1,at least 14 days without usage
+C059636,2025-12-31,2025-12-31,0,0,5,4485.0,0.128769,0.115701,gru,Artificial Neural Network (GRU),0.115701,1,core actions fell by more than 50% in the last week
+C063931,2025-12-31,2025-12-29,2,0,5,2535.0,0.092551,0.115673,gru,Artificial Neural Network (GRU),0.115673,1,no descriptive flag
+C023419,2025-12-31,2025-12-24,7,0,6,4692.0,0.119411,0.115639,gru,Artificial Neural Network (GRU),0.115639,1,core actions fell by more than 50% in the last week
+C063306,2025-12-31,2025-12-15,16,0,3,3588.0,0.10507,0.115631,gru,Artificial Neural Network (GRU),0.115631,1,at least 14 days without usage
+C103918,2025-12-31,2025-12-19,12,0,4,5313.0,0.11671,0.115589,gru,Artificial Neural Network (GRU),0.115589,1,core actions fell by more than 50% in the last week
+C012375,2025-12-31,2025-12-26,5,0,6,2760.0,0.122992,0.115517,gru,Artificial Neural Network (GRU),0.115517,1,core actions fell by more than 50% in the last week
+C048399,2025-12-31,2025-12-30,1,0,8,2070.0,0.118476,0.115509,gru,Artificial Neural Network (GRU),0.115509,1,core actions fell by more than 50% in the last week
+C103098,2025-12-31,2025-12-27,4,0,2,5037.0,0.132806,0.115496,gru,Artificial Neural Network (GRU),0.115496,1,no descriptive flag
+C096517,2025-12-31,2025-12-30,1,0,13,2340.0,0.107006,0.115445,gru,Artificial Neural Network (GRU),0.115445,1,core actions fell by more than 50% in the last week
+C030441,2025-12-31,2025-12-31,0,0,6,2208.0,0.137166,0.115441,gru,Artificial Neural Network (GRU),0.115441,1,no descriptive flag
+C115287,2025-12-31,2025-12-29,2,0,5,1083.0,0.070298,0.115437,gru,Artificial Neural Network (GRU),0.115437,1,core actions fell by more than 50% in the last week
+C084392,2025-12-31,2025-12-31,0,0,11,2277.0,0.140085,0.115414,gru,Artificial Neural Network (GRU),0.115414,1,no descriptive flag
+C051535,2025-12-31,2025-12-22,9,0,5,1121.0,0.078765,0.115391,gru,Artificial Neural Network (GRU),0.115391,1,core actions fell by more than 50% in the last week
+C107862,2025-12-31,2025-11-28,33,0,0,858.0,0.093973,0.115355,gru,Artificial Neural Network (GRU),0.115355,1,at least 14 days without usage
+C089733,2025-12-31,2025-12-05,26,0,1,4761.0,0.102738,0.115348,gru,Artificial Neural Network (GRU),0.115348,1,at least 14 days without usage
+C100548,2025-12-31,2025-12-29,2,0,7,1501.0,0.067104,0.11534,gru,Artificial Neural Network (GRU),0.11534,1,core actions fell by more than 50% in the last week
+C055164,2025-12-31,2025-12-23,8,0,6,1273.0,0.078698,0.115297,gru,Artificial Neural Network (GRU),0.115297,1,core actions fell by more than 50% in the last week

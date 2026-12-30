@@ -75,11 +75,11 @@ Read the loop in [3_train_models.py](3_train_models.py). One **batch** is a grou
 4. `backward()` computes gradients. For the GRU, backpropagation follows the sequence of hidden states through time.
 5. The script clips gradients and `AdamW` updates the weights. Dropout operates during training and is disabled by `model.eval()` during evaluation.
 
-More epochs can improve training loss even after validation quality stalls. The script restores the best validation epoch. Class weighting can distort the probability scale, so validation logits are also used to fit a monotonic calibration. `autocast` and `GradScaler` support optional mixed precision. The measured run used float32 with supported TF32 operations enabled.
+More epochs can improve training loss even after validation quality stalls. The script restores the best validation epoch. Class weighting inflates the probability scale, so validation logits are also used to fit a monotonic calibration. That fit runs until the mean predicted risk matches the churn observed in validation. `autocast` and `GradScaler` support optional mixed precision. The measured run used float32 with supported TF32 operations enabled.
 
 ## 8. Why split the year into three periods?
 
-Training fits weights. Validation selects epochs, compares candidates, fits calibration and chooses an alert threshold by F1. The later test period evaluates those decisions. The 30-day label horizon must end before the next split's reference dates begin.
+Training fits weights. Validation selects epochs, compares candidates, fits calibration and chooses an alert threshold by F1. The later test period evaluates those decisions. The 30-day label horizon must end before the next split's reference dates begin. One year leaves four training dates, one validation date and two test dates, so a small difference between models could change in another period.
 
 The same company can appear at several dates. This measures future churn risk for an existing customer base. Repeated observations are correlated, and these results do not establish performance on entirely unseen companies.
 
@@ -89,7 +89,8 @@ Each training line shows the model, epoch, training loss, validation AP and runt
 
 - **Average precision (AP)** summarizes how well the model ranks cancellations. At 5% churn, a constant-risk score has AP of 0.05. AP measures ranking quality and has a different meaning from accuracy.
 - **ROC AUC** measures how often a positive example ranks above a negative one. **Brier score** and **log loss** measure probability error. Lower values are better for both error metrics.
-- **Recall** is the fraction of actual cancellations flagged. **Precision** is the fraction of alerts followed by cancellation. Both depend on the threshold. A threshold below 50% can be appropriate when cancellations are rare.
+- **Recall** is the fraction of actual cancellations flagged. **Precision** is the fraction of alerts followed by cancellation. Both depend on the threshold. A threshold below 50% can be appropriate when cancellations are rare. Raising more alerts increases recall, so compare models at the same number of alerts.
+- **Confidence interval** shows how much the AP difference moves when we resample accounts. If it includes zero, the test does not separate the models.
 - **Top 100** measures what a team with a fixed review budget might find each date. To estimate how many cancellations an offer could prevent, the team would need to test an intervention.
 
 In the dashboard, observed signals describe usage, such as a recent drop in core actions. They are descriptive flags rather than a mathematical attribution of each model decision.
