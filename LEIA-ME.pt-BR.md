@@ -16,6 +16,12 @@ No dia 90, a camada densa recebe os 128 valores da memória final e 58 indicador
 
 O GIF está em `assets/rede-neural-gru.gif`; `6_animar_rede.py` permite gerar novamente. A animação mostra o forward, não o ajuste dos pesos por backpropagation.
 
+## Comparação dos modelos no período de teste
+
+![Resultados da Regressão Logística e da Rede Neural Artificial (GRU). Precisão média de 0,0781 e 0,0799. Recall de 32,61% e 44,75%.](assets/comparacao-modelos.png)
+
+Os modelos ficaram próximos na ordenação das contas por risco. Usando os limiares escolhidos na validação, a **Rede Neural Artificial (GRU)** sinalizou **2.918 dos 6.520** cancelamentos observados, e a **Regressão Logística** sinalizou **2.126**. Em ambos, cerca de **9 em cada 100 alertas** corresponderam a um cancelamento. [Métricas do teste](exemplos/metricas.json)
+
 ## Por onde começar
 
 Abra esta pasta no VS Code e selecione `.venv\Scripts\python.exe` como interpretador. As configurações locais também orientam o botão Run e o Code Runner a usar esse ambiente. A versão global do Python permanece como estava.

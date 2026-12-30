@@ -19,6 +19,12 @@ The animation follows a forward prediction for one synthetic account. The lines 
 
 They are separate candidates, not an ensemble. The highest validation average precision selects the model used for final local scoring. A more complex model is allowed to lose. The GRU also has a nonlinear prediction head, so a performance difference cannot be attributed solely to temporal memory.
 
+## Model comparison on the held-out test period
+
+![Test results for Regressão Logística and Rede Neural Artificial (GRU). Average precision: 0.0781 and 0.0799. Recall: 32.61% and 44.75%.](assets/comparacao-modelos.png)
+
+Both models ranked accounts similarly. At their validation-selected alert thresholds, the **Rede Neural Artificial (GRU)** flagged **2,918 of 6,520** subsequent cancellations, compared with **2,126** for **Regressão Logística**. Both had roughly **9 cancellations per 100 alerts**. [Test metrics](exemplos/metricas.json)
+
 ## Features
 
 Plan, business segment, seats, monthly subscription value, tenure, active users, sessions, core actions, minutes of use, adopted features, integrations, opened and resolved support tickets, payment failures, **days since last activity**, and an explicit never-used flag. Daily features are transformed with `log1p`; account indicators include last observed values, 7/30/90-day means, weekly changes, and the fraction of active days in the last month.

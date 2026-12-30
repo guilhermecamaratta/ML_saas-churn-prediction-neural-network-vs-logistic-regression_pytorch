@@ -9,6 +9,65 @@ from itertools import islice
 from configuracao import DADOS, RESULTADOS, PASTA, NOMES_MODELOS, DESCRICAO_GRU
 
 
+def grafico_comparacao(medidas, destino):
+    """Compare ranking e alertas no mesmo teste, usando as métricas já calculadas."""
+    from matplotlib.figure import Figure
+    from matplotlib.lines import Line2D
+    from matplotlib.ticker import MaxNLocator
+
+    testes = [medidas["modelos"][nome]["teste"] for nome in ("logistica", "gru")]
+    cores = ["#80BCFF", "#61E5C3"]
+    fundo, claro, secundario = "#101D30", "#F3F6FC", "#BDCCDE"
+    figura = Figure(figsize=(12, 6.5), facecolor=fundo)
+    figura.text(.055, .918, "Quem identifica melhor o churn?", color=claro, size=29, weight="bold")
+    amostras = f"{testes[0]['amostras']:,}".replace(",", ".")
+    figura.text(.055, .85, f"{amostras} previsões no teste   /   Cancelamento em até 30 dias   /   Contas sintéticas",
+                color=secundario, size=14)
+    for nome, cor, x in zip(("logistica", "gru"), cores, (.066, .36)):
+        figura.add_artist(Line2D([x], [.762], marker="s", markersize=10, color=cor,
+                                 transform=figura.transFigure))
+        figura.text(x+.017, .762, NOMES_MODELOS[nome], color=claro, size=14, va="center")
+
+    # Cada painel parte de zero. AP considera o ranking inteiro. Já o recall
+    # depende do limiar de alerta que foi escolhido na validação de cada modelo.
+    for x, chave, titulo, subtitulo in (
+        (.055, "pr_auc_ap", "Qualidade do ranking", "Precisão média (AP)  ·  maior é melhor"),
+        (.54, "recall", "Cancelamentos detectados", "Recall  ·  fração dos cancelamentos que geraram alerta"),
+    ):
+        figura.text(x, .646, titulo, color=claro, size=18, weight="bold")
+        figura.text(x, .594, subtitulo, color=secundario, size=11)
+        eixo = figura.add_axes([x, .29, .396, .25], facecolor=fundo)
+        valores = [teste[chave] for teste in testes]
+        limite = max(valores) * 1.29 or 1
+        eixo.set_xlim(0, limite)
+        eixo.set_ylim(-.55, 1.55)
+        eixo.set_yticks([])
+        eixo.xaxis.set_major_locator(MaxNLocator(4))
+        percentual = chave == "recall"
+        ticks = [v for v in eixo.get_xticks() if 0 <= v <= limite]
+        textos = [f"{v:.0%}" if percentual else f"{v:.2f}".replace(".", ",") for v in ticks]
+        eixo.set_xticks(ticks, textos)
+        eixo.tick_params(axis="x", colors=secundario, labelsize=10, length=0, pad=8)
+        eixo.set_axisbelow(True)
+        eixo.grid(axis="x", color="#344459", linewidth=.7)
+        for lado in eixo.spines.values():
+            lado.set_visible(False)
+        for y, valor, cor in zip((1, 0), valores, cores):
+            eixo.barh(y, valor, height=.38, color=cor)
+            texto = f"{valor:.2%}" if percentual else f"{valor:.4f}"
+            eixo.text(valor + limite*.018, y, texto.replace(".", ","), va="center",
+                      color=cor, fontsize=13, weight="bold")
+
+    figura.add_artist(Line2D([.055, .946], [.181, .181], color="#344459",
+                             transform=figura.transFigure))
+    figura.text(.055, .115, "Quantos alertas viraram cancelamentos?", color=claro, size=15, weight="bold")
+    precisoes = [f"{teste['precisao']:.2%}".replace(".", ",") for teste in testes]
+    figura.text(.055, .058, f"Precisão dos alertas   /   {precisoes[0]} na Regressão Logística"
+                f"   ·   {precisoes[1]} na Rede Neural Artificial (GRU)", color=secundario, size=14)
+    destino.parent.mkdir(exist_ok=True)
+    figura.savefig(destino, dpi=150, facecolor=fundo)
+
+
 def exportar():
     destino = PASTA / "exemplos"
     destino.mkdir(exist_ok=True)
@@ -35,6 +94,7 @@ def exportar():
     if not (RESULTADOS / "metricas.json").exists():
         return
     medidas = json.loads((RESULTADOS / "metricas.json").read_text(encoding="utf-8"))
+    grafico_comparacao(medidas, PASTA / "assets" / "comparacao-modelos.png")
     manifesto = json.loads((DADOS / "manifesto.json").read_text(encoding="utf-8"))
     linhas = [
         "# Measured experiment\n", "All observations below come from the local execution, not target scores.\n",
