@@ -14,7 +14,7 @@ def validation_chart(curves):
     figure = Figure(figsize=(10, 3.2), facecolor="#151f2e", layout="constrained")
     axis = figure.subplots()
     axis.set_facecolor("#151f2e")
-    for name, color in (("logistic", "#78b8ff"), ("gru", "#6de0bd")):
+    for name, color in (("gru", "#6de0bd"), ("logistic", "#78b8ff")):
         values = [c for c in curves if c["model"] == name]
         axis.plot([int(c["epoch"]) for c in values], [float(c["validation_ap"]) for c in values],
                   color=color, marker="o", linewidth=2, label=MODEL_NAMES[name])
@@ -66,7 +66,7 @@ svg{width:100%;background:#151f2e;border-radius:10px}svg text{fill:#a4b3c7;font-
 <p class="note"><strong>Synthetic accounts and events.</strong> These results measure performance inside the simulation. Measuring retention impact requires a controlled experiment with real accounts.</p>
 <h2>Performance on the test period</h2><p class="muted">Model selection, calibration and alert thresholds use validation data. Testing uses later dates. AP measures ranking quality. Lower Brier scores indicate more accurate probabilities.</p>
 <div class="scroll"><table><thead><tr><th>Model</th><th>AP / PR</th><th>ROC AUC</th><th>Brier</th><th>Recall</th><th>Training + evaluation</th></tr></thead><tbody>__TABLE__</tbody></table></div>
-<h2>Validation performance by epoch</h2><p><span style="color:#78b8ff">● Logistic Regression</span> &nbsp; <span style="color:#6de0bd">● Artificial Neural Network (GRU)</span></p>__CURVE__
+<h2>Validation performance by epoch</h2><p><span style="color:#6de0bd">● Artificial Neural Network (GRU)</span> &nbsp; <span style="color:#78b8ff">● Logistic Regression</span></p>__CURVE__
 <h2>Accounts to review</h2><p class="muted">Latest reference date: __DATE__. The table shows the 300 highest risk scores. The CSV contains every active account. Observed signals describe recent activity and do not establish causes of churn.</p>
 <label>Search accounts <input id="search" placeholder="e.g. C000123"></label>
 <label>Minimum risk (%) <input id="risk" type="number" min="0" max="100" value="0"></label>
