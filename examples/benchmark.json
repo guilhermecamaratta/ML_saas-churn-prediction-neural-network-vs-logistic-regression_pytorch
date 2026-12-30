@@ -1,0 +1,37 @@
+{
+  "cpu": {
+    "device": "cpu",
+    "batch": 4096,
+    "steps": 30,
+    "seconds": 143.15307279999251,
+    "examples_per_second": 858.381853749537,
+    "peak_allocated_mib": null,
+    "monitoring": {
+      "samples": 125,
+      "monitoring_error": null,
+      "peak_utilization_pct": 0.0,
+      "mean_utilization_pct": 0.0,
+      "max_temperature_c": 63.0
+    }
+  },
+  "cuda": {
+    "device": "cuda",
+    "batch": 4096,
+    "steps": 30,
+    "seconds": 3.5073056999972323,
+    "examples_per_second": 35035.44045222433,
+    "peak_allocated_mib": 4764.4990234375,
+    "monitoring": {
+      "samples": 4,
+      "monitoring_error": null,
+      "peak_utilization_pct": 100.0,
+      "mean_utilization_pct": 93.75,
+      "max_temperature_c": 63.0
+    }
+  },
+  "gpu_speedup": 40.81568162139544,
+  "scope": "Training on a resident batch, excluding CSV reads, simulation and evaluation.",
+  "precision": "Float32 tensors with high matmul precision, allowing TF32 on NVIDIA.",
+  "model_name": "Artificial Neural Network (GRU)",
+  "model_description": "GRU stands for Gated Recurrent Unit. This recurrent artificial neural network processes sequences by carrying a hidden state from one day to the next."
+}

@@ -3,10 +3,10 @@ __pycache__/
 *.pyc
 .env*
 !.env.example
-dados/*.csv
-dados/manifesto.json
+data/*.csv
+data/manifest.json
 cache/
-modelos/
-resultados/
-testes/temporarios/
-assets/*.gerando.gif
+models/
+results/
+tests/temporary/
+assets/*.rendering.gif

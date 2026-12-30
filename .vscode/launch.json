@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Executar arquivo atual no ambiente do projeto",
+      "name": "Run current file in the project environment",
       "type": "debugpy",
       "request": "launch",
       "program": "${file}",

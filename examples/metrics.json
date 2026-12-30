@@ -1,0 +1,241 @@
+{
+  "synthetic_data": true,
+  "customers": 120000,
+  "days": 365,
+  "selection_criterion": "Highest validation average precision. The test set is reserved for evaluation.",
+  "selected_model": "gru",
+  "models": {
+    "logistic": {
+      "validation": {
+        "samples": 88731,
+        "churn_rate": 0.04230764880776405,
+        "pr_auc_ap": 0.08149101585149765,
+        "roc_auc": 0.7017550468444824,
+        "brier": 0.039939939975738525,
+        "log_loss": 0.1683739572763443,
+        "precision": 0.09278492330971869,
+        "recall": 0.35935002663825255,
+        "f1": 0.14748811020608976,
+        "accuracy": 0.8242440635178235,
+        "threshold": 0.0897979810833931,
+        "confusion_matrix": {
+          "true_positive": 1349,
+          "false_positive": 13190,
+          "false_negative": 2405,
+          "true_negative": 71787
+        }
+      },
+      "test": {
+        "samples": 159612,
+        "churn_rate": 0.04084905982017517,
+        "pr_auc_ap": 0.07812239229679108,
+        "roc_auc": 0.6972521543502808,
+        "brier": 0.03869546949863434,
+        "log_loss": 0.16454046964645386,
+        "precision": 0.08783672120310693,
+        "recall": 0.32607361963190185,
+        "f1": 0.13839343835438095,
+        "accuracy": 0.834147808435456,
+        "threshold": 0.0897979810833931,
+        "confusion_matrix": {
+          "true_positive": 2126,
+          "false_positive": 22078,
+          "false_negative": 4394,
+          "true_negative": 131014
+        }
+      },
+      "uncalibrated_test": {
+        "samples": 159612,
+        "churn_rate": 0.04084905982017517,
+        "pr_auc_ap": 0.07812236994504929,
+        "roc_auc": 0.6972521543502808,
+        "brier": 0.24650543928146362,
+        "log_loss": 0.6837422251701355,
+        "precision": 0.06627303537386146,
+        "recall": 0.7677914110429448,
+        "f1": 0.12201423418153456,
+        "accuracy": 0.5486304287898153,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "true_positive": 5006,
+          "false_positive": 70530,
+          "false_negative": 1514,
+          "true_negative": 82562
+        }
+      },
+      "prioritization_by_date": [
+        {
+          "reference_day": 299,
+          "contacts": 100,
+          "cancellations_found": 10,
+          "precision_top100": 0.1,
+          "lift_top100": 2.4394011207040545
+        },
+        {
+          "reference_day": 329,
+          "contacts": 100,
+          "cancellations_found": 14,
+          "precision_top100": 0.14,
+          "lift_top100": 3.4399495535823394
+        }
+      ],
+      "total_seconds": 2.523837499989895,
+      "parameters": 59,
+      "architecture": {
+        "trainable_parameters": 59,
+        "parts": [
+          {
+            "part": "linear_output",
+            "units": 1,
+            "parameters": 59
+          }
+        ]
+      },
+      "peak_memory_mib": 2253.09033203125,
+      "gpu": {
+        "samples": 2,
+        "monitoring_error": null,
+        "peak_utilization_pct": 15.0,
+        "mean_utilization_pct": 7.5,
+        "max_temperature_c": 58.0
+      },
+      "epochs_run": 4,
+      "calibration": {
+        "scale": 0.7867616415023804,
+        "bias": -2.8438913822174072
+      },
+      "full_name": "Logistic Regression",
+      "description": "Logistic Regression is a linear binary classifier with a sigmoid link."
+    },
+    "gru": {
+      "validation": {
+        "samples": 88731,
+        "churn_rate": 0.04230764880776405,
+        "pr_auc_ap": 0.08468690514564514,
+        "roc_auc": 0.7087885737419128,
+        "brier": 0.03980613499879837,
+        "log_loss": 0.1666155606508255,
+        "precision": 0.09122077922077922,
+        "recall": 0.46776771443793286,
+        "f1": 0.15266910102590855,
+        "accuracy": 0.7803248019294271,
+        "threshold": 0.0897979810833931,
+        "confusion_matrix": {
+          "true_positive": 1756,
+          "false_positive": 17494,
+          "false_negative": 1998,
+          "true_negative": 67483
+        }
+      },
+      "test": {
+        "samples": 159612,
+        "churn_rate": 0.04084905982017517,
+        "pr_auc_ap": 0.0799044668674469,
+        "roc_auc": 0.7019369602203369,
+        "brier": 0.0386105440557003,
+        "log_loss": 0.16316311061382294,
+        "precision": 0.08717213359622393,
+        "recall": 0.4475460122699387,
+        "f1": 0.14592188828324246,
+        "accuracy": 0.7859935343207277,
+        "threshold": 0.0897979810833931,
+        "confusion_matrix": {
+          "true_positive": 2918,
+          "false_positive": 30556,
+          "false_negative": 3602,
+          "true_negative": 122536
+        }
+      },
+      "uncalibrated_test": {
+        "samples": 159612,
+        "churn_rate": 0.04084905982017517,
+        "pr_auc_ap": 0.07990479469299316,
+        "roc_auc": 0.7019369602203369,
+        "brier": 0.23684754967689514,
+        "log_loss": 0.6629260778427124,
+        "precision": 0.0697089366681293,
+        "recall": 0.7309815950920245,
+        "f1": 0.1272800106823341,
+        "accuracy": 0.5905195098112924,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "true_positive": 4766,
+          "false_positive": 63604,
+          "false_negative": 1754,
+          "true_negative": 89488
+        }
+      },
+      "prioritization_by_date": [
+        {
+          "reference_day": 299,
+          "contacts": 100,
+          "cancellations_found": 10,
+          "precision_top100": 0.1,
+          "lift_top100": 2.4394011207040545
+        },
+        {
+          "reference_day": 329,
+          "contacts": 100,
+          "cancellations_found": 15,
+          "precision_top100": 0.15,
+          "lift_top100": 3.6856602359810777
+        }
+      ],
+      "total_seconds": 214.41143810001086,
+      "parameters": 177281,
+      "architecture": {
+        "trainable_parameters": 177281,
+        "parts": [
+          {
+            "part": "gru_layer_1",
+            "units": 128,
+            "parameters": 54144
+          },
+          {
+            "part": "gru_layer_2",
+            "units": 128,
+            "parameters": 99072
+          },
+          {
+            "part": "dense_0",
+            "units": 128,
+            "parameters": 23936
+          },
+          {
+            "part": "dense_3",
+            "units": 1,
+            "parameters": 129
+          }
+        ]
+      },
+      "peak_memory_mib": 6935.197265625,
+      "gpu": {
+        "samples": 184,
+        "monitoring_error": null,
+        "peak_utilization_pct": 100.0,
+        "mean_utilization_pct": 95.1086956521739,
+        "max_temperature_c": 70.0
+      },
+      "epochs_run": 6,
+      "calibration": {
+        "scale": 0.7639256715774536,
+        "bias": -2.843463182449341
+      },
+      "full_name": "Artificial Neural Network (GRU)",
+      "description": "GRU stands for Gated Recurrent Unit. This recurrent artificial neural network processes sequences by carrying a hidden state from one day to the next."
+    }
+  },
+  "environment": {
+    "python": "3.15.3",
+    "pytorch": "2.16.0+cu132",
+    "cuda": "13.2",
+    "device": "cuda",
+    "gpu": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "history_device": "VRAM",
+    "batch": 4096,
+    "mixed_precision": false,
+    "cudnn_enabled": false
+  },
+  "selected_model_name": "Artificial Neural Network (GRU)",
+  "gru_definition": "GRU stands for Gated Recurrent Unit. This recurrent artificial neural network processes sequences by carrying a hidden state from one day to the next."
+}
