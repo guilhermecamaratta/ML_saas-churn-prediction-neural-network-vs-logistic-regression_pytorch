@@ -31,20 +31,41 @@ def validation_chart(curves):
     return '<img style="width:100%" src="validation_curve.svg" alt="Validation average precision by epoch with an adjusted vertical scale">'
 
 
-def build_dashboard(metrics_report, predictions):
-    with (RESULTS / "training_history.csv").open(encoding="utf-8", newline="") as file:
-        curves = list(csv.DictReader(file))
-    manifest = json.loads((RESULTS.parent / "data" / "manifest.json").read_text(encoding="utf-8"))
-    table = []
+def test_performance(metrics_report):
+    """Keep threshold-dependent alert metrics separate from ranking and probability scores."""
+    alert_rows, score_rows = [], []
     for name, result in metrics_report["models"].items():
         test = result["test"]
         seconds = result["total_seconds"]
         duration = f"{seconds:.1f} s" if seconds < 60 else f"{seconds / 60:.1f} min"
         matrix = test["confusion_matrix"]
         alerts = matrix["true_positive"] + matrix["false_positive"]
-        table.append(f"<tr><td>{MODEL_NAMES[name]}</td><td>{test['pr_auc_ap']:.4f}</td>"
-                      f"<td>{test['roc_auc']:.4f}</td><td>{test['brier']:.4f}</td>"
-                      f"<td>{alerts:,}</td><td>{test['recall']:.1%}</td><td>{duration}</td></tr>")
+        renewals = matrix["true_negative"] + matrix["false_positive"]
+        specificity = matrix["true_negative"] / renewals
+        alert_rows.append(
+            f"<tr><th scope='row'>{MODEL_NAMES[name]}</th><td>{test['threshold']:.2%}</td>"
+            f"<td>{alerts:,}</td><td>{test['accuracy']:.2%}</td><td>{test['precision']:.2%}</td>"
+            f"<td>{test['recall']:.2%}</td><td>{specificity:.2%}</td><td>{test['f1']:.4f}</td></tr>")
+        score_rows.append(
+            f"<tr><th scope='row'>{MODEL_NAMES[name]}</th><td>{test['pr_auc_ap']:.4f}</td>"
+            f"<td>{test['roc_auc']:.4f}</td><td>{test['brier']:.5f}</td>"
+            f"<td>{test['log_loss']:.5f}</td><td>{duration}</td></tr>")
+    test = metrics_report["models"]["gru"]["test"]
+    return f"""<h2>Performance on the test period</h2>
+<p>Both models scored the same {test['samples']:,} account-date observations. Churn occurred in {test['churn_rate']:.2%} of cases.
+Predicting renewal for every case would give {1 - test['churn_rate']:.2%} accuracy and 0% recall.</p>
+<h3>Alerts at the validation-selected thresholds</h3>
+<p class="muted">Precision counts cancellations among alerts. Recall counts alerts among actual cancellations. Each model can generate a different workload.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Cutoff</th><th>Alerts</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>Specificity</th><th>F1</th></tr></thead><tbody>{''.join(alert_rows)}</tbody></table></div>
+<h3>Ranking and probability quality</h3>
+<p class="muted">Higher average precision and ROC AUC indicate better ranking. Lower Brier score and log loss indicate more accurate probabilities.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Average precision</th><th>ROC AUC</th><th>Brier</th><th>Log loss</th><th>Training + evaluation</th></tr></thead><tbody>{''.join(score_rows)}</tbody></table></div>"""
+
+
+def build_dashboard(metrics_report, predictions):
+    with (RESULTS / "training_history.csv").open(encoding="utf-8", newline="") as file:
+        curves = list(csv.DictReader(file))
+    manifest = json.loads((RESULTS.parent / "data" / "manifest.json").read_text(encoding="utf-8"))
     content = '''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SaaS Churn Lab · Experiment results</title>
@@ -66,8 +87,7 @@ svg{width:100%;background:#151f2e;border-radius:10px}svg text{fill:#a4b3c7;font-
 <p class="muted">__GRU_DESCRIPTION__</p>
 <div class="cards">__CARDS__</div>
 <p class="note"><strong>Synthetic accounts and events.</strong> These results measure performance inside the simulation. Measuring retention impact requires a controlled experiment with real accounts.</p>
-<h2>Performance on the test period</h2><p class="muted">Model selection, calibration and alert thresholds use validation data. Testing uses later dates. AP measures ranking quality. Lower Brier scores indicate more accurate probabilities. Each model uses its own alert threshold, and raising more alerts increases recall.</p>
-<div class="scroll"><table><thead><tr><th>Model</th><th>AP / PR</th><th>ROC AUC</th><th>Brier</th><th>Alerts</th><th>Recall</th><th>Training + evaluation</th></tr></thead><tbody>__TABLE__</tbody></table></div>
+__TEST_PERFORMANCE__
 <p class="muted">__COMPARISON__</p>
 <h2>Validation performance by epoch</h2><p><span style="color:#6de0bd">● Artificial Neural Network (GRU)</span> &nbsp; <span style="color:#78b8ff">● Logistic Regression</span></p>__CURVE__
 <h2>Accounts to review</h2><p class="muted">Latest reference date: __DATE__. The table shows the 300 highest risk scores. The CSV contains every active account. Observed signals describe recent activity and do not establish causes of churn.</p>
@@ -97,7 +117,7 @@ document.getElementById('search').addEventListener('input',render);document.getE
     replacements = {
         "__COMPARISON__": html.escape(comparison_text),
         "__CARDS__": "".join(f'<div class="card"><small>{a}</small><strong>{b}</strong></div>' for a, b in cards),
-        "__TABLE__": "".join(table), "__CURVE__": validation_chart(curves),
+        "__TEST_PERFORMANCE__": test_performance(metrics_report), "__CURVE__": validation_chart(curves),
         "__DATE__": predictions[0]["reference_date"], "__GPU__": html.escape(gpu_text),
         "__GRU_DESCRIPTION__": html.escape(GRU_DESCRIPTION),
         "__DATA_ROWS__": json.dumps(predictions[:300], ensure_ascii=False).replace("<", "\\u003c"),
