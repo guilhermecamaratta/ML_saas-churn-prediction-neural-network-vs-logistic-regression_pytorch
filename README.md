@@ -2,6 +2,10 @@
 
 Predict whether a paying B2B SaaS account will end its subscription without renewal within the next 30 days, using its previous 90 days of activity.
 
+<a id="watch-the-artificial-neural-network-process-an-account"></a>
+
+![Artificial Neural Network (GRU): 90 daily steps, recurrent memory, reset and update gates, 58 account indicators and churn risk](assets/gru-network-unrolled.gif)
+
 This project uses **120,000 distinct synthetic accounts**. The authoritative datasets are **UTF-8 CSV files**. The models, training loop and numerical evaluation use PyTorch.
 
 **[Download the full dataset (ZIP)](https://github.com/guilhermecamaratta/ML_saas-churn-prediction-neural-network-vs-logistic-regression_pytorch/releases/download/dataset-v1.0/saas-churn-dataset-v1.0.zip)** to explore all 35,436,944 daily activity records. Extract the ZIP in the project root so the CSVs and manifest sit inside `data/`. With the default settings, `python run.py` reuses the downloaded data. For a quick preview, open the [20-account sample](examples/daily_usage.csv).
@@ -47,9 +51,7 @@ For a smaller team reviewing **100 accounts per date**, precision@100 was **10% 
 
 [Full test metrics and confusion matrices](examples/metrics.json) · [Threshold and workload analysis](RESULTS_EXPLAINED.md) · [Recall comparison chart](assets/model-comparison.png)
 
-## Watch the Artificial Neural Network process an account
-
-![Artificial Neural Network (GRU): 90 daily steps, recurrent memory, reset and update gates, 58 account indicators and churn risk](assets/gru-network-unrolled.gif)
+## How to read the GRU animation
 
 The **Artificial Neural Network (GRU)** in [models.py](models.py) uses **Gated Recurrent Units** to read an account's daily activity. Follow the columns from daily usage to the calibrated 30-day cancellation risk. Each circle in the two GRU columns stands for one sampled memory unit. Its brightness shows the magnitude of its actual hidden state for the day on screen. The loop around each GRU layer carries its memory into the next day, where every unit reads the previous state of the whole layer. The lower panels show the same network unrolled over 90 days and the reset and update gates inside a GRU layer. After day 90, the final 128 memory values are concatenated with 58 account indicators, and the dense layer reads all 186. The two GRU layers and the prediction head share a total of **177,281 trainable parameters**.
 
