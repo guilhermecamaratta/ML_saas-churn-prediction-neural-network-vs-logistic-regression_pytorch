@@ -6,7 +6,7 @@ This project uses **120,000 distinct synthetic accounts**. The authoritative dat
 
 **[Download the full dataset (ZIP)](https://github.com/guilhermecamaratta/ML_saas-churn-prediction-neural-network-vs-logistic-regression_pytorch/releases/download/dataset-v1.0/saas-churn-dataset-v1.0.zip)** to explore all 35,436,944 daily activity records. Extract the ZIP in the project root so the CSVs and manifest sit inside `data/`. With the default settings, `python run.py` reuses the downloaded data. For a quick preview, open the [20-account sample](examples/daily_usage.csv).
 
-**[Open the interactive churn dashboard](https://guilhermecamaratta.github.io/saas-churn-prediction-neural-network-vs-logistic-regression_pytorch/examples/dashboard.html)** to compare model performance and filter the 300 highest-risk synthetic accounts.
+**[Open the interactive churn dashboard](https://guilhermecamaratta.github.io/ML_saas-churn-prediction-neural-network-vs-logistic-regression_pytorch/examples/dashboard.html)** to compare model performance and filter the 300 highest-risk synthetic accounts.
 
 ## Watch the Artificial Neural Network process an account
 
