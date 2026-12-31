@@ -8,6 +8,45 @@ This project uses **120,000 distinct synthetic accounts**. The authoritative dat
 
 **[Open the interactive churn dashboard](https://guilhermecamaratta.github.io/ML_saas-churn-prediction-neural-network-vs-logistic-regression_pytorch/examples/dashboard.html)** to compare model performance and filter the 300 highest-risk synthetic accounts.
 
+## Model performance report
+
+**The GRU found more cancellations. Logistic Regression produced fewer false alarms and higher accuracy.** The test covered 159,612 account-date observations across two later dates. Of those observations, 6,520 (4.08%) were followed by cancellation within 30 days. Both models saw the same test cases. Model selection, probability calibration and alert thresholds used an earlier validation period.
+
+### How well did each model predict churn?
+
+| Test metric | Logistic Regression | Neural Network (GRU) | How to read it |
+| --- | ---: | ---: | --- |
+| Accuracy | 82.43% | 79.22% | Share of all cases classified correctly |
+| Precision | 8.71% | 8.78% | Share of alerts followed by cancellation |
+| Recall (sensitivity) | 34.82% | 43.54% | Share of actual cancellations that received an alert |
+| Specificity | 84.45% | 80.74% | Share of continuing subscriptions correctly left unflagged |
+| F1 score | 0.1393 | 0.1462 | Harmonic mean of precision and recall, higher is better |
+| Average precision (AP) | 0.0781 | 0.0806 | Rewards ranking actual cancellations near the top, higher is better |
+| ROC AUC | 0.6973 | 0.7030 | Probability of ranking a cancellation above a renewal, counting ties at half credit |
+| Brier score | 0.03843 | 0.03836 | Mean squared probability error, lower is better |
+| Log loss | 0.16108 | 0.16039 | Penalizes confident errors especially heavily, lower is better |
+
+**Why accuracy needs context.** Predicting renewal for everyone would score **95.92% accuracy** and find **zero cancellations**. Both models concentrate risk: about 9 in every 100 alerts were followed by churn, compared with about 4 in every 100 test cases overall. For probability quality, assigning everyone the observed test churn rate would give a Brier score of 0.03918. Both models improved slightly on that reference.
+
+### What would a retention team see?
+
+| At each model's validation-selected cutoff | Logistic Regression | Neural Network (GRU) |
+| --- | ---: | ---: |
+| Alert threshold (predicted 30-day risk) | 7.25% | 7.27% |
+| Total alerts | 26,069 | 32,329 |
+| Cancellations flagged (true positives) | 2,270 | 2,839 |
+| Continuing subscriptions flagged (false positives) | 23,799 | 29,490 |
+| Cancellations missed (false negatives) | 4,250 | 3,681 |
+| Continuing subscriptions left unflagged (true negatives) | 129,293 | 123,602 |
+
+The GRU identified **569 more cancellations** and issued **5,691 more false alarms**. Holding workload fixed makes the ranking comparison more useful. Among the **31,922 highest-risk cases** from each model, the GRU found **2,808** cancellations (43.07% recall) and Logistic Regression found **2,686** (41.20%).
+
+For a smaller team reviewing **100 accounts per date**, precision@100 was **10% vs. 11%** on October 27 and **14% vs. 17%** on November 26, 2025 (Logistic Regression vs. GRU). These counts measure who later cancelled. Measuring cancellations prevented by outreach would require an intervention study.
+
+**How strong is the evidence?** The GRU was selected by validation AP. Its test AP lead over the original logistic baseline was **+0.0025** (95% interval **+0.0007 to +0.0042**, resampling whole accounts). Against a logistic model trained to convergence without class weights, the lead fell to **+0.0010** (interval **−0.0006 to +0.0026**), leaving the ranking difference uncertain. Training and evaluation took **2.1 seconds** for the original Logistic Regression and **8.8 minutes** for the GRU on the same machine. These results describe one synthetic experiment.
+
+[Full test metrics and confusion matrices](examples/metrics.json) · [Threshold and workload analysis](RESULTS_EXPLAINED.md) · [Recall comparison chart](assets/model-comparison.png)
+
 ## Watch the Artificial Neural Network process an account
 
 ![Artificial Neural Network (GRU): 90 daily steps, recurrent memory, reset and update gates, 58 account indicators and churn risk](assets/gru-network-unrolled.gif)
@@ -28,10 +67,6 @@ They are separate candidates, not an ensemble. The highest validation average pr
 ![Validation average precision by training epoch. The Artificial Neural Network (GRU) peaks at 0.0851 in epoch 9. Logistic Regression peaks at 0.0815 in epoch 1.](examples/validation_curve.svg)
 
 Each dot shows **average precision (AP)** after one training epoch. Higher AP means the model tends to rank accounts that later cancel closer to the top of the risk list. The **Artificial Neural Network (GRU)** reached **0.0851** at epoch 9. **Logistic Regression** peaked at **0.0815** at epoch 1 and stopped after three epochs without improvement. The vertical axis is zoomed in to show this small difference. [Training history](examples/training_history.csv)
-
-For a concrete alert-level measure, about **9 out of every 100 alerts** from either model were followed by cancellation in the later test period. At their validation-selected thresholds, the GRU flagged **2,839 of 6,520** actual cancellations with 32,329 alerts, and Logistic Regression flagged **2,270** with 26,069 alerts. Much of that gap comes from the extra alerts: with the same 31,922 alerts each, recall is **43.1%** for the GRU and **41.2%** for Logistic Regression. [Recall comparison and line equations](assets/model-comparison.png) · [Test metrics](examples/metrics.json)
-
-On the test period the GRU's AP is **0.0025 higher** (95% CI 0.0007 to 0.0042, resampling accounts). Against the same regression solved to convergence, the difference shrinks to 0.0010 and its interval includes zero (-0.0006 to 0.0026). The neural network ranks slightly better at best, for a much higher training cost. [Results explained](RESULTS_EXPLAINED.md)
 
 ## Features
 
