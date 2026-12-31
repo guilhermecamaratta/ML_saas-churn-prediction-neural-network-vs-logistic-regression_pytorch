@@ -113,7 +113,9 @@ def markdown(report):
 
 Predict cancellation using real customer data and compare two interpretable evaluation paths in PyTorch.
 
-![Observed customer outcomes for both models](assets/uci-results.gif)
+![The trained neural network processes nine customer indicators through 64 and 32 hidden neurons to a churn probability](assets/uci-network.gif)
+
+Watch a saved test prediction move through the trained MLP. The hidden layers display a sample of their neurons. All 64 and 32 units participate in the calculation. [Animation code](animate_uci_network.py) · [Prediction evidence](assets/uci-network.json)
 
 The neural network reached **83.84% precision and 75.45% recall** on 622 test customers. Its 99 alerts captured 83 of 110 cancellations and included 16 renewing customers. Logistic regression captured 66 cancellations with 36 false alerts.
 
@@ -198,6 +200,7 @@ The input CSV needs the nine column names listed in `FEATURES` in `experiment_uc
 | [predict_uci_churn.py](predict_uci_churn.py) | Where new customer probabilities and alerts are computed from saved weights |
 | [evaluation.py](evaluation.py) | Precision, recall, F1, AP, ROC AUC, accuracy, Brier and log-loss calculations |
 | [export_uci_report.py](export_uci_report.py) | How tables, graphs, animation and dashboard are generated from test outputs |
+| [animate_uci_network.py](animate_uci_network.py) | Actual trained weights and activations used in the animated customer prediction |
 | [examples/uci_churn_split.csv](examples/uci_churn_split.csv) | Frozen assignment of each original source row to train, validation or test |
 | [examples/uci_customers.csv](examples/uci_customers.csv) | Original public customer table from UCI, distributed under CC BY 4.0 |
 | [examples/uci_metrics.json](examples/uci_metrics.json) | Published numerical evidence for the tables |
@@ -257,6 +260,8 @@ def export():
     EXAMPLES.mkdir(exist_ok=True)
     ASSETS.mkdir(exist_ok=True)
     plots(report)
+    from animate_uci_network import render
+    render()
     (ROOT/"README.md").write_text(markdown(report),encoding="utf-8")
     (EXAMPLES/"uci_dashboard.html").write_text(dashboard(report),encoding="utf-8")
     shutil.copyfile(RESULTS/"metrics.json",EXAMPLES/"uci_metrics.json")

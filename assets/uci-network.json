@@ -1,0 +1,17 @@
+{
+  "source_row": 2579,
+  "actual_churn": 1,
+  "probability": 0.7696595788002014,
+  "cutoff": 0.473858118057251,
+  "flagged": true,
+  "architecture": [
+    9,
+    64,
+    32,
+    1
+  ],
+  "displayed_hidden_units": [
+    12,
+    10
+  ]
+}
