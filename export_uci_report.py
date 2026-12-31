@@ -123,6 +123,18 @@ This analysis uses **Iranian Churn**, with 3,150 real telecom customer records. 
 
 [Open the interactive report](https://guilhermecamaratta.github.io/ML_saas-churn-prediction-neural-network-vs-logistic-regression_pytorch/examples/uci_dashboard.html) · [Complete metrics](examples/uci_metrics.json) · [Original synthetic GRU study](SYNTHETIC_STUDY.md)
 
+## Earlier experiment — a GRU learning from synthetic SaaS activity
+
+![Earlier synthetic experiment: the GRU reads 90 daily observations, carries memory through recurrent layers and estimates churn risk](assets/gru-network-unrolled.gif)
+
+The project began with **120,000 simulated B2B SaaS accounts**. The GRU read each account's previous 90 days of activity in order and combined its learned memory with 58 account indicators to estimate cancellation over the next 30 days. This animation explains the daily sequence, recurrent memory, reset and update gates, and the final risk calculation.
+
+That experiment helped us study neural networks, but its cancellation process included hidden conditions and random renewal outcomes. At its original alert cutoff, the GRU achieved **8.78% precision and 43.54% recall**. Experiments with more layers, additional indicators and longer history produced limited gains. We then adopted a public dataset of **observed customer outcomes** to evaluate the approach on real records and investigate whether stronger predictive performance was possible.
+
+The UCI data summarize nine months in a single row per customer. A **dense MLP with 64 and 32 hidden neurons** fits that input structure. Its later analysis reached **83.84% precision and 75.45% recall** on the reported customer split. The data source, observation window and prediction horizon changed along with the architecture. Comparing GRU and MLP performance directly would require the same inputs, customers and evaluation design. The current evidence concerns real telecom subscribers; applying it to SaaS requires SaaS validation.
+
+[Explore the original GRU study and its results](SYNTHETIC_STUDY.md) · [Read the controlled improvement experiments](B2B_ACTIVITY_EXPERIMENT.md)
+
 ## Model comparison
 
 The positive class is **a customer who cancels**. Alert cutoffs were chosen on validation to maximize the smaller of precision and recall. The MLP epoch was chosen using validation average precision. The same fitted models and cutoffs were then applied to the test customers.
