@@ -118,6 +118,8 @@ Predict cancellation using real customer data and compare two interpretable eval
 
 Follow one test customer through the trained MLP. Moving pulses illustrate the flow between sampled neurons. The two grids show all 64 and 32 hidden units, with brighter cells for stronger activations. The pink curve shows how the score becomes a probability. [Still image](assets/uci-network.png) · [Animation code](animate_uci_network.py) · [Prediction evidence](assets/uci-network.json)
 
+**Illustrated project guide (PDF, 10 pages)** · [English](docs/guides/churn-guide-en.pdf) · [Português](docs/guides/churn-guide-pt-br.pdf)
+
 The neural network reached **83.84% precision and 75.45% recall** on 622 test customers. Its 99 alerts captured 83 of 110 cancellations and included 16 renewing customers. Logistic regression captured 66 cancellations with 36 false alerts.
 
 This analysis uses **Iranian Churn**, with 3,150 real telecom customer records. The nine input indicators summarize the first nine months. The label records cancellation status at month 12, leaving a three-month planning gap. These measurements evaluate telecom customer classification. Application to SaaS B2B requires validation with SaaS customer outcomes. Source and attribution appear below.
