@@ -10,16 +10,16 @@ import csv
 import json
 import math
 import os
-from functools import lru_cache
 from multiprocessing import Pool
-from pathlib import Path
 import time
 from datetime import date, timedelta
 from itertools import islice
 
 import torch
-from matplotlib import get_data_path
-from PIL import Image, ImageDraw, ImageFont, ImageSequence
+from PIL import Image, ImageSequence
+
+from network_canvas import (BG, PANEL, LINE, WHITE, GREY, BLUE, GREEN, PURPLE, ORANGE, PINK,
+                            W, H, Canvas, mix, palette)
 
 from evaluation import calibrate
 from configuration import ROOT, DATA, CACHE, MODELS, RESULTS, WINDOW, MODEL_NAMES, GRU_DESCRIPTION
@@ -94,27 +94,6 @@ def observe_network():
     }
 
 
-# Draw at double resolution, then downsample to smooth the diagonal lines.
-S, W, H = 2, 1200, 900
-BG, PANEL, LINE = (11, 18, 34), (20, 31, 50), (48, 63, 88)
-WHITE, GREY = (240, 245, 255), (160, 174, 198)
-BLUE, GREEN, PURPLE = (92, 190, 250), (94, 226, 190), (172, 150, 250)
-ORANGE, PINK = (250, 190, 115), (250, 140, 160)
-
-
-@lru_cache(maxsize=None)
-def font(size, bold=False):
-    # Matplotlib ships these fonts across Windows, macOS and Linux.
-    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-    return ImageFont.truetype(str(Path(get_data_path()) / "fonts" / "ttf" / name), size * S)
-
-
-def mix(c, a, bg=BG):
-    """Blend a color into the background. The GIF has no partial transparency."""
-    a = max(0, min(1, a))
-    return tuple(round(b + (x - b) * a) for x, b in zip(c, bg))
-
-
 # Column centers and node heights. Each column shows a fixed sample of its units.
 XI, X1, X2, XC, XD, XO = 170, 360, 560, 745, 910, 1090
 TOP, BOT = 190, 440
@@ -130,24 +109,6 @@ YCD = YC[::2] + [SPLIT + 20, BOT - 18]
 INPUTS = ((0, "Active users"), (1, "Sessions"), (2, "Core actions"),
           (6, "Tickets opened"), (9, "Days since use"))
 
-
-class Canvas:
-    def __init__(s):
-        s.im = Image.new("RGB", (W * S, H * S), BG); s.d = ImageDraw.Draw(s.im)
-    def line(s, pts, c, w=1.):
-        s.d.line([(x * S, y * S) for x, y in pts], fill=c, width=max(1, round(w * S)), joint="curve")
-    def arrow(s, pts, c, w=1.6, h=7):
-        s.line(pts, c, w); (x0, y0), (x1, y1) = pts[-2:]
-        a = math.atan2(y1 - y0, x1 - x0)
-        s.d.polygon([(x1 * S, y1 * S)] + [((x1 - h * math.cos(a + k)) * S, (y1 - h * math.sin(a + k)) * S) for k in (.5, -.5)], fill=c)
-    def circ(s, x, y, r, fill, out, w=1.6):
-        s.d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=fill, outline=out, width=round(w * S))
-    def box(s, x0, y0, x1, y1, fill, out, w=1.4, r=10):
-        s.d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], r * S, fill=fill, outline=out, width=round(w * S))
-    def text(s, x, y, t, c=WHITE, size=13, bold=False, a="mm"):
-        s.d.text((x * S, y * S), t, fill=c, font=font(size, bold), anchor=a)
-    def dots(s, x, y, c):
-        for k in (-6, 0, 6): s.circ(x, y + k, 1.6, c, c, .5)
 
 def along(pts, u):
     seg = [math.dist(a, b) for a, b in zip(pts, pts[1:])]; d = u * sum(seg)
@@ -306,17 +267,6 @@ def storyboard(view):
     add(14, lambda u: dict(day=90, cap=T5, f_out=u, dense=1, out=max(0, u * 2 - 1)))
     add(28, lambda u: dict(day=90, cap=T5, dense=1, out=1))
     return scenes
-
-
-def palette():
-    """Ramps of every color over both backgrounds, leaving one index free for transparency."""
-    colors = [BG, PANEL, LINE]
-    for bg in (BG, PANEL):
-        for c in (WHITE, GREY, BLUE, GREEN, PURPLE, ORANGE, PINK):
-            colors += [mix(c, i / 17, bg) for i in range(1, 18)]
-    image = Image.new("P", (1, 1))
-    image.putpalette([v for c in list(dict.fromkeys(colors))[:255] for v in c])
-    return image
 
 
 def render(view, index):

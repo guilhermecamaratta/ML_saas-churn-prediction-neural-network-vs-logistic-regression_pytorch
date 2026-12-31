@@ -91,6 +91,7 @@ def plots(report):
 
 def markdown(report):
     models = report["models"]
+    mlp = models["mlp"]
     names = ("logistic","mlp")
     metric_rows = "\n".join("| "+" | ".join([label,*[display(models[n]["test"][key],pct) for n in names],meaning])+" |"
                             for label,key,pct,meaning in DEFINITIONS)
@@ -113,9 +114,9 @@ def markdown(report):
 
 Predict cancellation using real customer data and compare two interpretable evaluation paths in PyTorch.
 
-![The trained neural network processes nine customer indicators through 64 and 32 hidden neurons to a churn probability](assets/uci-network.gif)
+![A trained MLP turns nine customer measurements into a churn alert. Two grids show all 96 hidden neurons and a sigmoid curve maps the final score to a probability.](assets/uci-network.gif)
 
-Watch a saved test prediction move through the trained MLP. The hidden layers display a sample of their neurons. All 64 and 32 units participate in the calculation. [Animation code](animate_uci_network.py) · [Prediction evidence](assets/uci-network.json)
+Follow one test customer through the trained MLP. Moving pulses illustrate the flow between sampled neurons. The two grids show all 64 and 32 hidden units, with brighter cells for stronger activations. The pink curve shows how the score becomes a probability. [Still image](assets/uci-network.png) · [Animation code](animate_uci_network.py) · [Prediction evidence](assets/uci-network.json)
 
 The neural network reached **83.84% precision and 75.45% recall** on 622 test customers. Its 99 alerts captured 83 of 110 cancellations and included 16 renewing customers. Logistic regression captured 66 cancellations with 36 false alerts.
 
@@ -137,7 +138,11 @@ The UCI data summarize nine months in a single row per customer. A **dense MLP w
 
 ## Model comparison
 
-The positive class is **a customer who cancels**. Alert cutoffs were chosen on validation to maximize the smaller of precision and recall. The MLP epoch was chosen using validation average precision. The same fitted models and cutoffs were then applied to the test customers.
+The positive class is **a customer who cancels**. Each model raises an alert when the predicted risk reaches its cutoff. A lower cutoff can catch more cancellations but also trigger more false alerts.
+
+**How did we choose the cutoff?** We tried different cutoffs on the validation customers. For each cutoff, we recorded the lower of precision and recall. We chose the cutoff with the highest such value so that both metrics would be as strong as possible together.
+
+For the MLP, a cutoff of about **{mlp['cutoff']:.2%}** gave **{mlp['validation_precision']:.2%} precision** and **{mlp['validation_recall']:.2%} recall** on {report['splits']['validation']['rows']} validation customers. We selected the training epoch by validation average precision. The table below shows results on **{report['splits']['test']['rows']} different test customers** with both models and their cutoffs held fixed.
 
 | Test metric | Logistic regression | Neural network (MLP) | Plain-English meaning |
 | --- | ---: | ---: | --- |
