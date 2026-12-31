@@ -10,12 +10,19 @@ from configuration import CUSTOMERS, ROOT
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--study", choices=["real", "synthetic"], default="real",
+                        help="Run the real telecom comparison or the synthetic daily-sequence study.")
     parser.add_argument("--customers", type=int, default=CUSTOMERS)
     parser.add_argument("--batch", type=int, default=4096)
     parser.add_argument("--gru-epochs", type=int, default=12)
     parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     args = parser.parse_args()
     environment = dict(os.environ, PYTHONIOENCODING="utf-8")
+    if args.study == "real":
+        subprocess.run([sys.executable, "-u", "experiment_uci_churn.py"], cwd=ROOT,
+                       env=environment, check=True)
+        print("Finished. Open examples/uci_dashboard.html and README.md.")
+        raise SystemExit(0)
     stages = [
         ["1_generate_data.py", "--customers", str(args.customers)],
         ["2_prepare_data.py"],

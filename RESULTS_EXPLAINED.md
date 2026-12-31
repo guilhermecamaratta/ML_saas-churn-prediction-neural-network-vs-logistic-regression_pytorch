@@ -1,3 +1,5 @@
+> This document describes the original synthetic SaaS/GRU study. The current real-data MLP and logistic regression analysis is explained in [README.md](README.md).
+
 # Understanding the results
 
 The dataset contains 120,000 synthetic business accounts and 35,436,944 daily records. Each example uses 90 days of history at a reference date to predict cancellation over the following 30 days.

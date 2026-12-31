@@ -11,21 +11,11 @@ import torch
 from configuration import CUSTOMERS, DAYS, DATA, PLANS, SEGMENTS, USAGE_COLUMNS, create_directories
 
 
-def generate(customers=CUSTOMERS, days=DAYS, seed=42):
-    create_directories()
-    manifest = DATA / "manifest.json"
-    if manifest.exists():
-        previous = json.loads(manifest.read_text(encoding="utf-8"))
-        same_parameters = (previous["customers"], previous["days"], previous["seed"]) == (customers, days, seed)
-        if same_parameters and all((DATA / name).exists() for name in previous["files"]):
-            print("Reusing the existing CSV files for this experiment.", flush=True)
-            return
-        raise SystemExit("The data directory contains a different experiment. Use a separate copy for another size or seed.")
-
+def simulate(customers, days, seed):
+    """Return the original cohort and observed telemetry for any simulation length."""
     torch.manual_seed(seed)
     torch.set_num_threads(8)
     start = date(2025, 1, 1)
-    dates = [(start + timedelta(days=d)).isoformat() for d in range(days)]
 
     # 1. Give each company its own size and usage pattern.
     plan = torch.randint(0, 3, (customers,))
@@ -95,6 +85,22 @@ def generate(customers=CUSTOMERS, days=DAYS, seed=42):
         if (day + 1) % 60 == 0:
             print(f"Simulated {day + 1}/{days} days for {customers:,} accounts.", flush=True)
 
+    return start, plan, segment, seats, monthly_fee, initial_tenure, cancellation_day, history
+
+
+def generate(customers=CUSTOMERS, days=DAYS, seed=42):
+    create_directories()
+    manifest = DATA / "manifest.json"
+    if manifest.exists():
+        previous = json.loads(manifest.read_text(encoding="utf-8"))
+        same_parameters = (previous["customers"], previous["days"], previous["seed"]) == (customers, days, seed)
+        if same_parameters and all((DATA / name).exists() for name in previous["files"]):
+            print("Reusing the existing CSV files for this experiment.", flush=True)
+            return
+        raise SystemExit("The data directory contains a different experiment. Use a separate copy for another size or seed.")
+
+    start, plan, segment, seats, monthly_fee, initial_tenure, cancellation_day, history = simulate(customers, days, seed)
+    dates = [(start + timedelta(days=d)).isoformat() for d in range(days)]
     # 3. Write the public dataset schema as UTF-8 CSV.
     with (DATA / "customers.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)

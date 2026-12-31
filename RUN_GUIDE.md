@@ -1,4 +1,4 @@
-# Run the SaaS churn experiment
+# Run the churn studies
 
 Open the repository folder in VS Code. From its PowerShell terminal, run:
 
@@ -7,7 +7,7 @@ Open the repository folder in VS Code. From its PowerShell terminal, run:
 .\.venv\Scripts\python.exe run.py
 ```
 
-Select `.venv\Scripts\python.exe` as the interpreter. The VS Code settings also point Run and Code Runner to that environment. The default experiment uses 120,000 synthetic business accounts. It reuses matching CSVs and the tensor cache, retrains the models and updates the scores and report. To keep an earlier experiment, preserve its results and checkpoints before retraining.
+Select `.venv\Scripts\python.exe` as the interpreter. The VS Code settings also point Run and Code Runner to that environment. The real-data analysis is now the default. It trains logistic regression and a dense neural network on UCI telecom customers and writes the README, metrics and examples/uci_dashboard.html. Use python run.py --study synthetic for the original 120,000-account simulation described in the sections below. The synthetic workflow reuses matching CSVs and the tensor cache, retrains the models and updates the scores and report. To keep an earlier experiment, preserve its results and checkpoints before retraining.
 
 ## Follow one run
 

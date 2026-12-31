@@ -1,3 +1,5 @@
+> This document describes the original synthetic SaaS/GRU study. The current real-data MLP and logistic regression analysis is explained in [README.md](README.md).
+
 # CSV data dictionary
 
 The files use UTF-8, comma-separated fields, a header row, ISO dates (YYYY-MM-DD) and a decimal point. Currency is Brazilian reais (BRL) throughout the simulation. An ID such as C000001 identifies a business account, which can have multiple users.

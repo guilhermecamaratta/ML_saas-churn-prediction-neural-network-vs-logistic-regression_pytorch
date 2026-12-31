@@ -1,3 +1,5 @@
+> This document describes the original synthetic SaaS/GRU study. The current real-data MLP and logistic regression analysis is explained in [README.md](README.md).
+
 # Measured experiment
 
 All observations below come from the local execution, not target scores.

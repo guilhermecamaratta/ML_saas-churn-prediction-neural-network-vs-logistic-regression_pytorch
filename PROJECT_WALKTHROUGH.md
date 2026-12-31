@@ -1,3 +1,5 @@
+> This document describes the original synthetic SaaS/GRU study. The current real-data MLP and logistic regression analysis is explained in [README.md](README.md).
+
 # Follow one account through the network
 
 Start with [models.py](models.py). The `TemporalNetwork` class defines the **Artificial Neural Network (GRU)**. GRU stands for **Gated Recurrent Unit**. In PyTorch, `__init__` defines the layers and `forward` describes how a batch moves through them. The trained weights are saved locally in `models/gru.pt`. To see an account go through those layers, watch the [animated forward pass](assets/gru-network-unrolled.gif).
