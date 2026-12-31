@@ -4,6 +4,8 @@ Predict whether a paying B2B SaaS account will end its subscription without rene
 
 This project uses **120,000 distinct synthetic accounts**. The authoritative datasets are **UTF-8 CSV files**. The models, training loop and numerical evaluation use PyTorch.
 
+**[Download the full dataset (ZIP)](https://github.com/guilhermecamaratta/ML_saas-churn-prediction-neural-network-vs-logistic-regression_pytorch/releases/download/dataset-v1.0/saas-churn-dataset-v1.0.zip)** to explore all 35,436,944 daily activity records. Extract the ZIP in the project root so the CSVs and manifest sit inside `data/`. With the default settings, `python run.py` reuses the downloaded data. For a quick preview, open the [20-account sample](examples/daily_usage.csv).
+
 **[Open the interactive churn dashboard](https://guilhermecamaratta.github.io/saas-churn-prediction-neural-network-vs-logistic-regression_pytorch/examples/dashboard.html)** to compare model performance and filter the 300 highest-risk synthetic accounts.
 
 ## Watch the Artificial Neural Network process an account
@@ -113,6 +115,6 @@ Tests cover tied and perfect prediction metrics, temporal window boundaries, inv
 
 **All accounts and behaviours are synthetic.** Results demonstrate learning in the documented simulation, not validated performance on a real SaaS. The generator includes lower weekend activity, weekly-use accounts, dissatisfaction shocks, support/payment effects and stochastic cancellations. It is not an empirically fitted customer simulator.
 
-Large CSVs, local caches, model binaries, the virtual environment and generated outputs are excluded from Git. Regenerate them from the scripts. A small public CSV sample and a measured experiment summary are provided under `examples/` and `EXPERIMENT.md`. No real names, brands, customer data or credentials are needed. Publishing to GitHub is a separate step; this project does not publish automatically.
+The full synthetic dataset is distributed as a versioned release. Its manifest records the generator settings and SHA-256 checksums for the three source CSVs. The repository includes a small CSV sample under `examples/` and the experiment results in `EXPERIMENT.md`. The scripts rebuild local caches, trained models and reports.
 
 References: [PyTorch GRU](https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html), [DataLoader](https://docs.pytorch.org/docs/stable/data.html), [BCEWithLogitsLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html), [NVIDIA monitoring](https://docs.nvidia.com/deploy/nvidia-smi/).
